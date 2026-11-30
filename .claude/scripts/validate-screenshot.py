@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Check that a screenshot is safe to commit to the docs.
+
+Fails (exit 1) if the file:
+  - isn't a real PNG;
+  - isn't the standard full-page size, 1568x980 (or, with --crop, is smaller than 400x150);
+  - is blank or close to one colour, or partly transparent;
+  - is pixelated: scaled up smoothly (blurred edges) or blockily (duplicated pixel columns and rows);
+  - went through JPEG compression (low-level noise around flat colours);
+  - doesn't contain every --expect string in its recognized text.
+
+    python3 .claude/scripts/validate-screenshot.py docs/<path>/images/<file>.png \
+        --expect "Ignore rules" --expect "Add ignore rule"
+
+How to take a screenshot that passes: .claude/reference/screenshots.md.
+
+Text recognition uses macOS Vision through ocr.swift, next to this script. Use --expect for
+plain-text labels you can see in the screenshot; two or three distinctive ones are enough.
+Small pills and badges (such as "User") are often misread, so expect body text instead.
+"""
+
+import argparse
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageStat
+
+FULL_PAGE_SIZE = (1568, 980)  # a 1280x800 viewport captured with Claude in Chrome's zoom
+MIN_CROP_SIZE = (400, 150)
+MAX_DOMINANT_SHARE = 0.97  # docs screenshots are mostly white (up to ~93%); a blank page is ~100%
+MIN_COLOURS = 64
+MIN_STDDEV = 8.0  # grayscale standard deviation; a flat image is close to 0
+
+# Thresholds measured on 2026-11-30 against real captures and degraded copies of them
+# (upscaled from 50-90% size, bicubic and nearest-neighbour; JPEG at quality 60, 85 and 95).
+MIN_CRISPNESS = 0.80  # real captures 0.82-0.90; smooth upscales 0.59-0.79
+MAX_DUPLICATE_LINES = 0.08  # real captures 0.00-0.035; blocky upscales 0.10 and up
+MAX_LOW_NOISE = 0.017  # real captures 0.002-0.013; any JPEG round trip 0.020 and up
+
+
+def normalise(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def crispness(gray: np.ndarray) -> float:
+    """For strong edges, the share of a 3-pixel change that happens in one step.
+
+    Sharp text and borders change in one pixel. Upscaling spreads the same change over two or
+    three pixels, so the score drops.
+    """
+    step = np.abs(np.diff(gray, axis=1))
+    across = np.abs(gray[:, 3:] - gray[:, :-3])
+    strong = across > 96
+    if not strong.any():
+        return 1.0
+    largest = np.maximum.reduce([step[:, :-2], step[:, 1:-1], step[:, 2:]])
+    return float((largest[strong] / across[strong]).mean())
+
+
+def duplicate_lines(gray: np.ndarray) -> float:
+    """Share of pixel columns (and rows) that repeat their neighbour exactly, among those that
+    contain text. Nearest-neighbour upscaling repeats them; a real capture almost never does.
+    Returns the lower of the two directions, since upscaling repeats both."""
+    shares = []
+    for plane in (gray, gray.T):
+        change = np.abs(np.diff(plane, axis=1))
+        has_text = (np.abs(np.diff(plane, axis=0)) > 24).sum(axis=0)[1:] >= 3
+        repeated = change.max(axis=0) == 0
+        shares.append(float(repeated[has_text].mean()) if has_text.any() else 0.0)
+    return min(shares)
+
+
+def low_noise(gray: np.ndarray) -> float:
+    """Share of neighbouring pixels that differ by 1-5 levels. Flat UI colours differ by 0; JPEG
+    leaves faint noise around every edge."""
+    step = np.abs(np.diff(gray, axis=1))
+    return float(((step > 0) & (step < 6)).mean())
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("image", type=Path)
+    parser.add_argument("--expect", action="append", default=[], help="text that must appear")
+    parser.add_argument(
+        "--crop",
+        action="store_true",
+        help="a cropped detail instead of a full page: any size from 400x150 up",
+    )
+    args = parser.parse_args()
+
+    failures = []
+    path = args.image
+
+    if not path.is_file():
+        print(f"FAIL {path}: no such file")
+        return 1
+    if path.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+        failures.append("not a PNG file (check the extension isn't hiding a JPEG)")
+
+    try:
+        with Image.open(path) as probe:
+            probe.verify()
+        image = Image.open(path)
+        image.load()
+    except Exception as error:  # a truncated or corrupt file
+        print(f"FAIL {path}: can't decode the image ({error})")
+        return 1
+
+    width, height = image.size
+    if args.crop:
+        if width < MIN_CROP_SIZE[0] or height < MIN_CROP_SIZE[1]:
+            failures.append(
+                f"too small: {width}x{height}, need at least {MIN_CROP_SIZE[0]}x{MIN_CROP_SIZE[1]}"
+            )
+    elif (width, height) != FULL_PAGE_SIZE:
+        failures.append(
+            f"not the full-page size: {width}x{height}, need {FULL_PAGE_SIZE[0]}x{FULL_PAGE_SIZE[1]}"
+            " (a 1280x800 viewport; use --crop only for a cropped detail)"
+        )
+
+    if "A" in image.getbands():
+        alpha_mean = ImageStat.Stat(image.getchannel("A")).mean[0]
+        if alpha_mean < 250:
+            failures.append(f"partly transparent: mean alpha {alpha_mean:.0f} of 255")
+
+    rgb = image.convert("RGB")
+    sample = rgb.copy()
+    sample.thumbnail((800, 800))
+    colours = Counter(sample.getdata())
+    dominant_share = colours.most_common(1)[0][1] / sum(colours.values())
+    stddev = ImageStat.Stat(rgb.convert("L")).stddev[0]
+    if dominant_share > MAX_DOMINANT_SHARE:
+        failures.append(f"looks blank: {dominant_share:.0%} of pixels are one colour")
+    if len(colours) < MIN_COLOURS:
+        failures.append(f"looks blank: only {len(colours)} colours")
+    if stddev < MIN_STDDEV:
+        failures.append(f"looks flat: grayscale standard deviation {stddev:.1f}")
+
+    gray = np.asarray(rgb.convert("L"), dtype=float)
+    crisp, duplicates, noise = crispness(gray), duplicate_lines(gray), low_noise(gray)
+    if crisp < MIN_CRISPNESS:
+        failures.append(f"blurry or scaled up: edge crispness {crisp:.2f}, need {MIN_CRISPNESS}")
+    if duplicates > MAX_DUPLICATE_LINES:
+        failures.append(
+            f"pixelated: {duplicates:.0%} of text columns and rows repeat their neighbour"
+        )
+    if noise > MAX_LOW_NOISE:
+        failures.append(f"JPEG artefacts: low-level noise {noise:.3f}, need at most {MAX_LOW_NOISE}")
+
+    ocr = subprocess.run(
+        ["swift", str(Path(__file__).with_name("ocr.swift")), str(path)],
+        capture_output=True,
+        text=True,
+    )
+    if ocr.returncode != 0:
+        failures.append(f"text recognition failed: {ocr.stderr.strip()}")
+        text = ""
+    else:
+        text = normalise(ocr.stdout)
+        if not text:
+            failures.append("no text recognized")
+    for expected in args.expect:
+        if normalise(expected) not in text:
+            failures.append(f"expected text not found: {expected!r}")
+
+    summary = (
+        f"{width}x{height}, top colour {dominant_share:.0%}, crispness {crisp:.2f}, "
+        f"repeated lines {duplicates:.0%}, noise {noise:.3f}, {len(ocr.stdout.splitlines())} text lines"
+    )
+    if failures:
+        print(f"FAIL {path}: {summary}")
+        for failure in failures:
+            print(f"  - {failure}")
+        return 1
+    print(f"PASS {path}: {summary}; found {', '.join(repr(e) for e in args.expect) or 'no --expect'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
