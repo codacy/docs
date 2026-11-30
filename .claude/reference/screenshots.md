@@ -29,16 +29,28 @@ Ask the person first, and validate it with `--crop`.
 Use the `mcp__claude-in-chrome__*` tools, in the person's own Chrome, signed in to Codacy. Ask
 which organization and repository to use: screenshots need real data that's fine to publish.
 
-1.  **Set the zoom and the viewport.** Run the page check on the Codacy tab:
+**Before the first capture, always ask the person to reset the zoom.** Claude can't change
+Chrome's page zoom (see [what doesn't work](#what-doesnt-work)), and Chrome keeps a zoom level per
+site, so app.codacy.com can be at 80% while every other site is at 100%. Ask, every time, even if
+it was fine last time:
+
+> In the Chrome window Claude is using (the one with Claude's tab group), click into a Codacy
+> tab and press **Cmd+0**. If that window is full screen, press **Ctrl+Cmd+F** to leave full
+> screen so I can resize it. Use your laptop screen, not an external monitor. Tell me when it's
+> done.
+
+Cmd+0 resets the site to Chrome's *default* zoom. If the page check still shows a `dpr` other
+than 2 afterwards, the default isn't 100%: ask the person to set **Settings › Appearance › Page
+zoom** to 100%.
+
+1.  **Check the zoom and set the viewport.** Run the page check on the Codacy tab:
 
     ```js
     JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio })
     ```
 
     -   **`dpr` must be 2.** If it isn't, the page zoom isn't 100% or the screen isn't a Retina
-        one. Claude can't change Chrome's zoom: ask the person to press Cmd+0 on the Codacy tab
-        (Chrome remembers zoom per site, so it stays) and to use the laptop screen, not a 1×
-        external monitor.
+        one. Don't work around it: ask the person again, as above, and check again.
     -   **`w` and `h` must be 1280 and 800.** Use `resize_window`, check again, and adjust: the
         window size that gives that viewport depends on the browser's toolbars. If
         `resize_window` reports success but the numbers don't change, the window can't be resized
@@ -141,6 +153,8 @@ when the steps weren't followed.
 | macOS `screencapture` from Claude's shell | Fails with "could not create image from rect": the session has no Screen Recording permission. |
 | Claude in Chrome `screenshot` with `save_to_disk` | A JPEG of the window, scaled down. Fine for checking the page, not for the docs. |
 | Capturing right after `navigate` | A white page with a spinner. Wait for a label with `find` first. |
+| Claude resetting the zoom | The extension rejects page zoom shortcuts (Cmd+0, Cmd+plus, Cmd+minus), and it can't open `chrome://` pages, so Chrome's zoom settings are out of reach. The person does it. |
+| Undoing the zoom with CSS (`zoom` or `transform` on the page) | The app's layout rules still see the real window width, so the page can lay out differently from what a reader sees at 100%. |
 | Any page zoom other than 100% (`dpr` other than 2) | Same layout at 1280×800, different pixel density, so screenshots don't match each other. On a 1× screen the capture would come out smaller than 1568 wide. |
 | Hiding the pointer with CSS (`cursor: none`) | The capture tool draws its own pointer; CSS doesn't affect it. |
 | Cropping out the pointer | Works only for crops. A full page always contains it. |
