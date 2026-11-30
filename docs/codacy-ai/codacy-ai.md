@@ -107,6 +107,10 @@ The AI Reviewer looks for a ticket key, such as ABC-123, in the pull request tit
 
 The AI Reviewer is designed to paraphrase what it needs from the ticket rather than quote it in the review.
 
+#### Related code {: id="related-code"}
+
+The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. It comments only on the pull request changes, not on the related code.
+
 #### Custom Instructions
 
 To improve the results of the AI Reviewer, you can provide custom instructions to the AI Reviewer. These instructions are specific to a repository and help the AI Reviewer understand the structure of the code, the business logic of the project, and your own preferences.
