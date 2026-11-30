@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-09 08:48:28">
+    <meta http-equiv="last-modified" content="2026-11-30 14:52:31">
   
 
     
@@ -10041,6 +10041,19 @@
 <li><strong>Linear:</strong> If you use the <a href="https://linear.app/docs/github">Linear integration for GitHub</a>, the AI Reviewer reads the Linear issues linked to the pull request when there's no Jira ticket. You don't need to set up anything in Codacy for this.</li>
 </ul>
 <p>The AI Reviewer is designed to paraphrase what it needs from the ticket rather than quote it in the review.</p>
+<h4 id="related-code">Related code<a class="headerlink" href="#related-code" title="Permanent link">#</a></h4>
+<p>The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. It comments only on the pull request changes, not on the related code.</p>
+<p>For example, a pull request swaps the parameters of <code>shippingCost</code> in <code>shipping.ts</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gd">-export function shippingCost(weightKg: number, distanceKm: number): number {</span>
+<span class="gi">+export function shippingCost(distanceKm: number, weightKg: number): number {</span>
+</code></pre></div>
+<p>The pull request doesn't change <code>checkout.ts</code>, which still calls the function with the old order:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">memberTotal</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">items</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">shippingCost</span><span class="p">(</span><span class="nx">order</span><span class="p">.</span><span class="nx">weightKg</span><span class="p">,</span><span class="w"> </span><span class="nx">order</span><span class="p">.</span><span class="nx">distanceKm</span><span class="p">);</span>
+</code></pre></div>
+<p>The AI Reviewer reads <code>checkout.ts</code> as related code and comments on the changed line in <code>shipping.ts</code>:</p>
+<blockquote>
+<p>Shipping totals are wrong for checkout because the function now expects <code>(distanceKm, weightKg)</code> while the existing caller passes <code>(weightKg, distanceKm)</code>. Update the caller or preserve the original parameter order, and add a regression test covering both values.</p>
+</blockquote>
 <h4 id="custom-instructions">Custom Instructions<a class="headerlink" href="#custom-instructions" title="Permanent link">#</a></h4>
 <p>To improve the results of the AI Reviewer, you can provide custom instructions to the AI Reviewer. These instructions are specific to a repository and help the AI Reviewer understand the structure of the code, the business logic of the project, and your own preferences.</p>
 <p>These instructions are specified in a <code>review.md</code> file in the <code>.codacy/instructions</code> directory of your repository.</p>
@@ -10111,7 +10124,7 @@ Rules for the output:
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-09 08:48:28"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 9, 2026 08:48:28 UTC">November 9, 2026</span></time>
+    <time datetime="2026-11-30 14:52:31"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 14:52:31 UTC">November 30, 2026</span></time>
   </aside>
 
 
