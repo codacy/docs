@@ -57,8 +57,6 @@ To ignore a folder, end the path with `/**`, not with `/`. Codacy doesn't accept
 
     -   {% include-markdown "../assets/includes/coverage-ignore.md" %}
 
-    -   When excluding files from **Duplication** analysis, you must state the **entire path** to the files. Unlike quality analysis, wildcards will not work, resulting in files not being excluded.
-
 ## Ignoring files for specific tools {: id="specific-tools"}
 
 By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under **Advanced options** › **Tools** when you add the rule, or under **Tools** when you edit it. The tools that you don't select still analyze the files.
