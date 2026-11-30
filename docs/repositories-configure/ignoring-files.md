@@ -92,26 +92,11 @@ You can't edit or delete Codacy defaults. To analyze files that a Codacy default
 
 ## Choosing between ignore rules and a Codacy configuration file {: id="ignore-rules-or-configuration-file"}
 
-You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). A repository uses one or the other, never both: **if your repository has a Codacy configuration file on its default branch, none of its ignore rules apply.** This is true for any `.codacy.yml` or `.codacy.yaml` file, including one that doesn't use `exclude_paths`.
+You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). **If your repository has a `.codacy.yml` or `.codacy.yaml` file on its default branch, none of its ignore rules apply,** even if the file doesn't use `exclude_paths`. The **Ignore rules** tab becomes read-only, and you ignore files by committing changes to the configuration file.
 
-While the repository has a configuration file:
+Use a configuration file if you need to analyze files that a Codacy default ignores, with [`include_paths`](codacy-configuration-file.md#include-files), if you use it for other settings, or if you want changes to what Codacy ignores reviewed in pull requests. Otherwise, use ignore rules: you manage them on the Codacy UI, without a commit, and they apply to every branch.
 
--   Codacy ignores only the files that the configuration file defines.
--   The **Ignore rules** tab shows the banner **Ignores are managed by your configuration file**, and the list is read-only.
--   **Add ignore rule** and **Ignore file** are disabled. To ignore a file, or to analyze it again, commit a change to the configuration file on your default branch.
-
-| | Ignore rules | Codacy configuration file |
-|---|---|---|
-| How you change them | On the Codacy UI, with no commit | With a commit to your default branch |
-| Branches | Apply to every branch | Codacy uses the file on the default branch |
-| Change history | Each rule shows its author and date | Versioned and reviewed with your code |
-| Ignore files for specific tools | Yes | Yes |
-| Analyze files that a Codacy default ignores | No | Yes, with [`include_paths`](codacy-configuration-file.md#include-files) |
-| Other settings | None | File extensions per language, and paths to exclude from duplication and complexity |
-
-Use a Codacy configuration file if you need to analyze files that a Codacy default ignores, if you need its other settings, or if you want every change to what Codacy ignores reviewed in a pull request. Otherwise, use ignore rules: you change them on the Codacy UI, without a commit.
-
-To move from a configuration file to ignore rules, copy its `exclude_paths`, delete the configuration file from your default branch, and then add the paths as ignore rules. The file's other settings stop applying too.
+To move to ignore rules, delete the configuration file from your default branch and then add its `exclude_paths` as ignore rules. The file's other settings stop applying too.
 
 ## Limits
 
