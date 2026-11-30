@@ -54,7 +54,7 @@ Jira doesn't tell Codacy why it rejected the token. The usual causes are:
 Reconnecting gives Codacy a new access token for the same Jira site. It keeps your settings, security items, and linked Jira tickets.
 
 !!! important
-    Don't uninstall the Jira integration to fix lost access. Uninstalling deletes all associated open items, and installing again imports your Jira issues as new items.
+    Don't uninstall the Jira integration to fix lost access. Uninstalling deletes all associated open items. Installing again only imports open Jira issues labeled **security** and created up to 90 days before the new installation, as new items, so items from older Jira issues are lost.
 
 To reconnect Jira:
 
@@ -65,7 +65,7 @@ To reconnect Jira:
 
 1.  On Atlassian's website, sign in with a Jira account that has admin permissions and access to the same Jira site, then authorize Codacy. To connect a different Jira site, uninstall the integration and install it again.
 
-    <!-- TODO: verify what Codacy shows when the account authorizes a different Jira site (the API returns 409 Conflict per OD-1202; the SPA message is unconfirmed) -->
+    If you authorize a different Jira site, Codacy shows the error **We couldn't complete your request** and doesn't reconnect Jira.
 
 1.  Once successful, you're redirected back to Codacy and see the message **Jira reconnected**.
 
