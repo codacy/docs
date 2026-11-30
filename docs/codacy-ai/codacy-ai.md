@@ -109,7 +109,7 @@ The AI Reviewer is designed to paraphrase what it needs from the ticket rather t
 
 #### Related code {: id="related-code"}
 
-The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. It comments only on the pull request changes, not on the related code.
+The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. For example, if a pull request swaps the order of a function's parameters, the AI Reviewer can flag that a caller in another file still passes the old order. It comments only on the pull request changes, not on the related code.
 
 #### Custom Instructions
 
