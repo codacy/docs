@@ -65,30 +65,13 @@ For example, ignore `tests/**` only for the tools that report issues you don't f
 
 The **Tools** column on the list of ignore rules shows which tools each rule applies to.
 
-## Reviewing your ignore rules
+## Managing ignore rules
 
-The **Ignore rules** tab lists every rule that applies to the repository:
+The **Matching files** column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows **Not analyzed yet** until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.
 
--   **Type:** **File** for a path to one file, or **Glob** for a path with wildcards, including folders such as `docs/**`.
--   **Path:** The file, folder, or glob, with the reason under it.
--   **Tools:** **All tools**, or the tools that the rule applies to.
--   **Matching files:** How many files the rule ignores, counted on the last analysis of the default branch. A new rule shows **Not analyzed yet** until the next analysis. When you select a branch other than the default branch, this column is hidden.
--   **Source:** Who added the rule:
-    -   **User:** A member of your organization, with the date and the author's name under it. Rules added before ignore rules existed show **Added before Dec 2026** instead.
-    -   **Auto-configuration:** [Auto-configure](configuring-code-patterns.md#auto-configuring-your-repository), when it configured the repository.
-    -   **Codacy default:** One of the paths that [Codacy ignores by default](#default-ignored-files). The list shows only the defaults that match files in your repository.
+To edit or delete a rule, click the **⋯** menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.
 
-Use **Search paths** and the **Source**, **Type**, and **Tools** filters to find a rule.
-
-A rule with 0 matching files ignores nothing in the current code. Check the path for a typo, or delete the rule if the files no longer exist.
-
-## Editing and deleting ignore rules
-
-To edit an ignore rule, click the **⋯** menu on the rule's row and select **Edit**. You can change the path, the tools, and the reason, and then click **Save changes**. If you change the path, Codacy replaces the rule with a new one, with you as the author and today's date.
-
-To delete an ignore rule, click the **⋯** menu on the rule's row, select **Delete**, and confirm with **Delete rule**. From the next analysis, Codacy analyzes the files again and reports their issues.
-
-You can't edit or delete Codacy defaults. To analyze files that a Codacy default ignores, see [default ignored files](#default-ignored-files).
+The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't edit or delete them.
 
 ## Choosing between ignore rules and a Codacy configuration file {: id="ignore-rules-or-configuration-file"}
 
