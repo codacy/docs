@@ -12,8 +12,11 @@ image scaled up until it's soft or blocky. **Never commit a screenshot that hasn
 
 -   **Full page, always the same size.** A 1280×800 browser viewport, captured whole. The file is
     1568×980 pixels. Every screenshot on the site then shows the product at the same scale.
--   **Native pixels or fewer, never more.** The capture comes from the screen's own pixels, scaled
-    down to 1568 wide. Nothing is ever scaled up, so nothing is pixelated.
+-   **Always the same zoom.** Chrome page zoom at 100% on a Retina screen: a device pixel ratio of
+    exactly 2. Other zoom levels lay the page out the same at 1280×800 but render it at a different
+    pixel density, so screenshots would differ in sharpness. A 1× screen can't be used.
+-   **Never scaled up.** The page renders at 2560×1600 device pixels and the capture reduces that
+    to 1568×980, the same factor every time. Nothing is enlarged, so nothing is pixelated.
 -   **PNG, uncompressed.** A scheduled workflow (`.github/workflows/scheduled.yml`) compresses
     images in `docs/` later. Don't compress or convert locally.
 -   **No pointer, no hover state, no open menus** unless the screenshot is about the menu.
@@ -26,17 +29,22 @@ Ask the person first, and validate it with `--crop`.
 Use the `mcp__claude-in-chrome__*` tools, in the person's own Chrome, signed in to Codacy. Ask
 which organization and repository to use: screenshots need real data that's fine to publish.
 
-1.  **Set the viewport to 1280×800** with `resize_window`, then check it from the page:
+1.  **Set the zoom and the viewport.** Run the page check on the Codacy tab:
 
     ```js
     JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio })
     ```
 
-    You need `w` 1280, `h` 800, and `dpr` at least 1.225 (a Retina screen at 100% or 80% page
-    zoom is fine; an external 1× monitor isn't: the image would come out too small). The window
-    size that gives 1280×800 depends on the browser's toolbars and page zoom, so adjust and check
-    again. If `resize_window` reports success but the numbers don't change, the window can't be
-    resized from here (it's full screen or tiled): ask the person to make it a normal window.
+    -   **`dpr` must be 2.** If it isn't, the page zoom isn't 100% or the screen isn't a Retina
+        one. Claude can't change Chrome's zoom: ask the person to press Cmd+0 on the Codacy tab
+        (Chrome remembers zoom per site, so it stays) and to use the laptop screen, not a 1×
+        external monitor.
+    -   **`w` and `h` must be 1280 and 800.** Use `resize_window`, check again, and adjust: the
+        window size that gives that viewport depends on the browser's toolbars. If
+        `resize_window` reports success but the numbers don't change, the window can't be resized
+        from here (it's full screen or tiled): ask the person to make it a normal window.
+
+    Keep the JSON: step 6 needs it. Run the check again if anything about the window changed.
 
 2.  **Open the page** with `navigate`.
 
@@ -61,14 +69,20 @@ which organization and repository to use: screenshots need real data that's fine
 
     Each result names the saved PNG after `source:`, in the session's `tool-results` folder.
 
-6.  **Remove the pointer:**
+6.  **Finish the image:**
 
     ```bash
-    python3 .claude/scripts/remove-pointer.py <first>.png <second>.png docs/<path>/images/<file>.png
+    python3 .claude/scripts/finish-screenshot.py --page '<page check JSON>' \
+        --out docs/<path>/images/<file>.png <first>.png <second>.png
     ```
 
-    It fills each pointer from the other capture. It refuses if the captures differ anywhere else
-    (an animation, a toast, a hover state): retake both.
+    It refuses unless the page check shows a device pixel ratio of 2 and a 1280×800 viewport and
+    both captures are 1568×980. It fills each pointer from the other capture, and refuses if the
+    captures differ anywhere else (an animation, a toast, a hover state): retake both. It records
+    `mode=full viewport=1280x800 dpr=2` in the PNG, which the validator requires.
+
+    For an agreed crop: one capture with the pointer outside it, and `--crop`. The zoom check
+    still applies.
 
 7.  **Validate** (below), then **open the file from disk with `Read`** and look at it. The image in
     the tool result is a preview; the file is what ships.
@@ -87,6 +101,9 @@ python3 .claude/scripts/validate-screenshot.py docs/<path>/images/<file>.png \
 It fails if the file:
 
 -   **Isn't a real PNG.** A JPEG renamed to `.png` fails.
+-   **Wasn't made by `finish-screenshot.py`,** or was made at another zoom or viewport. The record
+    is what the page reported when the agent ran the check; it shows the check ran, not that
+    nobody typed the values by hand.
 -   **Isn't 1568×980.** With `--crop`: smaller than 400×150.
 -   **Is blank or close to it:** one colour covers more than 97% of it, it has fewer than 64
     colours, or its brightness barely varies. Real screenshots run up to about 93% white; a
@@ -104,12 +121,16 @@ It fails if the file:
 Pick two or three `--expect` strings that are plain text in the image: a tab name, a button, a
 heading. Small pills and badges (such as **User**) are often misread, so don't rely on those.
 
-Needs macOS, Swift, Python 3 with Pillow and NumPy.
+Both scripts need Python 3 with Pillow and NumPy; the validator also needs macOS and Swift.
 
 **How the thresholds were set.** Three real captures and 37 bad images: each capture scaled up
 from 50%, 67%, 80% and 90% of its size (smooth and blocky), saved as JPEG at quality 60, 85 and
 95, plus an all-white image, a white image with one line of text, a renamed JPEG and a capture of
-the loading spinner. The real captures pass and every bad image fails. A smooth upscale of less
+the loading spinner. The real captures pass and every bad image fails. (Those tests predate the capture record; with
+it, every image not made by `finish-screenshot.py` also fails.) `finish-screenshot.py` was tested
+on the real values from a window at 80% zoom (refused), a wrong viewport (refused), captures of
+the wrong size (refused), and a matching pair of captures (pointers removed, no other pixel
+changed, validator passes). A smooth upscale of less
 than 10% can still pass: following the steps above is what rules it out, and the checks catch it
 when the steps weren't followed.
 
@@ -120,6 +141,7 @@ when the steps weren't followed.
 | macOS `screencapture` from Claude's shell | Fails with "could not create image from rect": the session has no Screen Recording permission. |
 | Claude in Chrome `screenshot` with `save_to_disk` | A JPEG of the window, scaled down. Fine for checking the page, not for the docs. |
 | Capturing right after `navigate` | A white page with a spinner. Wait for a label with `find` first. |
+| Any page zoom other than 100% (`dpr` other than 2) | Same layout at 1280×800, different pixel density, so screenshots don't match each other. On a 1× screen the capture would come out smaller than 1568 wide. |
 | Hiding the pointer with CSS (`cursor: none`) | The capture tool draws its own pointer; CSS doesn't affect it. |
 | Cropping out the pointer | Works only for crops. A full page always contains it. |
 | Headless Chrome through the DevTools protocol | Isn't signed in. Signing it in means copying the person's session cookies, which is their call; not set up here. |

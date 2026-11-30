@@ -3,6 +3,8 @@
 
 Fails (exit 1) if the file:
   - isn't a real PNG;
+  - wasn't made by finish-screenshot.py at the standard zoom (device pixel ratio 2) and, for a
+    full page, the standard 1280x800 viewport;
   - isn't the standard full-page size, 1568x980 (or, with --crop, is smaller than 400x150);
   - is blank or close to one colour, or partly transparent;
   - is pixelated: scaled up smoothly (blurred edges) or blockily (duplicated pixel columns and rows);
@@ -30,6 +32,8 @@ import numpy as np
 from PIL import Image, ImageStat
 
 FULL_PAGE_SIZE = (1568, 980)  # a 1280x800 viewport captured with Claude in Chrome's zoom
+FULL_PAGE_STAMP = "mode=full viewport=1280x800 dpr=2"  # written by finish-screenshot.py
+CROP_STAMP = "mode=crop dpr=2"
 MIN_CROP_SIZE = (400, 150)
 MAX_DOMINANT_SHARE = 0.97  # docs screenshots are mostly white (up to ~93%); a blank page is ~100%
 MIN_COLOURS = 64
@@ -109,6 +113,16 @@ def main() -> int:
     except Exception as error:  # a truncated or corrupt file
         print(f"FAIL {path}: can't decode the image ({error})")
         return 1
+
+    stamp = getattr(image, "text", {}).get("docs-screenshot")
+    wanted = CROP_STAMP if args.crop else FULL_PAGE_STAMP
+    if stamp is None:
+        failures.append(
+            "no capture record: make the image with finish-screenshot.py, which checks the page's "
+            "zoom and viewport"
+        )
+    elif stamp != wanted:
+        failures.append(f"captured as {stamp!r}, need {wanted!r}")
 
     width, height = image.size
     if args.crop:
