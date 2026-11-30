@@ -20,7 +20,7 @@ To ignore files and folders:
 
 You can also ignore files using your own [tool configuration files](../../repositories-configure/configuring-code-patterns.md#using-your-own-tool-configuration-files), although this depends on the option being supported by each tool.
 
-If you need more flexibility in ignoring files, such as ignoring files that match a pattern, use a Codacy configuration file to [define a custom list of file paths to exclude](../../repositories-configure/codacy-configuration-file.md#syntax-for-ignoring-files). If your repository has a Codacy configuration file, the **Ignored files** settings on the Codacy UI don't apply.
+If you need more flexibility in ignoring files, such as ignoring files that match a glob, use a Codacy configuration file to [define a custom list of file paths to exclude](../../repositories-configure/codacy-configuration-file.md#syntax-for-ignoring-files). If your repository has a Codacy configuration file, the **Ignored files** settings on the Codacy UI don't apply.
 
 !!! note
     {% include-markdown "../../assets/includes/coverage-ignore.md" %}

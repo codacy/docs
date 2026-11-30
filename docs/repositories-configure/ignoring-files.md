@@ -1,12 +1,12 @@
 ---
-description: Ignore files, folders, and patterns from the Codacy analysis with ignore rules, choose between ignore rules and a Codacy configuration file, and see the files that Codacy ignores by default.
+description: Ignore files, folders, and globs from the Codacy analysis with ignore rules, choose between ignore rules and a Codacy configuration file, and see the files that Codacy ignores by default.
 ---
 
 # Ignoring files
 
 {% include-markdown "../assets/includes/admin-access-control-info.md" %}
 
-Ignore generated code, third-party libraries, and other files that aren't relevant to your project, so that Codacy reports issues only on the code your team maintains. To ignore files, add **ignore rules** to your repository: each rule is a file, a folder, or a pattern that Codacy skips during analysis.
+Ignore generated code, third-party libraries, and other files that aren't relevant to your project, so that Codacy reports issues only on the code your team maintains. To ignore files, add **ignore rules** to your repository: each rule is a file, a folder, or a glob that Codacy skips during analysis. A glob is a path with wildcards, such as `*.min.js`.
 
 Ignore rules apply to every branch of the repository, starting from the next analysis. Issues and security findings in the ignored files close as fixed.
 
@@ -18,7 +18,7 @@ To add ignore rules to a repository:
 
 1.  Click **Add ignore rule**.
 
-1.  Under **Paths**, enter the file, folder, or pattern to ignore. See [how to write a path](#path-syntax).
+1.  Under **Paths**, enter the file, folder, or glob to ignore. See [how to write a path](#path-syntax).
 
     To add more than one rule at a time, click **Add another path**. You can add up to 10 paths at a time.
 
@@ -62,7 +62,7 @@ To ignore a folder, end the path with `/**`, not with `/`. Codacy doesn't accept
 
 ## Ignoring files for specific tools {: id="specific-tools"}
 
-By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under **Advanced options** › **Tools** when you add or edit the rule. The tools that you don't select still analyze the files.
+By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under **Advanced options** › **Tools** when you add the rule, or under **Tools** when you edit it. The tools that you don't select still analyze the files.
 
 For example, ignore `tests/**` only for the tools that report issues you don't fix in test code, and keep analyzing your tests for security issues with the other tools.
 
@@ -72,11 +72,12 @@ The **Tools** column on the list of ignore rules shows which tools each rule app
 
 The **Ignore rules** tab lists every rule that applies to the repository:
 
--   **Path:** The file, folder, or pattern, with the reason under it.
+-   **Type:** **File** for a path to one file, or **Glob** for a path with wildcards, including folders such as `docs/**`.
+-   **Path:** The file, folder, or glob, with the reason under it.
 -   **Tools:** **All tools**, or the tools that the rule applies to.
 -   **Matching files:** How many files the rule ignores, counted on the last analysis of the default branch. A new rule shows **Not analyzed yet** until the next analysis. When you select a branch other than the default branch, this column is hidden.
 -   **Source:** Who added the rule:
-    -   **User:** A member of your organization, with the date and the author's name under it.
+    -   **User:** A member of your organization, with the date and the author's name under it. Rules added before ignore rules existed show **Added before Dec 2026** instead.
     -   **Auto-configuration:** [Auto-configure](configuring-code-patterns.md#auto-configuring-your-repository), when it configured the repository.
     -   **Codacy default:** One of the paths that [Codacy ignores by default](#default-ignored-files). The list shows only the defaults that match files in your repository.
 
@@ -118,7 +119,7 @@ When a repository has a Codacy configuration file, the **Ignore rules** tab show
 Each repository can have up to:
 
 -   **5,000 file and folder rules.**
--   **A limited number of patterns.** Plain folders, such as `docs/**`, and lists of file extensions, such as `**/*.{ts,tsx}`, don't count toward this limit. A pattern with several alternatives can count more than once.
+-   **A limited number of globs.** Plain folders, such as `docs/**`, and lists of file extensions, such as `**/*.{ts,tsx}`, don't count toward this limit. A glob with several alternatives can count more than once.
 
 When a repository reaches a limit, Codacy doesn't add the new rule and shows a message that names the limit. To add more rules, delete the rules that you no longer need, starting with the ones with 0 matching files, or replace several rules with one folder rule. For example, one rule `src/generated/**` replaces a rule for each file in that folder.
 
