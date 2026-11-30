@@ -10,16 +10,21 @@ image scaled up until it's soft or blocky. **Never commit a screenshot that hasn
 
 ## The standard
 
--   **Full page, always the same size.** A 1280×800 browser viewport, captured whole. The file is
-    1568×980 pixels. Every screenshot on the site then shows the product at the same scale.
+-   **Full page, always the same size.** A 1280×720 browser viewport, captured whole. The file is
+    1456×819 pixels. Every screenshot on the site then shows the product at the same scale.
+    (1280×720 fits a laptop screen with Chrome's toolbars and the Dock; 1280×800 doesn't. The
+    capture tool limits images to about 1.2 megapixels, which is why 1280×720 saves as 1456×819.)
 -   **Always the same zoom.** Chrome page zoom at 100% on a Retina screen: a device pixel ratio of
-    exactly 2. Other zoom levels lay the page out the same at 1280×800 but render it at a different
+    exactly 2. Other zoom levels lay the page out the same at 1280×720 but render it at a different
     pixel density, so screenshots would differ in sharpness. A 1× screen can't be used.
--   **Never scaled up.** The page renders at 2560×1600 device pixels and the capture reduces that
-    to 1568×980, the same factor every time. Nothing is enlarged, so nothing is pixelated.
+-   **Never scaled up.** The page renders at 2560×1440 device pixels and the capture reduces that
+    to 1456×819, the same factor every time. Nothing is enlarged, so nothing is pixelated.
 -   **PNG, uncompressed.** A scheduled workflow (`.github/workflows/scheduled.yml`) compresses
     images in `docs/` later. Don't compress or convert locally.
 -   **No pointer, no hover state, no open menus** unless the screenshot is about the menu.
+-   **No staff-only UI.** Codacy staff accounts see things customers don't: an **Admin** link in
+    the top bar, **Open in Admin panel** on commits and pull requests, different Guardrails banner
+    text, and organizations they aren't members of. None of it goes in the docs.
 
 A cropped detail is the exception, for a page that needs to point at one small part of the UI.
 Ask the person first, and validate it with `--crop`.
@@ -35,9 +40,9 @@ site, so app.codacy.com can be at 80% while every other site is at 100%. Ask, ev
 it was fine last time:
 
 > In the Chrome window Claude is using (the one with Claude's tab group), click into a Codacy
-> tab and press **Cmd+0**. If that window is full screen, press **Ctrl+Cmd+F** to leave full
-> screen so I can resize it. Use your laptop screen, not an external monitor. Tell me when it's
-> done.
+> tab and press **Cmd+0**. Make it a normal window that I can resize: not full screen
+> (**Ctrl+Cmd+F** leaves it) and not tiled or maximized (**Window › Move & Resize › Return to
+> Previous Size**). Use your laptop screen, not an external monitor. Tell me when it's done.
 
 Cmd+0 resets the site to Chrome's *default* zoom. If the page check still shows a `dpr` other
 than 2 afterwards, the default isn't 100%: ask the person to set **Settings › Appearance › Page
@@ -51,12 +56,14 @@ zoom** to 100%.
 
     -   **`dpr` must be 2.** If it isn't, the page zoom isn't 100% or the screen isn't a Retina
         one. Don't work around it: ask the person again, as above, and check again.
-    -   **`w` and `h` must be 1280 and 800.** Use `resize_window`, check again, and adjust: the
+    -   **`w` and `h` must be 1280 and 720.** Use `resize_window`, check again, and adjust: the
         window size that gives that viewport depends on the browser's toolbars. If
         `resize_window` reports success but the numbers don't change, the window can't be resized
         from here (it's full screen or tiled): ask the person to make it a normal window.
 
-    Keep the JSON: step 6 needs it. Run the check again if anything about the window changed.
+    The viewport can change between runs without anyone touching it (a toolbar appearing, the
+    window being tiled again), so run the check again right before step 6 and pass that JSON to
+    step 7.
 
 2.  **Open the page** with `navigate`.
 
@@ -69,37 +76,43 @@ zoom** to 100%.
     describes. Don't create, edit or delete data in the person's organization to stage a
     screenshot unless they say so. Click an empty area afterwards so no field keeps focus.
 
-5.  **Capture the whole viewport twice,** with the pointer over a different empty spot each time,
+5.  **Hide staff-only UI.** Run `.claude/scripts/hide-staff-ui.js` in the page with
+    `javascript_tool` (paste its contents). It hides the Admin link and the divider after it, and
+    **Open in Admin panel**, and returns what it hid. `stillVisible` must be `[]`. Run it again
+    after any navigation, since a new page renders them again. Don't capture the Guardrails banner,
+    and only use organizations the person is a member of.
+
+6.  **Capture the whole viewport twice,** with the pointer over a different empty spot each time,
     at least 200 pixels apart. Claude in Chrome draws the pointer into every capture, and a full
     page has nowhere to hide it.
 
     -   `hover` over an empty, light area (not a button, row or link: that changes the page).
-    -   `zoom` with `region` `[0, 0, <frame width>, <frame height>]`, `save_to_disk: true` and
+    -   `zoom` with `region` `[0, 0, 1280, 720]` (the coordinate frame matches the viewport), `save_to_disk: true` and
         `scale: 1`. The frame size is in the result of the latest `screenshot`. `scale` also
         applies to the saved file, so anything below 1 saves a smaller image.
     -   Repeat with the pointer somewhere else.
 
     Each result names the saved PNG after `source:`, in the session's `tool-results` folder.
 
-6.  **Finish the image:**
+7.  **Finish the image:**
 
     ```bash
     python3 .claude/scripts/finish-screenshot.py --page '<page check JSON>' \
         --out docs/<path>/images/<file>.png <first>.png <second>.png
     ```
 
-    It refuses unless the page check shows a device pixel ratio of 2 and a 1280×800 viewport and
-    both captures are 1568×980. It fills each pointer from the other capture, and refuses if the
+    It refuses unless the page check shows a device pixel ratio of 2 and a 1280×720 viewport and
+    both captures are 1456×819. It fills each pointer from the other capture, and refuses if the
     captures differ anywhere else (an animation, a toast, a hover state): retake both. It records
-    `mode=full viewport=1280x800 dpr=2` in the PNG, which the validator requires.
+    `mode=full viewport=1280x720 dpr=2` in the PNG, which the validator requires.
 
     For an agreed crop: one capture with the pointer outside it, and `--crop`. The zoom check
     still applies.
 
-7.  **Validate** (below), then **open the file from disk with `Read`** and look at it. The image in
+8.  **Validate** (below), then **open the file from disk with `Read`** and look at it. The image in
     the tool result is a preview; the file is what ships.
 
-8.  Remove any `<!-- TODO: retake ... -->` marker for that image. Keep the filename when you
+9.  Remove any `<!-- TODO: retake ... -->` marker for that image. Keep the filename when you
     replace an image, so the page and its alt text don't change; update the alt text if what the
     image shows changed.
 
@@ -116,7 +129,7 @@ It fails if the file:
 -   **Wasn't made by `finish-screenshot.py`,** or was made at another zoom or viewport. The record
     is what the page reported when the agent ran the check; it shows the check ran, not that
     nobody typed the values by hand.
--   **Isn't 1568×980.** With `--crop`: smaller than 400×150.
+-   **Isn't 1456×819.** With `--crop`: smaller than 400×150.
 -   **Is blank or close to it:** one colour covers more than 97% of it, it has fewer than 64
     colours, or its brightness barely varies. Real screenshots run up to about 93% white; a
     loading page is 100%.
@@ -125,8 +138,12 @@ It fails if the file:
     one pixel. Scaling up spreads it over two or three.
 -   **Is pixelated:** more than 8% of the pixel columns or rows that contain text repeat their
     neighbour exactly, which is what blocky (nearest-neighbour) scaling does.
--   **Went through JPEG:** faint noise of 1 to 5 levels between neighbouring pixels, which flat UI
-    colours don't have.
+-   **Went through JPEG:** faint ringing (differences of 1 to 5 levels) right next to text and
+    borders. Soft gradients and shadows in illustrations sit away from sharp edges, so they don't
+    trigger it.
+-   **Shows staff-only UI:** a text line reading exactly **Admin**, **Open in Admin panel**, or the
+    staff Guardrails banner text. For a page that legitimately shows the word Admin on its own
+    line, such as a role column, pass `--allow-admin-word`.
 -   **Doesn't contain each `--expect` text,** read with macOS Vision text recognition
     (`ocr.swift`, next to the script).
 
@@ -135,16 +152,17 @@ heading. Small pills and badges (such as **User**) are often misread, so don't r
 
 Both scripts need Python 3 with Pillow and NumPy; the validator also needs macOS and Swift.
 
-**How the thresholds were set.** Three real captures and 37 bad images: each capture scaled up
-from 50%, 67%, 80% and 90% of its size (smooth and blocky), saved as JPEG at quality 60, 85 and
-95, plus an all-white image, a white image with one line of text, a renamed JPEG and a capture of
-the loading spinner. The real captures pass and every bad image fails. (Those tests predate the capture record; with
-it, every image not made by `finish-screenshot.py` also fails.) `finish-screenshot.py` was tested
-on the real values from a window at 80% zoom (refused), a wrong viewport (refused), captures of
-the wrong size (refused), and a matching pair of captures (pointers removed, no other pixel
-changed, validator passes). A smooth upscale of less
-than 10% can still pass: following the steps above is what rules it out, and the checks catch it
-when the steps weren't followed.
+**How the thresholds were set.** Five real captures, two of them full pages at the standard size
+(one with a soft-edged illustration), and 55 degraded copies: each capture scaled up from 50%,
+67%, 80% and 90% of its size (smooth and blocky) and saved as JPEG at quality 60, 85 and 95. All
+real captures pass the quality checks and every copy fails. An all-white image, a white image with
+one line of text, a renamed JPEG and a capture of the loading spinner also fail. A smooth upscale
+of less than 10% can still pass: following the steps is what rules it out.
+
+`finish-screenshot.py` refused, as it should: a window at 80% zoom, a wrong viewport (including a
+real one that had grown from 720 to 777 pixels tall between runs), captures of the wrong size,
+and a real pair where the pointer had turned a table row grey. On matching pairs it removed both
+pointers and changed no other pixel.
 
 ## What doesn't work
 
@@ -155,7 +173,9 @@ when the steps weren't followed.
 | Capturing right after `navigate` | A white page with a spinner. Wait for a label with `find` first. |
 | Claude resetting the zoom | The extension rejects page zoom shortcuts (Cmd+0, Cmd+plus, Cmd+minus), and it can't open `chrome://` pages, so Chrome's zoom settings are out of reach. The person does it. |
 | Undoing the zoom with CSS (`zoom` or `transform` on the page) | The app's layout rules still see the real window width, so the page can lay out differently from what a reader sees at 100%. |
-| Any page zoom other than 100% (`dpr` other than 2) | Same layout at 1280×800, different pixel density, so screenshots don't match each other. On a 1× screen the capture would come out smaller than 1568 wide. |
+| Any page zoom other than 100% (`dpr` other than 2) | Same layout at 1280×720, different pixel density, so screenshots don't match each other. On a 1× screen the capture would come out smaller than 1456 wide. |
+| A 1280×800 viewport | Doesn't fit a laptop screen with Chrome's toolbars and the Dock: the window stops at the screen's usable height. |
+| Resizing a full-screen, tiled or maximized window | `resize_window` reports success and nothing changes. Tell-tale: `outerHeight` equals `innerHeight` (no toolbar), or the size doesn't move. The person makes it a normal window. |
 | Hiding the pointer with CSS (`cursor: none`) | The capture tool draws its own pointer; CSS doesn't affect it. |
 | Cropping out the pointer | Works only for crops. A full page always contains it. |
 | Headless Chrome through the DevTools protocol | Isn't signed in. Signing it in means copying the person's session cookies, which is their call; not set up here. |

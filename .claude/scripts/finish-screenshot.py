@@ -2,7 +2,7 @@
 """Turn Claude in Chrome captures into a docs screenshot: check the page's size and zoom, remove
 the pointer, and record how the image was made.
 
-Full page (the standard): two captures of the whole 1280x800 viewport, with the pointer over two
+Full page (the standard): two captures of the whole 1280x720 viewport, with the pointer over two
 different empty spots at least 200 pixels apart.
 
     python3 .claude/scripts/finish-screenshot.py --page '<page check>' \
@@ -18,16 +18,16 @@ Cropped detail (only when the person agreed to one): one capture, with the point
     JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio })
 
 The script refuses (exit 1) unless the device pixel ratio is exactly 2, which on a Mac screen
-means Chrome page zoom at 100%, and, for a full page, the viewport is 1280x800 and both captures
-are 1568x980. Every screenshot then renders the same CSS pixels at the same density and is
-reduced by the same factor (2560 to 1568 wide). Nothing is ever scaled up.
+means Chrome page zoom at 100%, and, for a full page, the viewport is 1280x720 and both captures
+are 1456x819. Every screenshot then renders the same CSS pixels at the same density and is
+reduced by the same factor (2560 to 1456 wide). Nothing is ever scaled up.
 
 The pointer: Claude in Chrome draws it into every capture. The two captures differ only where
 each pointer is, so the script fills each from the other capture. It refuses if they differ
 anywhere else (an animation, a toast, a hover state): retake both.
 
 The result carries a `docs-screenshot` PNG text entry, such as
-`mode=full viewport=1280x800 dpr=2`, which validate-screenshot.py requires. It records that the
+`mode=full viewport=1280x720 dpr=2`, which validate-screenshot.py requires. It records that the
 check ran on what the page reported; it isn't proof against a hand-written --page value.
 """
 
@@ -39,10 +39,10 @@ import numpy as np
 from PIL import Image
 from PIL.PngImagePlugin import PngInfo
 
-VIEWPORT = (1280, 800)
+VIEWPORT = (1280, 720)
 DEVICE_PIXEL_RATIO = 2
-FULL_PAGE_SIZE = (1568, 980)
-MAX_POINTER_SIZE = 80  # px on a side; the pointer is about 25x35 px in a 1568px-wide capture
+FULL_PAGE_SIZE = (1456, 819)
+MAX_POINTER_SIZE = 80  # px on a side; the pointer is about 25x35 px in a 1456px-wide capture
 PAD = 3  # include the pointer's soft edge
 STAMP_KEY = "docs-screenshot"
 
@@ -117,6 +117,13 @@ def main() -> int:
             "zoom to 100% (Cmd+0) on a Retina screen. Other zoom levels change how sharp the "
             "capture is, and a 1x screen would need the image scaled up."
         )
+
+    for path in args.captures:
+        with open(path, "rb") as capture:
+            if capture.read(8) != b"\x89PNG\r\n\x1a\n":
+                return fail(
+                    f"{path} isn't a PNG. Use the zoom action's saved file, not screenshot's (a JPEG)."
+                )
 
     if args.crop:
         if len(args.captures) != 1:

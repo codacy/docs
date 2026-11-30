@@ -4,11 +4,13 @@
 Fails (exit 1) if the file:
   - isn't a real PNG;
   - wasn't made by finish-screenshot.py at the standard zoom (device pixel ratio 2) and, for a
-    full page, the standard 1280x800 viewport;
-  - isn't the standard full-page size, 1568x980 (or, with --crop, is smaller than 400x150);
+    full page, the standard 1280x720 viewport;
+  - isn't the standard full-page size, 1456x819 (or, with --crop, is smaller than 400x150);
   - is blank or close to one colour, or partly transparent;
   - is pixelated: scaled up smoothly (blurred edges) or blockily (duplicated pixel columns and rows);
-  - went through JPEG compression (low-level noise around flat colours);
+  - went through JPEG compression (faint ringing next to text and borders);
+  - shows UI that only Codacy staff see (the Admin link, Open in Admin panel, the staff-only
+    Guardrails banner text);
   - doesn't contain every --expect string in its recognized text.
 
     python3 .claude/scripts/validate-screenshot.py docs/<path>/images/<file>.png \
@@ -31,8 +33,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageStat
 
-FULL_PAGE_SIZE = (1568, 980)  # a 1280x800 viewport captured with Claude in Chrome's zoom
-FULL_PAGE_STAMP = "mode=full viewport=1280x800 dpr=2"  # written by finish-screenshot.py
+FULL_PAGE_SIZE = (1456, 819)  # a 1280x720 viewport captured with Claude in Chrome's zoom
+FULL_PAGE_STAMP = "mode=full viewport=1280x720 dpr=2"  # written by finish-screenshot.py
 CROP_STAMP = "mode=crop dpr=2"
 MIN_CROP_SIZE = (400, 150)
 MAX_DOMINANT_SHARE = 0.97  # docs screenshots are mostly white (up to ~93%); a blank page is ~100%
@@ -41,9 +43,13 @@ MIN_STDDEV = 8.0  # grayscale standard deviation; a flat image is close to 0
 
 # Thresholds measured on 2026-11-30 against real captures and degraded copies of them
 # (upscaled from 50-90% size, bicubic and nearest-neighbour; JPEG at quality 60, 85 and 95).
+# Text that only Codacy staff see. A line that reads exactly "Admin" is the top-bar link; use
+# --allow-admin-word for a page that legitimately shows the word, such as a role column.
+STAFF_ONLY_TEXT = ["open in admin panel", "ready to shift-left"]
+
 MIN_CRISPNESS = 0.80  # real captures 0.82-0.90; smooth upscales 0.59-0.79
 MAX_DUPLICATE_LINES = 0.08  # real captures 0.00-0.035; blocky upscales 0.10 and up
-MAX_LOW_NOISE = 0.017  # real captures 0.002-0.013; any JPEG round trip 0.020 and up
+MAX_RINGING = 0.10  # real captures 0.054-0.065, gradients included; any JPEG round trip 0.128 and up
 
 
 def normalise(text: str) -> str:
@@ -78,11 +84,23 @@ def duplicate_lines(gray: np.ndarray) -> float:
     return min(shares)
 
 
-def low_noise(gray: np.ndarray) -> float:
-    """Share of neighbouring pixels that differ by 1-5 levels. Flat UI colours differ by 0; JPEG
-    leaves faint noise around every edge."""
-    step = np.abs(np.diff(gray, axis=1))
-    return float(((step > 0) & (step < 6)).mean())
+def ringing(gray: np.ndarray) -> float:
+    """Next to sharp edges (within 2 px, not on them), the share of pixels that differ from a
+    neighbour by only 1-5 levels. JPEG leaves that faint ringing around text and borders. Soft
+    gradients and shadows in illustrations sit away from sharp edges, so they don't count."""
+    gradient = np.maximum(
+        np.abs(np.diff(gray, axis=1))[:-1, :], np.abs(np.diff(gray, axis=0))[:, :-1]
+    )
+    edges = gradient > 64
+    near = np.zeros_like(edges)
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            near |= np.roll(np.roll(edges, dy, axis=0), dx, axis=1)
+    zone = near & ~edges
+    if not zone.any():
+        return 0.0
+    faint = (gradient > 0) & (gradient < 6)
+    return float(faint[zone].mean())
 
 
 def main() -> int:
@@ -93,6 +111,11 @@ def main() -> int:
         "--crop",
         action="store_true",
         help="a cropped detail instead of a full page: any size from 400x150 up",
+    )
+    parser.add_argument(
+        "--allow-admin-word",
+        action="store_true",
+        help="the page legitimately shows a line reading 'Admin' (for example, a role)",
     )
     args = parser.parse_args()
 
@@ -133,7 +156,7 @@ def main() -> int:
     elif (width, height) != FULL_PAGE_SIZE:
         failures.append(
             f"not the full-page size: {width}x{height}, need {FULL_PAGE_SIZE[0]}x{FULL_PAGE_SIZE[1]}"
-            " (a 1280x800 viewport; use --crop only for a cropped detail)"
+            " (a 1280x720 viewport; use --crop only for a cropped detail)"
         )
 
     if "A" in image.getbands():
@@ -155,15 +178,15 @@ def main() -> int:
         failures.append(f"looks flat: grayscale standard deviation {stddev:.1f}")
 
     gray = np.asarray(rgb.convert("L"), dtype=float)
-    crisp, duplicates, noise = crispness(gray), duplicate_lines(gray), low_noise(gray)
+    crisp, duplicates, noise = crispness(gray), duplicate_lines(gray), ringing(gray)
     if crisp < MIN_CRISPNESS:
         failures.append(f"blurry or scaled up: edge crispness {crisp:.2f}, need {MIN_CRISPNESS}")
     if duplicates > MAX_DUPLICATE_LINES:
         failures.append(
             f"pixelated: {duplicates:.0%} of text columns and rows repeat their neighbour"
         )
-    if noise > MAX_LOW_NOISE:
-        failures.append(f"JPEG artefacts: low-level noise {noise:.3f}, need at most {MAX_LOW_NOISE}")
+    if noise > MAX_RINGING:
+        failures.append(f"JPEG artefacts: ringing {noise:.3f} next to edges, need at most {MAX_RINGING}")
 
     ocr = subprocess.run(
         ["swift", str(Path(__file__).with_name("ocr.swift")), str(path)],
@@ -177,13 +200,19 @@ def main() -> int:
         text = normalise(ocr.stdout)
         if not text:
             failures.append("no text recognized")
+    lines = [normalise(line) for line in ocr.stdout.splitlines()]
+    for staff_text in STAFF_ONLY_TEXT:
+        if staff_text in text:
+            failures.append(f"shows staff-only UI: {staff_text!r}. Run hide-staff-ui.js first")
+    if not args.allow_admin_word and "admin" in lines:
+        failures.append("shows staff-only UI: the Admin link. Run hide-staff-ui.js first")
     for expected in args.expect:
         if normalise(expected) not in text:
             failures.append(f"expected text not found: {expected!r}")
 
     summary = (
         f"{width}x{height}, top colour {dominant_share:.0%}, crispness {crisp:.2f}, "
-        f"repeated lines {duplicates:.0%}, noise {noise:.3f}, {len(ocr.stdout.splitlines())} text lines"
+        f"repeated lines {duplicates:.0%}, ringing {noise:.3f}, {len(ocr.stdout.splitlines())} text lines"
     )
     if failures:
         print(f"FAIL {path}: {summary}")
