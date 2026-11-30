@@ -109,7 +109,24 @@ The AI Reviewer is designed to paraphrase what it needs from the ticket rather t
 
 #### Related code {: id="related-code"}
 
-The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. For example, if a pull request swaps the order of a function's parameters, the AI Reviewer can flag that a caller in another file still passes the old order. It comments only on the pull request changes, not on the related code.
+The AI Reviewer also reads code from outside the pull request that relates to the changes: the code your changes use, the code that calls or imports what you changed, and the related tests. This helps it catch changes that break other parts of the repository. It comments only on the pull request changes, not on the related code.
+
+For example, a pull request swaps the parameters of `shippingCost` in `shipping.ts`:
+
+```diff
+-export function shippingCost(weightKg: number, distanceKm: number): number {
++export function shippingCost(distanceKm: number, weightKg: number): number {
+```
+
+The pull request doesn't change `checkout.ts`, which still calls the function with the old order:
+
+```typescript
+const total = memberTotal(order.items) + shippingCost(order.weightKg, order.distanceKm);
+```
+
+The AI Reviewer reads `checkout.ts` as related code and comments on the changed line in `shipping.ts`:
+
+> Shipping totals are wrong for checkout because the function now expects `(distanceKm, weightKg)` while the existing caller passes `(weightKg, distanceKm)`. Update the caller or preserve the original parameter order, and add a regression test covering both values.
 
 #### Custom Instructions
 
