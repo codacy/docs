@@ -36,6 +36,8 @@ tools/*.csv
 # Per-user Claude Code permission grants and scratch worktrees. Everything else in
 # .claude/ is the shared, committed docs-writing system and stays tracked.
 .claude/settings.local.json
+# Screenshot hide list: UI only some accounts see. Kept off this public repo.
+.claude/screenshots.local.json
 .claude/worktrees/
 .claude/plans/
 .venv/
