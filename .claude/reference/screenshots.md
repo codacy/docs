@@ -26,8 +26,9 @@ organization and repository to use: the data must be fine to publish.
 Chrome keeps zoom per site:
 
 > In the Chrome window Claude is using, click into a Codacy tab and press **Cmd+0**. Make it a
-> normal window on your laptop screen: not full screen (**Ctrl+Cmd+F**) and not tiled
-> (**Window › Move & Resize › Return to Previous Size**). Tell me when it's done.
+> normal window on your laptop screen: not full screen (**Ctrl+Cmd+F**) and not tiled to a corner
+> or half of the screen (**Window › Move & Resize › Center**, or drag it somewhere else). Tell me
+> when it's done.
 
 1.  **Check the page.** Run `JSON.stringify({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio })`.
     `dpr` must be 2: if not, ask again, or ask them to set **Settings › Appearance › Page zoom** to
