@@ -108,8 +108,6 @@ Use a Codacy configuration file if you want your exclusions reviewed in pull req
 
 When a repository has a Codacy configuration file, the **Ignore rules** tab shows the banner **Ignores are managed by your configuration file** and the list is read-only. To change what Codacy ignores, edit the configuration file on your default branch. To move to ignore rules, delete the configuration file from your default branch and then add its `exclude_paths` as ignore rules.
 
-![The Ignore rules tab when the repository has a Codacy configuration file](images/ignored-files-configuration-file.png)
-
 ## Limits
 
 Each repository can have up to:
