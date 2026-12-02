@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-09 08:48:28">
+    <meta http-equiv="last-modified" content="2026-12-02 10:41:38">
   
 
     
@@ -1936,6 +1936,15 @@
     <span class="md-ellipsis">
       
         Installing the Jira integration
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#what-to-do-when-codacy-loses-access-to-jira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do when Codacy loses access to Jira
       
     </span>
   </a>
@@ -9927,6 +9936,15 @@
   </a>
   
 </li><li class="md-nav__item">
+  <a href="#what-to-do-when-codacy-loses-access-to-jira" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to do when Codacy loses access to Jira
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#uninstalling-the-jira-integration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10050,6 +10068,51 @@
 </ol>
 <p>After installing, Codacy imports all open Jira issues labeled <strong>security</strong> and created up to 90 days before the integration and then retrieves updates from Jira once a day.</p>
 <p>For more information on how this integration works, see <a href="../../../security/findings/#opening-and-closing-items">how Codacy manages security items</a> and <a href="../../../security/findings/#item-severities-and-deadlines">how Codacy assigns security item severities</a>.</p>
+<h2 id="what-to-do-when-codacy-loses-access-to-jira">What to do when Codacy loses access to Jira<a class="headerlink" href="#what-to-do-when-codacy-loses-access-to-jira" title="Permanent link">#</a></h2>
+<p>Codacy accesses Jira with the access token of the Jira account that installed the integration. If Jira rejects that token, Codacy loses access to your Jira site until an organization admin or manager reconnects Jira.</p>
+<p>While Codacy has no access to Jira:</p>
+<ul>
+<li>Codacy can't create Jira tickets, so <strong>Create Jira ticket</strong> is disabled on issues, findings, dependencies, and files.</li>
+<li>Codacy stops importing Jira issues and their updates into <a href="../../../security/">Security and risk management</a>.</li>
+<li>The security items and Jira tickets you already have stay in Codacy.</li>
+</ul>
+<p>Jira doesn't tell Codacy why it rejected the token. The usual causes are:</p>
+<ul>
+<li>The Jira account that installed the integration changed its password.</li>
+<li>That account lost access to the Jira site, or was deactivated.</li>
+<li>The token went 90 days without being used.</li>
+</ul>
+<h3 id="how-do-i-know-codacy-lost-access-to-jira">How do I know Codacy lost access to Jira?<a class="headerlink" href="#how-do-i-know-codacy-lost-access-to-jira" title="Permanent link">#</a></h3>
+<ul>
+<li>On your organization <strong>Integrations</strong> page, Jira shows <strong>access lost</strong>.</li>
+<li>The page <strong>Jira</strong> shows the banner <strong>Codacy lost access to your Jira site</strong>, with the date Codacy lost access, the Jira site, and the email of the person who connected Jira.</li>
+<li>Organization admins and managers also see the banner at the top of the organization pages. Dismissing it hides it until the next time Codacy loses access.</li>
+<li><strong>Create Jira ticket</strong> shows a tooltip that links to the Jira integration page.</li>
+</ul>
+<h3 id="reconnecting-jira">Reconnecting Jira<a class="headerlink" href="#reconnecting-jira" title="Permanent link">#</a></h3>
+<p>Reconnecting gives Codacy a new access token for the same Jira site. It keeps your settings, security items, and linked Jira tickets.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Don't uninstall the Jira integration to fix lost access. Uninstalling deletes all associated open items. Installing again only imports open Jira issues labeled <strong>security</strong> and created up to 90 days before the new installation, as new items, so items from older Jira issues are lost.</p>
+</div>
+<p>To reconnect Jira:</p>
+<ol>
+<li>
+<p>Open your organization <strong>Integrations</strong>, page <strong>Jira</strong>, and click <strong>Reconnect Jira</strong> to proceed to Atlassian's website. You can also click <strong>Reconnect Jira</strong> on the banner at the top of the organization pages.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only organization admins and managers can reconnect Jira. Other members see who to ask instead.</p>
+</div>
+</li>
+<li>
+<p>On Atlassian's website, sign in with a Jira account that has admin permissions and access to the same Jira site, then authorize Codacy. To connect a different Jira site, uninstall the integration and install it again.</p>
+<p>If you authorize a different Jira site, Codacy shows the error <strong>We couldn't complete your request</strong> and doesn't reconnect Jira.</p>
+</li>
+<li>
+<p>Once successful, you're redirected back to Codacy and see the message <strong>Jira reconnected</strong>.</p>
+</li>
+</ol>
+<p>After reconnecting, Codacy resumes creating Jira tickets and retrieving updates from Jira once a day.</p>
 <h2 id="uninstalling-the-jira-integration">Uninstalling the Jira integration<a class="headerlink" href="#uninstalling-the-jira-integration" title="Permanent link">#</a></h2>
 <p>To uninstall the Jira integration, open your organization <strong>Integrations</strong>, page <strong>Jira</strong>, then click <strong>Uninstall Jira</strong> and confirm.</p>
 <div class="admonition important">
@@ -10105,7 +10168,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-09 08:48:28"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 9, 2026 08:48:28 UTC">November 9, 2026</span></time>
+    <time datetime="2026-12-02 10:41:38"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 10:41:38 UTC">December 2, 2026</span></time>
   </aside>
 
 
