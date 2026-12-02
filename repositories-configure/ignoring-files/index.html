@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Ignore or exclude files from the Codacy analysis and see the list of files that Codacy already ignores by default.">
+        <meta name="description" content="Ignore files, folders, and globs from the Codacy analysis with ignore rules, choose between ignore rules and a Codacy configuration file, and see the files that Codacy ignores by default.">
       
       
         <meta name="author" content="support@codacy.com (Codacy Support)">
@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-01-06 10:34:22">
+    <meta http-equiv="last-modified" content="2026-12-02 08:58:52">
   
 
     
@@ -1088,6 +1088,60 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#adding-ignore-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding ignore rules
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#path-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing a path
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#specific-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignoring files for specific tools
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#managing-ignore-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing ignore rules
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#ignore-rules-or-configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing between ignore rules and a Codacy configuration file
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#default-ignored-files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2659,6 +2713,27 @@
   
   
   
+    <li class="md-nav__item"><a href="../../chart/using-codacy/ignoring-files/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ignoring files
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
     <li class="md-nav__item"><a href="../../chart/using-codacy/security-monitor/" class="md-nav__link">
   
   
@@ -2692,10 +2767,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_10_3_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_10_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_10_3_6" id="__nav_1_10_3_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_10_3_7" id="__nav_1_10_3_7_label" tabindex="0">
             
   
   
@@ -2714,8 +2789,8 @@
             <span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M184 112l144 144-144 144"/></svg></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_1_10_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_10_3_6"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_1_10_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_10_3_7"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>
   
     Repository integrations
   
@@ -9870,6 +9945,60 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#adding-ignore-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding ignore rules
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#path-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing a path
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#specific-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignoring files for specific tools
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#managing-ignore-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Managing ignore rules
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#ignore-rules-or-configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing between ignore rules and a Codacy configuration file
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#default-ignored-files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9938,34 +10067,99 @@
 <div class="admonition info">
 <p class="admonition-title">Organization admins can <a href="../../organizations/roles-and-permissions-for-organizations/#change-analysis-configuration">manage access to this feature</a></p>
 </div>
-<p>In some situations, you may want to ignore or exclude files from the Codacy analysis.</p>
-<p>To exclude files from your repository analysis open your repository <strong>Files</strong>, page. From there, you can select a file and exclude it by clicking on the Ignore file button.</p>
-<p><img width="1854" height="864" decoding="async" alt="Ignoring a file" src="../images/ignoring-a-file.png" /></p>
-<p>To view the current excluded files, select the <strong>Ignored</strong> tab on the same page.</p>
-<p><img width="1853" height="862" decoding="async" loading="lazy" alt="Ignored files" src="../images/ignored-files.png" /></p>
+<p>Ignore generated code, third-party libraries, and other files that aren't relevant to your project, so that Codacy reports issues only on the code your team maintains. To ignore files, add <strong>ignore rules</strong> to your repository: each rule is a file, a folder, or a glob that Codacy skips during analysis. A glob is a path with wildcards, such as <code>*.min.js</code>.</p>
+<p>Ignore rules apply to every branch of the repository, starting from the next analysis. Issues and security findings in the ignored files close as fixed.</p>
+<h2 id="adding-ignore-rules">Adding ignore rules<a class="headerlink" href="#adding-ignore-rules" title="Permanent link">#</a></h2>
+<p>To add ignore rules to a repository:</p>
+<ol>
+<li>
+<p>Open your repository <strong>Files</strong> page and select the <strong>Ignore rules</strong> tab.</p>
+</li>
+<li>
+<p>Click <strong>Add ignore rule</strong>.</p>
+</li>
+<li>
+<p>Under <strong>Paths</strong>, enter the file, folder, or glob to ignore. See <a href="#path-syntax">how to write a path</a>.</p>
+<p>To add more than one rule at a time, click <strong>Add another path</strong>. You can add up to 10 paths at a time.</p>
+</li>
+<li>
+<p>Optionally, expand <strong>Advanced options</strong> to:</p>
+<ul>
+<li><strong>Tools:</strong> Select the tools that skip these paths. By default, a rule applies to <strong>All tools</strong>. See <a href="#specific-tools">ignoring files for specific tools</a>.</li>
+<li><strong>Reason:</strong> Describe why you're ignoring these paths, for example <code>Generated code</code>. The reason appears under the path on the list of ignore rules, so your team knows why the rule exists.</li>
+</ul>
+</li>
+<li>
+<p>Click <strong>Add ignore rule</strong>.</p>
+</li>
+</ol>
+<p><img width="1456" height="819" decoding="async" alt="The Ignore rules tab on the Files page" src="../images/ignored-files.png" /></p>
+<p>You can also ignore a single file from the <strong>Files</strong> page: select the file and click <strong>Ignore file</strong>.</p>
+<p><img width="1456" height="819" decoding="async" loading="lazy" alt="Ignoring a file" src="../images/ignoring-a-file.png" /></p>
+<h2 id="path-syntax">Writing a path<a class="headerlink" href="#path-syntax" title="Permanent link">#</a></h2>
+<p>Paths are relative to the root of your repository and use <code>/</code> to separate folders. They use the same glob syntax as <a href="../codacy-configuration-file/#syntax-for-ignoring-files"><code>exclude_paths</code> in a Codacy configuration file</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Ignored files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/**</code></td>
+<td>The folder <code>docs</code> and everything in it, including nested folders</td>
+</tr>
+<tr>
+<td><code>docs/*</code></td>
+<td>Only the files directly in the folder <code>docs</code></td>
+</tr>
+<tr>
+<td><code>*.min.js</code></td>
+<td>All files ending in <code>.min.js</code>, in any folder</td>
+</tr>
+<tr>
+<td><code>docs/index.md</code></td>
+<td>The file <code>docs/index.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>To ignore a folder, end the path with <code>/**</code>, not with <code>/</code>. Codacy doesn't accept:</p>
+<ul>
+<li>Paths that start with <code>!</code>. Add rules only for the paths that you want to ignore. To analyze files that a Codacy default ignores, see <a href="#default-ignored-files">default ignored files</a>.</li>
+<li>Paths that use <code>\</code> to separate folders.</li>
+<li>Paths that match every file in the repository, such as <code>**</code>.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
-<li>
-<p>See below the files that Codacy <a href="#default-ignored-files">ignores by default</a>.</p>
-</li>
 <li>
 <p>You can also ignore files using your own <a href="../configuring-code-patterns/#using-your-own-tool-configuration-files">tool configuration files</a>, although this depends on the option being supported by each tool.</p>
 </li>
 <li>
 <p>To exclude files from coverage analysis only, you must ignore them directly in the tool you're using to generate coverage reports and ensure that the reports you upload to Codacy don't include coverage information for those files.</p>
 </li>
-<li>
-<p>When excluding files from <strong>Duplication</strong> analysis, you must state the <strong>entire path</strong> to the files. Unlike quality analysis, wildcards will not work, resulting in files not being excluded.</p>
-</li>
 </ul>
 </div>
-<p>If you need more flexibility in ignoring files, use a Codacy configuration file to <a href="../codacy-configuration-file/#syntax-for-ignoring-files">define a custom list of file paths to exclude</a>.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>If your repository has a <a href="../codacy-configuration-file/">Codacy configuration file</a>, the <strong>Ignored files</strong> settings defined on the Codacy UI don't apply and you must <a href="../codacy-configuration-file/#ignore-files">ignore files using the configuration file</a> instead.</p>
-</div>
-<p><img width="583" height="298" decoding="async" loading="lazy" alt="Ignored files" src="../images/ignored-files-configuration-file.png" /></p>
+<h2 id="specific-tools">Ignoring files for specific tools<a class="headerlink" href="#specific-tools" title="Permanent link">#</a></h2>
+<p>By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under <strong>Advanced options</strong> › <strong>Tools</strong> when you add the rule, or under <strong>Tools</strong> when you edit it. The tools that you don't select still analyze the files.</p>
+<p>For example, ignore <code>tests/**</code> only for the tools that report issues you don't fix in test code, and keep analyzing your tests for security issues with the other tools.</p>
+<p>The <strong>Tools</strong> column on the list of ignore rules shows which tools each rule applies to.</p>
+<h2 id="managing-ignore-rules">Managing ignore rules<a class="headerlink" href="#managing-ignore-rules" title="Permanent link">#</a></h2>
+<p>The <strong>Matching files</strong> column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows <strong>Not analyzed yet</strong> until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.</p>
+<p>To edit or delete a rule, click the <strong>⋯</strong> menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.</p>
+<p>The list also shows the <a href="#default-ignored-files">paths that Codacy ignores by default</a> that match files in your repository. You can't edit or delete them.</p>
+<h2 id="ignore-rules-or-configuration-file">Choosing between ignore rules and a Codacy configuration file<a class="headerlink" href="#ignore-rules-or-configuration-file" title="Permanent link">#</a></h2>
+<p>You can also ignore files with <code>exclude_paths</code> in a <a href="../codacy-configuration-file/#ignore-files">Codacy configuration file</a>. <strong>If your repository has a <code>.codacy.yml</code> or <code>.codacy.yaml</code> file on its default branch, none of its ignore rules apply,</strong> even if the file doesn't use <code>exclude_paths</code>. The <strong>Ignore rules</strong> tab becomes read-only, and you ignore files by committing changes to the configuration file.</p>
+<p>Use a configuration file if you need to analyze files that a Codacy default ignores, with <a href="../codacy-configuration-file/#include-files"><code>include_paths</code></a>, if you use it for other settings, or if you want changes to what Codacy ignores reviewed in pull requests. Otherwise, use ignore rules: you manage them on the Codacy UI, without a commit, and they apply to every branch.</p>
+<p>To move to ignore rules, delete the configuration file from your default branch and then add its <code>exclude_paths</code> as ignore rules. The file's other settings stop applying too.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">#</a></h2>
+<p>Each repository can have up to:</p>
+<ul>
+<li><strong>5,000 file and folder rules.</strong></li>
+<li><strong>A limited number of globs.</strong> Plain folders, such as <code>docs/**</code>, and lists of file extensions, such as <code>**/*.{ts,tsx}</code>, don't count toward this limit. A glob with several alternatives can count more than once.</li>
+</ul>
+<p>When a repository reaches a limit, Codacy doesn't add the new rule and shows a message that names the limit. To add more rules, delete the rules that you no longer need, starting with the ones with 0 matching files, or replace several rules with one folder rule. For example, one rule <code>src/generated/**</code> replaces a rule for each file in that folder.</p>
 <h2 id="default-ignored-files">Default ignored files<a class="headerlink" href="#default-ignored-files" title="Permanent link">#</a></h2>
 <p>By default, Codacy ignores all the files that match the regular expressions below. If you need to analyze files that match these regular expressions, use a Codacy configuration file to <a href="../codacy-configuration-file/#include-files">define a custom list of file paths to include</a>.</p>
 <div class="highlight"><pre><span></span><code>.*[\.-]min\.css
@@ -10005,7 +10199,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-01-06 10:34:22"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 6, 2026 10:34:22 UTC">January 6, 2026</span></time>
+    <time datetime="2026-12-02 08:58:52"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 08:58:52 UTC">December 2, 2026</span></time>
   </aside>
 
 
