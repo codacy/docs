@@ -10060,7 +10060,7 @@
 </li>
 <li>
 <p>Update the ConfigMap of <code>codacy-worker-manager</code>:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>configmap/codacy-worker-manager<span class="w"> </span>--namespace<span class="w"> </span>codacy<span class="w"> </span>--type<span class="w"> </span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">&#39;{&quot;data&quot;:{&quot;CONFIG_FORCE_codacy_kubernetes_scheduler_enable&quot;: &quot;false&quot;,&quot;CONFIG_FORCE_codacy_kubernetes_scheduler_name&quot;:&quot;default-scheduler&quot;}}&#39;</span>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>patch<span class="w"> </span>configmap/codacy-worker-manager<span class="w"> </span>--namespace<span class="w"> </span>codacy<span class="w"> </span>--type<span class="w"> </span>merge<span class="w"> </span>--patch<span class="w"> </span><span class="s1">'{"data":{"CONFIG_FORCE_codacy_kubernetes_scheduler_enable": "false","CONFIG_FORCE_codacy_kubernetes_scheduler_name":"default-scheduler"}}'</span>
 </code></pre></div>
 </li>
 <li>

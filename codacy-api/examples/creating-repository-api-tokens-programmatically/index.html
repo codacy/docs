@@ -10033,14 +10033,14 @@
 </ol>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 
-<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your account API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
-<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
+<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your account API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
+<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
 <span class="nv">REPOSITORY</span><span class="o">=</span><span class="nv">$1</span>
 
-curl<span class="w"> </span>-sX<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/tokens&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;.data | .token&quot;</span>
+curl<span class="w"> </span>-sX<span class="w"> </span>POST<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/tokens"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".data | .token"</span>
 </code></pre></div>
 <p>Example usage and output</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>./create-token.sh<span class="w"> </span>website
@@ -10060,26 +10060,26 @@ curl<span class="w"> </span>-sX<span class="w"> </span>POST<span class="w"> </sp
 </ol>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 
-<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your account API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
-<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
+<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your account API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
+<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
 
-<span class="nv">repositories</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">                    </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">               </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;.data[] | .name&quot;</span><span class="k">)</span>
+<span class="nv">repositories</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                    </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">               </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".data[] | .name"</span><span class="k">)</span>
 
-<span class="nv">count</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$repositories</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
-<span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;Create repository tokens for </span><span class="nv">$count</span><span class="s2"> repositories? (y/n) &quot;</span><span class="w"> </span>choice
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$choice</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;y&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$repositories</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>repository<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$repository</span><span class="s2">,&quot;</span>
-<span class="w">        </span>curl<span class="w"> </span>-sX<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$repository</span><span class="s2">/tokens&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">        </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;.data | .token&quot;</span>
+<span class="nv">count</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$repositories</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="nb">read</span><span class="w"> </span>-p<span class="w"> </span><span class="s2">"Create repository tokens for </span><span class="nv">$count</span><span class="s2"> repositories? (y/n) "</span><span class="w"> </span>choice
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$choice</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"y"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$repositories</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>repository<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$repository</span><span class="s2">,"</span>
+<span class="w">        </span>curl<span class="w"> </span>-sX<span class="w"> </span>POST<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$repository</span><span class="s2">/tokens"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">        </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".data | .token"</span>
 <span class="w">        </span>sleep<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="c1"># Wait 2 seconds</span>
 <span class="w">    </span><span class="k">done</span>
 <span class="k">else</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;No changes made.&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"No changes made."</span><span class="p">;</span>
 <span class="k">fi</span>
 </code></pre></div>
 <p>Example output:</p>
@@ -10100,14 +10100,14 @@ website,&lt;new repository API token&gt;
 <li>Calls the endpoint <a href="https://api.codacy.com/api/api-docs#listrepositoryapitokens">listRepositoryApiTokens</a> to list the repository API tokens available on the repository and uses <a href="https://github.com/stedolan/jq">jq</a> to obtain only the token strings, or exit with a non-zero status if the repository doesn't have any repository API tokens created yet.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
-<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your account API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
-<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
+<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your account API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
+<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
 <span class="nv">REPOSITORY</span><span class="o">=</span><span class="nv">$1</span>
 
-curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/tokens&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s2">&quot;.data[] | .token&quot;</span>
+curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/tokens"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-er<span class="w"> </span><span class="s2">".data[] | .token"</span>
 </code></pre></div>
 <p>Example usage to obtain only the repository API token created most recently for the repository:</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>./list-tokens.sh<span class="w"> </span>website<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span>

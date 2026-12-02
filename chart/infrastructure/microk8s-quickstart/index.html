@@ -10071,7 +10071,7 @@ sudo<span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span><
 <li>
 <p>Configure MicroK8s to allow privileged containers:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/snap/microk8s/current/args
-<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;--allow-privileged=true&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/var/snap/microk8s/current/args/kube-apiserver
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"--allow-privileged=true"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/var/snap/microk8s/current/args/kube-apiserver
 microk8s.status<span class="w"> </span>--wait-ready
 </code></pre></div>
 </li>

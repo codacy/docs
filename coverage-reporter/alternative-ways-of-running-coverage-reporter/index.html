@@ -10121,15 +10121,15 @@
 <ul>
 <li>
 <p>Using Codacy's public S3:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">LATEST_VERSION</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://artifacts.codacy.com/bin/codacy-coverage-reporter/latest<span class="k">)</span><span class="s2">&quot;</span>
-curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter<span class="w"> </span><span class="s2">&quot;https://artifacts.codacy.com/bin/codacy-coverage-reporter/</span><span class="si">${</span><span class="nv">LATEST_VERSION</span><span class="si">}</span><span class="s2">/codacy-coverage-reporter-linux&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nv">LATEST_VERSION</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://artifacts.codacy.com/bin/codacy-coverage-reporter/latest<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter<span class="w"> </span><span class="s2">"https://artifacts.codacy.com/bin/codacy-coverage-reporter/</span><span class="si">${</span><span class="nv">LATEST_VERSION</span><span class="si">}</span><span class="s2">/codacy-coverage-reporter-linux"</span>
 chmod<span class="w"> </span>+x<span class="w"> </span>codacy-coverage-reporter
 ./codacy-coverage-reporter<span class="w"> </span>report
 </code></pre></div>
 </li>
 <li>
 <p>Using GitHub:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://api.github.com/repos/codacy/codacy-coverage-reporter/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.assets | map({name, browser_download_url} | select(.name | contains(&quot;codacy-coverage-reporter-linux&quot;))) | .[0].browser_download_url&#39;</span><span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://api.github.com/repos/codacy/codacy-coverage-reporter/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.assets | map({name, browser_download_url} | select(.name | contains("codacy-coverage-reporter-linux"))) | .[0].browser_download_url'</span><span class="k">)</span><span class="s2">"</span>
 chmod<span class="w"> </span>+x<span class="w"> </span>codacy-coverage-reporter
 ./codacy-coverage-reporter<span class="w"> </span>report
 </code></pre></div>
@@ -10141,14 +10141,14 @@ chmod<span class="w"> </span>+x<span class="w"> </span>codacy-coverage-reporter
 <ul>
 <li>
 <p>Using Codacy's public store:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">LATEST_VERSION</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://artifacts.codacy.com/bin/codacy-coverage-reporter/latest<span class="k">)</span><span class="s2">&quot;</span>
-curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span><span class="s2">&quot;https://artifacts.codacy.com/bin/codacy-coverage-reporter/</span><span class="si">${</span><span class="nv">LATEST_VERSION</span><span class="si">}</span><span class="s2">/codacy-coverage-reporter-assembly.jar&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nv">LATEST_VERSION</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-Ls<span class="w"> </span>https://artifacts.codacy.com/bin/codacy-coverage-reporter/latest<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-Ls<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span><span class="s2">"https://artifacts.codacy.com/bin/codacy-coverage-reporter/</span><span class="si">${</span><span class="nv">LATEST_VERSION</span><span class="si">}</span><span class="s2">/codacy-coverage-reporter-assembly.jar"</span>
 java<span class="w"> </span>-jar<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span>report
 </code></pre></div>
 </li>
 <li>
 <p>Using GitHub:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-LS<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>curl<span class="w"> </span>-LSs<span class="w"> </span>https://api.github.com/repos/codacy/codacy-coverage-reporter/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.assets | map({name, browser_download_url} | select(.name | endswith(&quot;.jar&quot;))) | .[0].browser_download_url&#39;</span><span class="k">)</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-LS<span class="w"> </span>-o<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-LSs<span class="w"> </span>https://api.github.com/repos/codacy/codacy-coverage-reporter/releases/latest<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.assets | map({name, browser_download_url} | select(.name | endswith(".jar"))) | .[0].browser_download_url'</span><span class="k">)</span><span class="s2">"</span>
 java<span class="w"> </span>-jar<span class="w"> </span>codacy-coverage-reporter-assembly.jar<span class="w"> </span>report
 </code></pre></div>
 </li>
@@ -10195,8 +10195,8 @@ sbt<span class="w"> </span>assembly
 <h3 id="gradle-task">Gradle task<a class="headerlink" href="#gradle-task" title="Permanent link">#</a></h3>
 <p>If you're using Gradle to automate your CI/CD you can add use the following example task, where <code>&lt;COVERAGE_REPORT_TASK&gt;</code> is the name of the task that generates your coverage report:</p>
 <div class="highlight"><pre><span></span><code><span class="n">task</span><span class="w"> </span><span class="nf">uploadCoverage</span><span class="o">(</span><span class="nl">type:</span><span class="n">Exec</span><span class="o">,</span><span class="w"> </span><span class="nl">dependsOn:</span><span class="w"> </span><span class="o">&lt;</span><span class="n">COVERAGE_REPORT_TASK</span><span class="o">&gt;)</span><span class="w"> </span><span class="o">{</span>
-<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="s1">&#39;Uploads coverage data to Codacy.&#39;</span>
-<span class="w">    </span><span class="n">commandLine</span><span class="w"> </span><span class="s1">&#39;bash&#39;</span><span class="o">,</span><span class="w"> </span><span class="s1">&#39;-c&#39;</span><span class="o">,</span><span class="w"> </span><span class="s1">&#39;bash &lt;(curl -Ls https://coverage.codacy.com/get.sh) report&#39;</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="s1">'Uploads coverage data to Codacy.'</span>
+<span class="w">    </span><span class="n">commandLine</span><span class="w"> </span><span class="s1">'bash'</span><span class="o">,</span><span class="w"> </span><span class="s1">'-c'</span><span class="o">,</span><span class="w"> </span><span class="s1">'bash &lt;(curl -Ls https://coverage.codacy.com/get.sh) report'</span>
 <span class="o">}</span>
 </code></pre></div>
 

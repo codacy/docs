@@ -10066,37 +10066,37 @@ codacy-analysis<span class="w"> </span>upload<span class="w"> </span>dartanalyze
 <p>On <code>pull_request</code> events, the action uploads the results for the pull request's head commit. Check out that commit with <code>ref:</code> as in the examples below, otherwise line numbers can point at the wrong lines.</p>
 <p>The examples set up Dart and resolve the packages before running the action. For a Flutter project, use a Flutter setup action and <code>flutter pub get</code> instead.</p>
 <h3 id="using-a-project-token">Using a project token<a class="headerlink" href="#using-a-project-token" title="Permanent link">#</a></h3>
-<div class="highlight"><pre><span></span><code>- uses: actions/checkout@v4
-  with:
-    ref: ${{ github.event.pull_request.head.sha || github.sha }}
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.event.pull_request.head.sha || github.sha }}</span>
 
-- uses: dart-lang/setup-dart@v1
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dart-lang/setup-dart@v1</span>
 
-- run: dart pub get
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dart pub get</span>
 
-- name: Run Codacy Analysis CLI
-  uses: codacy/analysis-cli-action@v1
-  with:
-    project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
-    tool: dartanalyzer
-    upload: true
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run Codacy Analysis CLI</span>
+<span class="w">  </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">codacy/analysis-cli-action@v1</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">project-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.CODACY_PROJECT_TOKEN }}</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dartanalyzer</span>
+<span class="w">    </span><span class="nt">upload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <h3 id="using-an-account-api-token">Using an account API token<a class="headerlink" href="#using-an-account-api-token" title="Permanent link">#</a></h3>
 <p>The action takes the provider, organization, and repository from the workflow. Set <code>provider</code>, <code>owner</code>, and <code>repository</code> only if the repository is on Codacy under different names.</p>
-<div class="highlight"><pre><span></span><code>- uses: actions/checkout@v4
-  with:
-    ref: ${{ github.event.pull_request.head.sha || github.sha }}
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ref</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.event.pull_request.head.sha || github.sha }}</span>
 
-- uses: dart-lang/setup-dart@v1
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dart-lang/setup-dart@v1</span>
 
-- run: dart pub get
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dart pub get</span>
 
-- name: Run Codacy Analysis CLI
-  uses: codacy/analysis-cli-action@v1
-  with:
-    api-token: ${{ secrets.CODACY_API_TOKEN }}
-    tool: dartanalyzer
-    upload: true
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Run Codacy Analysis CLI</span>
+<span class="w">  </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">codacy/analysis-cli-action@v1</span>
+<span class="w">  </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">api-token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.CODACY_API_TOKEN }}</span>
+<span class="w">    </span><span class="nt">tool</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dartanalyzer</span>
+<span class="w">    </span><span class="nt">upload</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Tokens should be stored in the repository secrets.</p>

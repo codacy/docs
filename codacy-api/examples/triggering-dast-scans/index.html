@@ -10045,34 +10045,34 @@
 </div>
 <p>To create a target, use the following API request:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/<span class="o">{</span>GIT_PROVIDER<span class="o">}</span>/<span class="o">{</span>ORGANIZATION<span class="o">}</span>/dast/targets<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;api-token: {API_KEY}&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">        &quot;url&quot;: {TARGET_URL},</span>
-<span class="s1">        &quot;targetType&quot;: {TARGET_TYPE},</span>
-<span class="s1">        &quot;apiDefinitionUrl&quot;: {API_DEFINITION_URL},</span>
-<span class="s1">        &quot;apiAuthHeaders&quot;: {</span>
-<span class="s1">          &quot;{HEADER_NAME}&quot;: &quot;{HEADER_VALUE}&quot;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"api-token: {API_KEY}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">        "url": {TARGET_URL},</span>
+<span class="s1">        "targetType": {TARGET_TYPE},</span>
+<span class="s1">        "apiDefinitionUrl": {API_DEFINITION_URL},</span>
+<span class="s1">        "apiAuthHeaders": {</span>
+<span class="s1">          "{HEADER_NAME}": "{HEADER_VALUE}"</span>
 <span class="s1">        },</span>
-<span class="s1">        &quot;repositoryName&quot;: {REPOSITORY_NAME}</span>
-<span class="s1">      }&#39;</span>
+<span class="s1">        "repositoryName": {REPOSITORY_NAME}</span>
+<span class="s1">      }'</span>
 </code></pre></div>
 <p>To create a web app target that <a href="../../../security/app-scanning/#scanning-a-web-app-behind-a-login">signs in through a login form</a>, send <code>formLogin</code> instead of the API fields:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/<span class="o">{</span>GIT_PROVIDER<span class="o">}</span>/<span class="o">{</span>ORGANIZATION<span class="o">}</span>/dast/targets<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;api-token: {API_KEY}&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">        &quot;url&quot;: {TARGET_URL},</span>
-<span class="s1">        &quot;targetType&quot;: &quot;webapp&quot;,</span>
-<span class="s1">        &quot;formLogin&quot;: {</span>
-<span class="s1">          &quot;username&quot;: {LOGIN_USERNAME},</span>
-<span class="s1">          &quot;password&quot;: {LOGIN_PASSWORD},</span>
-<span class="s1">          &quot;loginPageUrl&quot;: {LOGIN_PAGE_URL}</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"api-token: {API_KEY}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">        "url": {TARGET_URL},</span>
+<span class="s1">        "targetType": "webapp",</span>
+<span class="s1">        "formLogin": {</span>
+<span class="s1">          "username": {LOGIN_USERNAME},</span>
+<span class="s1">          "password": {LOGIN_PASSWORD},</span>
+<span class="s1">          "loginPageUrl": {LOGIN_PAGE_URL}</span>
 <span class="s1">        },</span>
-<span class="s1">        &quot;repositoryName&quot;: {REPOSITORY_NAME}</span>
-<span class="s1">      }&#39;</span>
+<span class="s1">        "repositoryName": {REPOSITORY_NAME}</span>
+<span class="s1">      }'</span>
 </code></pre></div>
 <p>Replace the placeholders with your own values:</p>
 <table>
@@ -10112,7 +10112,7 @@
 <tr>
 <td><strong>API_DEFINITION_URL</strong></td>
 <td>false *</td>
-<td>The URL to a publicly accessible OpenAPI specification.<br/><strong>* Required for OpenAPI targets</strong></td>
+<td>The URL to a publicly accessible OpenAPI specification.<br/>*** Required for OpenAPI targets**</td>
 </tr>
 <tr>
 <td><strong>HEADER_NAME</strong></td>
@@ -10127,12 +10127,12 @@
 <tr>
 <td><strong>LOGIN_USERNAME</strong></td>
 <td>false *</td>
-<td>Username of the test account the scan signs in with.<br/><strong>* Required with <code>formLogin</code>, which is only allowed for <code>webapp</code> targets</strong></td>
+<td>Username of the test account the scan signs in with.<br/>*** Required with <code>formLogin</code>, which is only allowed for <code>webapp</code> targets**</td>
 </tr>
 <tr>
 <td><strong>LOGIN_PASSWORD</strong></td>
 <td>false *</td>
-<td>Password of that account. Codacy encrypts it and never returns it.<br/><strong>* Required with <code>formLogin</code></strong></td>
+<td>Password of that account. Codacy encrypts it and never returns it.<br/>*** Required with <code>formLogin</code>**</td>
 </tr>
 <tr>
 <td><strong>LOGIN_PAGE_URL</strong></td>
@@ -10154,8 +10154,8 @@
 <h2 id="trigger-dast-analysis-scans">Trigger DAST analysis scans<a class="headerlink" href="#trigger-dast-analysis-scans" title="Permanent link">#</a></h2>
 <p>Once your targets are created you can trigger an analysis by calling the '<a href="https://api.codacy.com/api/api-docs#analyzedasttarget">Analyze DAST target</a>' endpoint.</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/<span class="o">{</span>GIT_PROVIDER<span class="o">}</span>/<span class="o">{</span>ORGANIZATION<span class="o">}</span>/dast/targets/<span class="o">{</span>DAST_TARGET_ID<span class="o">}</span>/analyze<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;api-token: {API_KEY}&quot;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"api-token: {API_KEY}"</span>
 </code></pre></div>
 <p>Replace the placeholders with your own values:</p>
 <ul>
@@ -10167,15 +10167,15 @@
 <p>Scans occur asynchronously. To monitor an ongoing scan you can use the <a href="../../../security/app-scanning/#app-scanning">target management page in Codacy</a>. Once completed, you can access all scan results by navigating to the <strong>Security dashboard</strong>, selecting the <strong>Findings tab</strong> and filtering by <strong>Scan types &gt; DAST/App scanning</strong>, or by clicking on a configured target to expand all of that target's results.
 Additionaly, you can use the <code>SearchSRMItems</code> endpoint to filter findings by their DAST target URL with the following request:
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/gh/codacy/security/items/search<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;api-token: {API_KEY}&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;statuses&quot;:[&quot;OnTrack&quot;,&quot;Overdue&quot;,&quot;DueSoon&quot;],&quot;dastTargetUrls&quot;:[&quot;example.com]}&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"api-token: {API_KEY}"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"statuses":["OnTrack","Overdue","DueSoon"],"dastTargetUrls":["example.com]}'</span>
 </code></pre></div></p>
 <h2 id="checking-the-last-authentication-result">Checking the last authentication result<a class="headerlink" href="#checking-the-last-authentication-result" title="Permanent link">#</a></h2>
 <p>To check whether a target's credentials worked on its last finished scan, call the '<a href="https://api.codacy.com/api/api-docs#getdasttargets">Get DAST targets</a>' endpoint:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>https://app.codacy.com/api/v3/organizations/<span class="o">{</span>GIT_PROVIDER<span class="o">}</span>/<span class="o">{</span>ORGANIZATION<span class="o">}</span>/dast/targets<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;api-token: {API_KEY}&quot;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"api-token: {API_KEY}"</span>
 </code></pre></div>
 <p>Each target in the response includes these fields:</p>
 <ul>

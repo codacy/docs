@@ -10128,7 +10128,7 @@
 </code></pre></div>
 <h2 id="upgrade-failed-cannot-patch-codacy-minio">Upgrade failed: <code>cannot patch "codacy-minio"</code><a class="headerlink" href="#upgrade-failed-cannot-patch-codacy-minio" title="Permanent link">#</a></h2>
 <p>If you download and use an updated <code>values-production.yaml</code> file while upgrading to <a href="https://docs.codacy.com/release-notes/self-hosted/self-hosted-v9.0.0/">Codacy Self-hosted 9.0.0</a>, you'll get the following error:</p>
-<div class="highlight"><pre><span></span><code>Error: UPGRADE FAILED: cannot patch &quot;codacy-minio&quot; with kind PersistentVolumeClaim: persistentvolumeclaims &quot;codacy-minio&quot; is forbidden: only dynamically provisioned pvc can be resized and the storageclass that provisions the pvc must support resize
+<div class="highlight"><pre><span></span><code>Error: UPGRADE FAILED: cannot patch "codacy-minio" with kind PersistentVolumeClaim: persistentvolumeclaims "codacy-minio" is forbidden: only dynamically provisioned pvc can be resized and the storageclass that provisions the pvc must support resize
 </code></pre></div>
 <p>This happens because <a href="https://github.com/codacy/chart/commit/40a158f8b6f62a6f90387060b86fe1dd8d008ed5">we updated the MinIO PVC size</a>. As a workaround, you can either:</p>
 <ul>

@@ -10241,11 +10241,11 @@ codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--output-f
 <p>Analyze a single file, a subdirectory, or a glob by passing it as the argument. Quote globs so your shell doesn't expand them first:</p>
 <div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>./src/main.py
 codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>./src/api/
-codacy-analysis<span class="w"> </span>analyze<span class="w"> </span><span class="s2">&quot;src/**/*.ts&quot;</span>
+codacy-analysis<span class="w"> </span>analyze<span class="w"> </span><span class="s2">"src/**/*.ts"</span>
 </code></pre></div>
 <p><code>--files</code> takes several paths or globs at once and can be repeated:</p>
 <div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--files<span class="w"> </span>src/a.py<span class="w"> </span>src/b.py
-codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--files<span class="w"> </span><span class="s2">&quot;**/*.py&quot;</span><span class="w"> </span>--files<span class="w"> </span><span class="s2">&quot;**/*.rs&quot;</span>
+codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--files<span class="w"> </span><span class="s2">"**/*.py"</span><span class="w"> </span>--files<span class="w"> </span><span class="s2">"**/*.rs"</span>
 </code></pre></div>
 <p>The git-aware flags scope the run to what changed. They're mutually exclusive:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Files in the git staging area</span>
@@ -10305,7 +10305,7 @@ codacy-analysis<span class="w"> </span>config<span class="w"> </span>--merge<spa
 <span class="c1"># Only what both files have in common</span>
 codacy-analysis<span class="w"> </span>config<span class="w"> </span>--intersect<span class="w"> </span>--source<span class="w"> </span>a.json<span class="w"> </span>--dest<span class="w"> </span>b.json
 
-<span class="c1"># What the destination has and the source doesn&#39;t</span>
+<span class="c1"># What the destination has and the source doesn't</span>
 codacy-analysis<span class="w"> </span>config<span class="w"> </span>--diff<span class="w"> </span>--source<span class="w"> </span>baseline.json<span class="w"> </span>--dest<span class="w"> </span>.codacy/codacy.config.json
 </code></pre></div>
 <p>Exactly one operation is required, and <code>--source</code> and <code>--dest</code> can't both fall back to the same default file. <code>init</code>, <code>analyze</code>, and <code>update-config</code> all accept <code>--config-file &lt;path&gt;</code> to read or write a configuration outside the default location.</p>

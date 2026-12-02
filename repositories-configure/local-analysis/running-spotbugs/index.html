@@ -10063,14 +10063,14 @@
 <h2 id="detecting-sources-and-compiled-classes">Detecting sources and compiled classes<a class="headerlink" href="#detecting-sources-and-compiled-classes" title="Permanent link">#</a></h2>
 <p>The Codacy Analysis CLI tries to find the compiled classes and map results to the source files automatically. If you use Maven, Gradle, or sbt the Codacy Analysis CLI also detects the default layouts automatically.</p>
 <p>If there is an issue with detection, you can configure these paths manually by adding a <code>.codacy.yml</code> <a href="../../codacy-configuration-file/">Codacy configuration file</a> to the root of the repository:</p>
-<div class="highlight"><pre><span></span><code>---
-engines:
-  spotbugs:
-    modules:
-      - classesDirectories: [ &quot;core/target/classes&quot; ]
-        sourceDirectories:  [ &quot;core/src/main&quot; ]
-      - classesDirectories: [ &quot;api/target/classes&quot; ]
-        sourceDirectories:  [ &quot;api/src/main&quot; ]
+<div class="highlight"><pre><span></span><code><span class="nn">---</span>
+<span class="nt">engines</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">spotbugs</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">modules</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">classesDirectories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">"core/target/classes"</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">sourceDirectories</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">"core/src/main"</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">classesDirectories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">"api/target/classes"</span><span class="w"> </span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">sourceDirectories</span><span class="p">:</span><span class="w">  </span><span class="p p-Indicator">[</span><span class="w"> </span><span class="s">"api/src/main"</span><span class="w"> </span><span class="p p-Indicator">]</span>
 </code></pre></div>
 <h2 id="increasing-the-timeout-to-run-spotbugs">Increasing the timeout to run SpotBugs<a class="headerlink" href="#increasing-the-timeout-to-run-spotbugs" title="Permanent link">#</a></h2>
 <p>When running SpotBugs on the compiled classes of larger projects, the <a href="https://github.com/codacy/codacy-analysis-cli#commands-and-configuration">default execution timeout of 15 minutes</a> may not be enough for SpotBugs to complete the analysis.</p>

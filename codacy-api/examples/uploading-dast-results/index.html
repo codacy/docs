@@ -10018,11 +10018,11 @@
 <p>The DAST report must be under 20MB in size. Please also guarantee that @generated timestamps are in an English locale, and use the default ZAP format (EEE, d MMM yyyy HH:mm:ss), as otherwise the report won't be processed. </p>
 </div>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/security/tools/dast/&lt;TOOL_NAME&gt;/reports<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;api-token: &lt;API_KEY&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: multipart/form-data&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Accept: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-F<span class="w"> </span><span class="s1">&#39;file=@&lt;REPORT_PATH&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-F<span class="w"> </span><span class="s1">&#39;reportFormat=json&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'api-token: &lt;API_KEY&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: multipart/form-data'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Accept: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'file=@&lt;REPORT_PATH&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'reportFormat=json'</span>
 </code></pre></div>
 </li>
 </ol>
@@ -10082,8 +10082,8 @@
 <p>To retrieve a list of uploaded DAST reports, access the Codacy API endpoint <a href="https://api.codacy.com/api/api-docs#listdastreports"><span class="skip-vale">listDASTReports</span></a>:</p>
 <p>GET /organizations/{provider}/{remoteOrganizationName}/security/dast/reports
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span>https://api.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/security/dast/reports<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;api-token: &lt;API_KEY&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Accept: application/json&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'api-token: &lt;API_KEY&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Accept: application/json'</span>
 </code></pre></div></p>
 <p>Replace the placeholders with your own values:</p>
 <ul>
@@ -10138,18 +10138,18 @@
 <li>Defines the path and filename of the file containing the DAST report.</li>
 <li>Calls the endpoint <a href="https://app.codacy.com/api/api-docs#uploaddastreport"><span class="skip-vale">uploadDASTReport</span></a> to upload the report to Codacy.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># e.g., gh for GitHub</span>
-<span class="nv">ORGANIZATION_NAME</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
-<span class="nv">TOOL_NAME</span><span class="o">=</span><span class="s2">&quot;&lt;DAST tool name&gt;&quot;</span><span class="w"> </span><span class="c1"># e.g., ZAP</span>
-<span class="nv">REPORT_FILE_PATH</span><span class="o">=</span><span class="s2">&quot;zap-report.json&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># e.g., gh for GitHub</span>
+<span class="nv">ORGANIZATION_NAME</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
+<span class="nv">TOOL_NAME</span><span class="o">=</span><span class="s2">"&lt;DAST tool name&gt;"</span><span class="w"> </span><span class="c1"># e.g., ZAP</span>
+<span class="nv">REPORT_FILE_PATH</span><span class="o">=</span><span class="s2">"zap-report.json"</span>
 
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/<span class="nv">$GIT_PROVIDER</span>/<span class="nv">$ORGANIZATION_NAME</span>/security/tools/dast/<span class="nv">$TOOL_NAME</span>/reports<span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: multipart/form-data&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Accept: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;file=@</span><span class="nv">$REPORT_FILE_PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;reportFormat=json&quot;</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: multipart/form-data"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Accept: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"file=@</span><span class="nv">$REPORT_FILE_PATH</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"reportFormat=json"</span>
 </code></pre></div>
 
   

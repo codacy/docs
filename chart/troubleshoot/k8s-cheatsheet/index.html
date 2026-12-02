@@ -10133,7 +10133,7 @@ By looking at them you can see if probes are failing, and other important signal
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>svc
 </code></pre></div>
 <p><strong>and</strong></p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>-l<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>svc/&lt;service-name&gt;<span class="w"> </span>-o<span class="o">=</span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">&quot;.spec.selector&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;to_entries|map(&quot;\(.key)=\(.value|tostring)&quot;)|.[]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">&#39;H;${x;s/\n/,/g;s/^,//;p;};d&#39;</span><span class="k">)</span><span class="w"> </span>-f
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>logs<span class="w"> </span>-l<span class="w"> </span><span class="k">$(</span>kubectl<span class="w"> </span>get<span class="w"> </span>svc/&lt;service-name&gt;<span class="w"> </span>-o<span class="o">=</span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s2">".spec.selector"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'to_entries|map("\(.key)=\(.value|tostring)")|.[]'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-e<span class="w"> </span><span class="s1">'H;${x;s/\n/,/g;s/^,//;p;};d'</span><span class="k">)</span><span class="w"> </span>-f
 </code></pre></div>
 <h2 id="open-shell-inside-container">Open shell inside container<a class="headerlink" href="#open-shell-inside-container" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>daemonset/&lt;daemonset-name&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;container-name&gt;<span class="w"> </span>sh
@@ -10145,8 +10145,8 @@ By looking at them you can see if probes are failing, and other important signal
 <h3 id="session-manager-ssh">Session Manager SSH<a class="headerlink" href="#session-manager-ssh" title="Permanent link">#</a></h3>
 <p>When using AWS Session Manager, to connect to the instance where you installed microk8s,
 since the CLI is limited you will benefit from using these aliases:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">alias</span><span class="w"> </span><span class="nv">kubectl</span><span class="o">=</span><span class="s1">&#39;sudo microk8s.kubectl -n &lt;namespace-name&gt;&#39;</span>
-<span class="nb">alias</span><span class="w"> </span><span class="nv">helm</span><span class="o">=</span><span class="s1">&#39;sudo helm&#39;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">alias</span><span class="w"> </span><span class="nv">kubectl</span><span class="o">=</span><span class="s1">'sudo microk8s.kubectl -n &lt;namespace-name&gt;'</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">helm</span><span class="o">=</span><span class="s1">'sudo helm'</span>
 </code></pre></div>
 
   

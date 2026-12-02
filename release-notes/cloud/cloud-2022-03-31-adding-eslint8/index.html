@@ -9992,8 +9992,8 @@
 <ul>
 <li>
 <p>The <code>babel-eslint</code> parser was deprecated on February 26, 2020 in favor of <code>@babel/eslint-parser</code> and removed in ESLint 8. <code>@babel/eslint-parser</code> has stricter requirements compared to its predecessor. If you're using <code>babel-eslint</code> you must update it and relax the requirements:</p>
-<div class="highlight"><pre><span></span><code><span class="gd">-  parser: &quot;babel-eslint&quot;,</span>
-<span class="gi">+  parser: &quot;@babel/eslint-parser&quot;,</span>
+<div class="highlight"><pre><span></span><code><span class="gd">-  parser: "babel-eslint",</span>
+<span class="gi">+  parser: "@babel/eslint-parser",</span>
 <span class="gi">+  parserOptions: {</span>
 <span class="gi">+    requireConfigFile: false,</span>
 <span class="gi">+  },</span>
@@ -10001,11 +10001,11 @@
 </li>
 <li>
 <p>Additionally, if you have <code>.jsx</code> files in your repository you must select the Babel React preset:</p>
-<div class="highlight"><pre><span></span><code><span class="w"> </span> parser: &quot;@babel/eslint-parser&quot;,
+<div class="highlight"><pre><span></span><code><span class="w"> </span> parser: "@babel/eslint-parser",
 <span class="w"> </span> parserOptions: {
 <span class="w"> </span>   requireConfigFile: false,
 <span class="gi">+    babelOptions: {</span>
-<span class="gi">+      presets: [&quot;@babel/preset-react&quot;],</span>
+<span class="gi">+      presets: ["@babel/preset-react"],</span>
 <span class="gi">+    },</span>
 <span class="w"> </span> },
 </code></pre></div>

@@ -10032,11 +10032,11 @@
 <li>
 <p>Upload it to Codacy using the API endpoint <a href="https://app.codacy.com/api/api-docs#uploadimagesbom"><span class="skip-vale">uploadImageSbom</span></a>:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/image-sboms<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;api-token: &lt;API_KEY&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: multipart/form-data&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-F<span class="w"> </span><span class="s1">&#39;sbom=@&lt;SBOM_PATH&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-F<span class="w"> </span><span class="s1">&#39;imageName=&lt;IMAGE_NAME&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-F<span class="w"> </span><span class="s1">&#39;tag=&lt;TAG&gt;&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'api-token: &lt;API_KEY&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: multipart/form-data'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'sbom=@&lt;SBOM_PATH&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'imageName=&lt;IMAGE_NAME&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'tag=&lt;TAG&gt;'</span>
 </code></pre></div>
 <p>A successful upload returns <code>204 No Content</code>. The image is scanned on the next nightly run, not immediately.</p>
 </li>
@@ -10087,15 +10087,15 @@
 </div>
 <h2 id="listing-the-image-tags-you-have-uploaded">Listing the image tags you have uploaded<a class="headerlink" href="#listing-the-image-tags-you-have-uploaded" title="Permanent link">#</a></h2>
 <p>To retrieve the tags Codacy holds for an image, use the endpoint <a href="https://app.codacy.com/api/api-docs#listimagetags"><span class="skip-vale">listImageTags</span></a>:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">&#39;https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/images/&lt;IMAGE_NAME&gt;/tags?limit=100&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;api-token: &lt;API_KEY&gt;&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;Accept: application/json&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s1">'https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/images/&lt;IMAGE_NAME&gt;/tags?limit=100'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'api-token: &lt;API_KEY&gt;'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Accept: application/json'</span>
 </code></pre></div>
 <p>The endpoint returns at most 100 tags per request and paginates with a cursor. See <a href="../../using-the-codacy-api/#using-pagination">using pagination</a> to retrieve the remaining pages.</p>
 <h2 id="deleting-an-image-tag">Deleting an image tag<a class="headerlink" href="#deleting-an-image-tag" title="Permanent link">#</a></h2>
 <p>Your organization can hold 1,000 image tags in total. Once you reach that limit, Codacy stops accepting image tags it hasn't seen before, so a pipeline that uploads a new tag on every release stops being scanned. To make room, delete the tags for releases you no longer support using <a href="https://app.codacy.com/api/api-docs#deleteimagetag"><span class="skip-vale">deleteImageTag</span></a>:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/image-sboms/&lt;IMAGE_NAME&gt;/tags/&lt;TAG&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">&#39;api-token: &lt;API_KEY&gt;&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s1">'api-token: &lt;API_KEY&gt;'</span>
 </code></pre></div>
 <p>Deleting a tag removes its scan history and findings. To delete an image and all its tags at once, call the same endpoint without the <code>/tags/&lt;TAG&gt;</code> segment.</p>
 <div class="admonition tip">
@@ -10114,20 +10114,20 @@
 <li>Defines the image name and the tag to record the findings against.</li>
 <li>Calls the endpoint <a href="https://app.codacy.com/api/api-docs#uploadimagesbom"><span class="skip-vale">uploadImageSbom</span></a> to upload the SBOM.</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># e.g., gh for GitHub</span>
-<span class="nv">ORGANIZATION_NAME</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
-<span class="nv">IMAGE_NAME</span><span class="o">=</span><span class="s2">&quot;&lt;your image name&gt;&quot;</span><span class="w">     </span><span class="c1"># e.g., myapp</span>
-<span class="nv">IMAGE_TAG</span><span class="o">=</span><span class="s2">&quot;prod&quot;</span><span class="w">                   </span><span class="c1"># one tag, reused every release</span>
-<span class="nv">SBOM_FILE_PATH</span><span class="o">=</span><span class="s2">&quot;sbom.cyclonedx.json&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># e.g., gh for GitHub</span>
+<span class="nv">ORGANIZATION_NAME</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
+<span class="nv">IMAGE_NAME</span><span class="o">=</span><span class="s2">"&lt;your image name&gt;"</span><span class="w">     </span><span class="c1"># e.g., myapp</span>
+<span class="nv">IMAGE_TAG</span><span class="o">=</span><span class="s2">"prod"</span><span class="w">                   </span><span class="c1"># one tag, reused every release</span>
+<span class="nv">SBOM_FILE_PATH</span><span class="o">=</span><span class="s2">"sbom.cyclonedx.json"</span>
 
-curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION_NAME</span><span class="s2">/image-sboms&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: multipart/form-data&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;sbom=@</span><span class="nv">$SBOM_FILE_PATH</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;imageName=</span><span class="nv">$IMAGE_NAME</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;tag=</span><span class="nv">$IMAGE_TAG</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-F<span class="w"> </span><span class="s2">&quot;environment=production&quot;</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION_NAME</span><span class="s2">/image-sboms"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: multipart/form-data"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"sbom=@</span><span class="nv">$SBOM_FILE_PATH</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"imageName=</span><span class="nv">$IMAGE_NAME</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"tag=</span><span class="nv">$IMAGE_TAG</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-F<span class="w"> </span><span class="s2">"environment=production"</span>
 </code></pre></div>
 <p>To record a separate set of findings per release, set <code>IMAGE_TAG</code> to the version your pipeline built instead, and delete the tags you no longer support so you stay under your organization limit.</p>
 

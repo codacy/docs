@@ -10007,22 +10007,22 @@
 </ol>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 
-<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">&quot;&lt;your account API token&gt;&quot;</span>
-<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">&quot;&lt;your Git provider&gt;&quot;</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
-<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">&quot;&lt;your organization name&gt;&quot;</span>
+<span class="nv">CODACY_API_TOKEN</span><span class="o">=</span><span class="s2">"&lt;your account API token&gt;"</span>
+<span class="nv">GIT_PROVIDER</span><span class="o">=</span><span class="s2">"&lt;your Git provider&gt;"</span><span class="w"> </span><span class="c1"># gh, ghe, gl, gle, bb, or bbe</span>
+<span class="nv">ORGANIZATION</span><span class="o">=</span><span class="s2">"&lt;your organization name&gt;"</span>
 <span class="nv">REPOSITORY</span><span class="o">=</span><span class="nv">$1</span>
 
-curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/analysis/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/pull-requests&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">&quot;.data[] | .pullRequest.number&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/analysis/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/pull-requests"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s2">".data[] | .pullRequest.number"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
 
 <span class="k">while</span><span class="w"> </span><span class="nb">read</span><span class="w"> </span>pull_request_number<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Checking #</span><span class="nv">$pull_request_number</span><span class="s2">&quot;</span>
-<span class="w">    </span>curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/analysis/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/pull-requests/</span><span class="nv">$pull_request_number</span><span class="s2">/coverage/status&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">         </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">         </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">&#39;.data[] | &quot;Coverage for \(.commitSha) is \(.reports[0].status)&quot;&#39;</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Checking #</span><span class="nv">$pull_request_number</span><span class="s2">"</span>
+<span class="w">    </span>curl<span class="w"> </span>-sX<span class="w"> </span>GET<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/analysis/organizations/</span><span class="nv">$GIT_PROVIDER</span><span class="s2">/</span><span class="nv">$ORGANIZATION</span><span class="s2">/repositories/</span><span class="nv">$REPOSITORY</span><span class="s2">/pull-requests/</span><span class="nv">$pull_request_number</span><span class="s2">/coverage/status"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.data[] | "Coverage for \(.commitSha) is \(.reports[0].status)"'</span>
 <span class="k">done</span>
 </code></pre></div>
 <p>Example usage and output, where:</p>

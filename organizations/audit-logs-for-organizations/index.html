@@ -10048,8 +10048,8 @@
 </ol>
 <p>To build the request yourself, pass the start and end of the period as Unix timestamps in milliseconds:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rs<span class="w"> </span>CODACY_API_TOKEN
-curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">&quot;https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/audit?from=&lt;FROM&gt;&amp;to=&lt;TO&gt;&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">     </span>-H<span class="w"> </span><span class="s2">&quot;api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">&quot;</span>
+curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span><span class="s2">"https://app.codacy.com/api/v3/organizations/&lt;GIT_PROVIDER&gt;/&lt;ORGANIZATION&gt;/audit?from=&lt;FROM&gt;&amp;to=&lt;TO&gt;"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-H<span class="w"> </span><span class="s2">"api-token: </span><span class="nv">$CODACY_API_TOKEN</span><span class="s2">"</span>
 </code></pre></div>
 <p>If you leave out <code>from</code>, the response starts at the oldest event Codacy keeps. If you leave out <code>to</code>, it ends at the current time.</p>
 <div class="admonition note">
