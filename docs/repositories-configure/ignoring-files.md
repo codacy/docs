@@ -1,36 +1,94 @@
 ---
-description: Ignore or exclude files from the Codacy analysis and see the list of files that Codacy already ignores by default.
+description: Ignore files, folders, and globs from the Codacy analysis with ignore rules, choose between ignore rules and a Codacy configuration file, and see the files that Codacy ignores by default.
 ---
 
 # Ignoring files
 
 {% include-markdown "../assets/includes/admin-access-control-info.md" %}
 
-In some situations, you may want to ignore or exclude files from the Codacy analysis.
+Ignore generated code, third-party libraries, and other files that aren't relevant to your project, so that Codacy reports issues only on the code your team maintains. To ignore files, add **ignore rules** to your repository: each rule is a file, a folder, or a glob that Codacy skips during analysis. A glob is a path with wildcards, such as `*.min.js`.
 
-To exclude files from your repository analysis open your repository **Files**, page. From there, you can select a file and exclude it by clicking on the Ignore file button.
+Ignore rules apply to every branch of the repository, starting from the next analysis. Issues and security findings in the ignored files close as fixed.
+
+## Adding ignore rules
+
+To add ignore rules to a repository:
+
+1.  Open your repository **Files** page and select the **Ignore rules** tab.
+
+1.  Click **Add ignore rule**.
+
+1.  Under **Paths**, enter the file, folder, or glob to ignore. See [how to write a path](#path-syntax).
+
+    To add more than one rule at a time, click **Add another path**. You can add up to 10 paths at a time.
+
+1.  Optionally, expand **Advanced options** to:
+
+    -   **Tools:** Select the tools that skip these paths. By default, a rule applies to **All tools**. See [ignoring files for specific tools](#specific-tools).
+    -   **Reason:** Describe why you're ignoring these paths, for example `Generated code`. The reason appears under the path on the list of ignore rules, so your team knows why the rule exists.
+
+1.  Click **Add ignore rule**.
+
+![The Ignore rules tab on the Files page](images/ignored-files.png)
+
+You can also ignore a single file from the **Files** page: select the file and click **Ignore file**.
 
 ![Ignoring a file](images/ignoring-a-file.png)
 
-To view the current excluded files, select the **Ignored** tab on the same page.
+## Writing a path {: id="path-syntax"}
 
-![Ignored files](images/ignored-files.png)
+Paths are relative to the root of your repository and use `/` to separate folders. They use the same glob syntax as [`exclude_paths` in a Codacy configuration file](codacy-configuration-file.md#syntax-for-ignoring-files):
+
+| Path            | Ignored files                                             |
+| --------------- | --------------------------------------------------------- |
+| `docs/**`       | The folder `docs` and everything in it, including nested folders |
+| `docs/*`        | Only the files directly in the folder `docs`              |
+| `*.min.js`      | All files ending in `.min.js`, in any folder              |
+| `docs/index.md` | The file `docs/index.md`                                  |
+
+To ignore a folder, end the path with `/**`, not with `/`. Codacy doesn't accept:
+
+-   Paths that start with `!`. Add rules only for the paths that you want to ignore. To analyze files that a Codacy default ignores, see [default ignored files](#default-ignored-files).
+-   Paths that use `\` to separate folders.
+-   Paths that match every file in the repository, such as `**`.
 
 !!! note
-    -   See below the files that Codacy [ignores by default](#default-ignored-files).
-
     -   You can also ignore files using your own [tool configuration files](configuring-code-patterns.md#using-your-own-tool-configuration-files), although this depends on the option being supported by each tool.
 
     -   {% include-markdown "../assets/includes/coverage-ignore.md" %}
-    
-    -  When excluding files from **Duplication** analysis, you must state the **entire path** to the files. Unlike quality analysis, wildcards will not work, resulting in files not being excluded.
 
-If you need more flexibility in ignoring files, use a Codacy configuration file to [define a custom list of file paths to exclude](codacy-configuration-file.md#syntax-for-ignoring-files).
+## Ignoring files for specific tools {: id="specific-tools"}
 
-!!! important
-    If your repository has a [Codacy configuration file](codacy-configuration-file.md), the **Ignored files** settings defined on the Codacy UI don't apply and you must [ignore files using the configuration file](codacy-configuration-file.md#ignore-files) instead.
+By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under **Advanced options** › **Tools** when you add the rule, or under **Tools** when you edit it. The tools that you don't select still analyze the files.
 
-![Ignored files](images/ignored-files-configuration-file.png)
+For example, ignore `tests/**` only for the tools that report issues you don't fix in test code, and keep analyzing your tests for security issues with the other tools.
+
+The **Tools** column on the list of ignore rules shows which tools each rule applies to.
+
+## Managing ignore rules
+
+The **Matching files** column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows **Not analyzed yet** until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.
+
+To edit or delete a rule, click the **⋯** menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.
+
+The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't edit or delete them.
+
+## Choosing between ignore rules and a Codacy configuration file {: id="ignore-rules-or-configuration-file"}
+
+You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). **If your repository has a `.codacy.yml` or `.codacy.yaml` file on its default branch, none of its ignore rules apply,** even if the file doesn't use `exclude_paths`. The **Ignore rules** tab becomes read-only, and you ignore files by committing changes to the configuration file.
+
+Use a configuration file if you need to analyze files that a Codacy default ignores, with [`include_paths`](codacy-configuration-file.md#include-files), if you use it for other settings, or if you want changes to what Codacy ignores reviewed in pull requests. Otherwise, use ignore rules: you manage them on the Codacy UI, without a commit, and they apply to every branch.
+
+To move to ignore rules, delete the configuration file from your default branch and then add its `exclude_paths` as ignore rules. The file's other settings stop applying too.
+
+## Limits
+
+Each repository can have up to:
+
+-   **5,000 file and folder rules.**
+-   **A limited number of globs.** Plain folders, such as `docs/**`, and lists of file extensions, such as `**/*.{ts,tsx}`, don't count toward this limit. A glob with several alternatives can count more than once.
+
+When a repository reaches a limit, Codacy doesn't add the new rule and shows a message that names the limit. To add more rules, delete the rules that you no longer need, starting with the ones with 0 matching files, or replace several rules with one folder rule. For example, one rule `src/generated/**` replaces a rule for each file in that folder.
 
 ## Default ignored files
 
