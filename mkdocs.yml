@@ -735,6 +735,7 @@ nav:
                 - Setting up Kubernetes:
                       - chart/infrastructure/eks-quickstart.md
                       - chart/infrastructure/microk8s-quickstart.md
+                      - chart/infrastructure/k3s-quickstart.md
                 - Configuring Codacy:
                       - Integrations:
                             - chart/configuration/integrations/github-cloud.md

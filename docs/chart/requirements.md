@@ -21,7 +21,7 @@ To use Codacy Self-hosted, you must use one or more of our [supported Git provid
 The cluster running Codacy must satisfy the following requirements:
 
 -   The infrastructure hosting the cluster must be provisioned with the hardware and networking requirements described below
--   The orchestration platform managing the cluster must be [Kubernetes](https://kubernetes.io/) or [MicroK8s](https://microk8s.io/), at a version that your Codacy Self-hosted version supports
+-   The orchestration platform managing the cluster must be [Kubernetes](https://kubernetes.io/), including single-node [k3s](https://k3s.io/), or [MicroK8s](https://microk8s.io/), at a version that your Codacy Self-hosted version supports
 -   The [NGINX Ingress controller](https://github.com/kubernetes/ingress-nginx) must be installed and correctly set up in the cluster
 -   The cluster must allow privileged pods, and every node must have an NFS client installed, such as the package `nfs-common` on Ubuntu. Each analysis worker pod runs an NFS server that the pods of the analysis tools mount.
 -   The chart installs a security (seccomp) profile for the analysis tools on every node, using a DaemonSet that runs as root and writes to the kubelet's folder on the node. If your cluster's policies forbid that, read the `toolSeccompProfile` section of the chart's [`values.yaml`](https://github.com/codacy/chart/blob/sh-vnext/codacy/values.yaml) to install the profile yourself.
@@ -36,7 +36,7 @@ The cluster must be configured to accept and establish connections on the follow
 
 |          | Service      | Protocol/Port | Notes                                                              |
 | -------- | ------------ | ------------- | ------------------------------------------------------------------ |
-| Inbound  | SSH          | TCP/22        | **MicroK8s only**, to access the infrastructure remotely.          |
+| Inbound  | SSH          | TCP/22        | **Single node only** (MicroK8s or k3s), to access the machine remotely.        |
 | Inbound  | HTTP         | TCP/80        | Allow access to the Codacy website and API endpoints               |
 | Inbound  | HTTPS        | TCP/443       | Allow access to the Codacy website and API endpoints               |
 | Outbound | PostgreSQL   | TCP/5432      | Connection to the PostgreSQL DBMS                                  |
@@ -67,39 +67,50 @@ The following is a simplified overview of how to calculate resource allocation f
 
 | Group of components                                           | vCPU                        | Memory                          |
 | ------------------------------------------------------------- | --------------------------- | ------------------------------- |
-| Platform<br/>(1 pod replica per component)                    | 4                           | 8 GB                            |
-| Analysis<br/>(1 Analysis Worker pod with **up to** 4 linters) | 5<br/>(per Analysis Worker) | 10 GB<br/>(per Analysis Worker) |
+| Platform<br/>(1 pod replica per component)                    | 4                           | 10 GB                           |
+| Analysis<br/>(1 Analysis Worker pod with **up to** 4 linters) | 5<br/>(per Analysis Worker) | 13 GB<br/>(per Analysis Worker) |
 
 #### Standard cluster provisioning
 
 As described in the section above, Codacy's architecture allows scaling the "Analysis" group of components, meaning that the resources needed for Codacy **depend mainly on the rate of commits** done by your team that Codacy will be analyzing.
 
-The resources recommended on the following table are based on our experience and are also the defaults in the [`values-production.yaml`](https://raw.githubusercontent.com/codacy/chart/{{ self_hosted_latest.version }}/codacy/values-production.yaml) file. You might need to adapt these defaults taking into account your use case. In particular, you should set the value of `global.workerManager.workers.config.dedicatedMax` to the maximum number of concurrent analysis depending on the available resources and number of replicas per component.
+The resources recommended on the following table are based on our experience and are also the defaults in the [`values-production.yaml`](https://raw.githubusercontent.com/codacy/chart/sh-vnext/codacy/values-production.yaml) file. You might need to adapt these defaults taking into account your use case. In particular, you should set the value of `global.workerManager.workers.config.dedicatedMax` to the maximum number of concurrent analysis depending on the available resources and number of replicas per component.
 
 !!! note
-    For MicroK8s clusters we added an extra 1.5 vCPU and 1.5 GB memory to the "Platform" to account for the MicroK8s platform itself running on the same machine.
+    The single-node totals include the Kubernetes distribution running on the same machine: about 1.5 vCPUs and 1.5 GB for MicroK8s, and about 0.5 vCPU and 0.7 GB for k3s.
 
-| Installation type                            | Pod replicas per component | Max. concurrent analysis | Platform resources          | Analysis resources        | **~ Total resources**         |
-| -------------------------------------------- | -------------------------- | ------------------------ | --------------------------- | ------------------------- | ----------------------------- |
-| Kubernetes<br/>Small Installation            | 1                          | 2                        | 4 vCPUs<br/>8 GB RAM        | 10 vCPUs<br/>20 GB RAM    | **16 vCPUs<br/>32 GB RAM**    |
-| Kubernetes<br/>Medium Installation (default) | 2                          | 4                        | 8 vCPUs<br/>16 GB RAM       | 20 vCPUs<br/>40 GB RAM    | **32 vCPUs<br/>64 GB RAM**    |
-| Kubernetes<br/>Big Installation              | 2+                         | 10+                      | 8+ vCPUs<br/>16+ GB RAM     | 50+ vCPUs<br/>100+ GB RAM | **60+ vCPUs<br/>110+ GB RAM** |
-| MicroK8s<br/>Minimum                         | 1                          | 2                        | 5.5 vCPUs<br/>9.5 GB RAM    | 10 vCPUs<br/>20 GB RAM    | **16 vCPUs<br/>32 GB RAM**    |
-| MicroK8s<br/>Recommended (default)           | 1+                         | 2                        | 9.5+ vCPUs<br/>17.5+ GB RAM | 10 vCPUs<br/>20 GB RAM    | **21+ vCPUs<br/>40+ GB RAM**  |
+| Installation type                                         | Pod replicas per component | Max. concurrent analysis | Platform resources      | Analysis resources         | **~ Total resources**          |
+| --------------------------------------------------------- | -------------------------- | ------------------------ | ----------------------- | -------------------------- | ------------------------------ |
+| Kubernetes<br/>Small Installation                         | 1                          | 2                        | 4 vCPUs<br/>10 GB RAM   | 10 vCPUs<br/>26 GB RAM     | **14 vCPUs<br/>36 GB RAM**     |
+| Kubernetes<br/>Medium Installation (default)              | 2                          | 4                        | 6 vCPUs<br/>16 GB RAM   | 20 vCPUs<br/>52 GB RAM     | **26 vCPUs<br/>68 GB RAM**     |
+| Kubernetes<br/>Big Installation                           | 2+                         | 10+                      | 6+ vCPUs<br/>16+ GB RAM | 50+ vCPUs<br/>130+ GB RAM  | **56+ vCPUs<br/>146+ GB RAM**  |
+| Single node (MicroK8s or k3s)<br/>Minimum                 | 1                          | 1                        | 2 vCPUs<br/>6 GB RAM    | 4 vCPUs<br/>8 GB RAM       | **8 vCPUs<br/>16 GB RAM**      |
+| Single node (MicroK8s or k3s)<br/>Recommended (default)   | 1+                         | 2                        | 4 vCPUs<br/>14 GB RAM   | 10 vCPUs<br/>26 GB RAM     | **16 vCPUs<br/>42 GB RAM**     |
+
+The minimum single node uses the file `values-size-small.yaml`, which sizes the components for one small machine. The recommended single node uses `values-production.yaml`, plus `values-microk8s.yaml` on MicroK8s.
+
+The analysis resources are what Kubernetes reserves, not what the analyses typically use:
+
+-   **Per concurrent analysis:** one Analysis Worker pod, with an NFS server alongside it, and up to 4 analysis tool pods at once.
+-   **Per analysis tool:** Kubernetes reserves 1 vCPU and 3 GB for most tools, and up to 6 GB for the largest. A tool pod waits until a node has that much free, so a node with less memory free runs the tools one or two at a time, and the analysis takes longer.
+-   **Per organization:** one organization uses at most a third of the concurrent analyses (at least one), so that other organizations get their turn.
+
+<!-- TODO: verify: sizes measured on the vNext dev cluster (DigitalOcean, Dec 2026). Platform at idle with one replica each: about 1 vCPU and 6.2 GB; the chart requests 2.6 vCPUs and 12.9 GB at two replicas (values-production.yaml), 1.3 vCPUs and 4.2 GB with values-size-small.yaml. Two re-analyses with a clean cache: workers peaked at 1.8 vCPUs and 690 MB (limit 4 GB), NFS servers at 200 MB, and the only tool pod caught by the metrics server (opengrep) at 246 MB of its 2 GB reservation. Tool reservations come from the tools catalog in codacy-tools. The minimum single node is the development rig (6 vCPUs, 12 GiB, k3s, values-size-small.yaml) plus headroom; values-size-small.yaml sets 2 concurrent analyses, which one organization can't use at once anyway. The k3s overhead CPU is an estimate; its memory was measured on the rig (457 to 647 MB). -->
 
 The storage requirements recommended on the following table **depend mainly on the number of repositories** that Codacy will be analyzing and should be used as a guideline to determine your installation requirements.
 
 | Component  | Bundled in the chart?        | **Minimum recommended** |
 | ---------- | ---------------------------- | ----------------------- |
-| NFS        | Yes                          | **200 GB**              |
+| Node disk, on each node | No                  | **100 GB**              |
 | RabbitMQ   | Yes                          | **8 GB**                |
 | RustFS     | Yes                          | **40 GB**               |
 | PostgreSQL | No (external DB recommended) | **500 GB+**             |
 
-<!-- TODO: verify: vNext no longer runs 17.x's NFS server provisioner (the listeners use an emptyDir cache, and each worker pod serves its own NFS share). Check what storage the NFS row should ask for. RustFS replaces MinIO as the bundled object storage; 40 GB is the size in values-production.yaml. -->
-<!-- TODO: verify: the vNext preview adds six services. Re-measure the hardware tables above; values-size-small.yaml was measured on one node with 12 to 16 GiB for Codacy. -->
+-   **Node disk:** each node keeps the images of the analysis tools, which it downloads the first time an analysis on that node needs each tool, and the files of the analyses running on it. Each analysis worker serves its repository's files to the analysis tools from the node's own disk, so Codacy no longer needs a shared NFS volume.
+-   **RustFS:** the chart bundles [RustFS](https://rustfs.com/), an S3-compatible object storage, where Codacy keeps analysis data, logs, and support bundles. Logs expire after 7 days and support bundles after 14 days, but analysis data doesn't expire yet, so the volume grows with the number of repositories and analyses.
 
-The chart bundles [RustFS](https://rustfs.com/), an S3-compatible object storage, where Codacy keeps analysis data, logs, and support bundles.
+<!-- TODO: verify: 100 GB of node disk is an estimate. On the vNext dev cluster, after analyzing three repositories, each node held 6 to 12 GB of images (Kubernetes reports at most 50 images per node); the full set of tool images hasn't been measured. RustFS held 1.2 GB and RabbitMQ 0.5 GB after a week. Object storage retention is tracked in Linear SH-55. -->
+<!-- TODO: verify: upgrades from 17.x leave the listener's NFS provisioner volume (data-listener-nfsserverprovisioner-0) unused; say so in the upgrade guide. -->
 
 !!! note
     Please note that due to the way Codacy works, a small number of pods will run in privileged mode with the `CAP_SYS_ADMIN` capability. This is required to allow the Worker pods to serve NFS shares to be mounted by the pods running the static code analysis tools.

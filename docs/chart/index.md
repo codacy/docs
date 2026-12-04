@@ -39,6 +39,7 @@ Optionally, you can follow one of the guides below to create a new Kubernetes or
 
 -   [Creating an Amazon EKS cluster](infrastructure/eks-quickstart.md)
 -   [Creating a MicroK8s cluster](infrastructure/microk8s-quickstart.md)
+-   [Creating a k3s cluster](infrastructure/k3s-quickstart.md)
 
 ## 2. Installing Codacy
 
