@@ -95,7 +95,7 @@ If you want the rules Codacy enforces as well as the tools the CLI detects local
 
 ### If your repository isn't on Codacy
 
-`init --auto` discovers your languages and frameworks and selects patterns to match, enabling framework-specific rules only when it finds the corresponding dependency. This is the mode to reach for:
+`init --auto` discovers your languages and frameworks and enables Codacy's default patterns for them. Framework-specific rules switch on only when it finds the corresponding dependency, and only the ones Codacy selected from each tool's recommended rules for that framework. This is the mode to reach for:
 
 ```bash
 codacy-analysis init --auto
@@ -228,6 +228,20 @@ codacy-analysis analyze --max-file-size 1MB
 By default `analyze` skips files over 150 KB, like [Codacy Cloud](../faq/troubleshooting/why-is-my-file-over-150-kb-missing.md), and lists them in its output. Dependency manifests and lockfiles are always analyzed, whatever their size.
 
 Logs are written to `~/.codacy/logs/` as JSON lines and rotate at 10 MB. Add `--no-log` to disable file logging, which is worth doing in CI.
+
+## Measure complexity {: id="measure-complexity"}
+
+`complexity` reports complexity values instead of issues, measured with Lizard: cyclomatic complexity, cognitive complexity, and nesting depth per function, and their sum, average, and maximum per file and for the whole run. A file's sum matches the complexity Codacy Cloud shows for that file, give or take a unit or two on some files, because Codacy Cloud rounds it.
+
+```bash
+codacy-analysis complexity
+codacy-analysis complexity src/app.py
+codacy-analysis complexity --diff develop --output-format json --output complexity.json
+```
+
+It selects files the same way as `analyze`: a path or glob, `--files`, and the [git-aware flags](#scope-the-analysis). Output is `text` or `json`. Lizard doesn't need to be enabled in your configuration; on a first run, add `--install-dependencies`. The command exits `0` when it measures the files and `2` on failure, so it never fails a job because of the values it reports.
+
+Codacy Cloud measures Kotlin with detekt instead of Lizard, so Kotlin values can differ from the ones Codacy Cloud shows, and Codacy Cloud shows no complexity for Lua.
 
 ## Upload results to Codacy {: id="upload-results-to-codacy"}
 
