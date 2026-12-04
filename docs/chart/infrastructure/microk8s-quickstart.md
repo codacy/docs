@@ -8,16 +8,18 @@ Follow the instructions below to set up a MicroK8s instance from scratch, includ
 
 [MicroK8s](https://microk8s.io/) is a lightweight, fully conformant, single-package Kubernetes developed by Canonical. The project is [publicly available on GitHub](https://github.com/ubuntu/microk8s).
 
+<!-- TODO: verify: the vNext preview hasn't run on MicroK8s yet. Confirm the Ubuntu release, the MicroK8s channel, the addon names, and the command outputs below on a fresh machine. -->
+
 ## 1. Prepare your environment
 
 Prepare your environment to set up the MicroK8s instance.
 
--   You will need a machine running [Ubuntu Server 20.04 LTS](https://ubuntu.com/download/server) that:
+-   You will need a machine running [Ubuntu Server 24.04 LTS](https://ubuntu.com/download/server) that:
 
     -   Is correctly provisioned with the resources described for MicroK8s in the [system requirements](../requirements.md#kubernetes-or-microk8s-cluster-setup)
     -   Is able to establish a connection to the PostgreSQL instance described in the [system requirements](../requirements.md#postgresql-server-setup)
 
--   Make sure that you have [Helm](https://helm.sh/docs/intro/install/) version 3.8.1 installed.
+-   Make sure that you have [Helm](https://helm.sh/docs/intro/install/) version 3.19 or later installed.
 
 The next steps assume that you're starting from a clean install of Ubuntu Server and require that you run commands on a local or remote command line session on the machine.
 
@@ -25,16 +27,16 @@ The next steps assume that you're starting from a clean install of Ubuntu Server
 
 Install MicroK8s on the machine:
 
-1.  Make sure that the package `nfs-common` is installed:
+1.  Make sure that the package `nfs-common` is installed. The pods of the analysis tools mount the files to analyze over NFS:
 
     ```bash
     sudo apt update && sudo apt install nfs-common -y
     ```
 
-2.  Install MicroK8s from the `1.19/stable` channel:
+2.  Install MicroK8s from the `1.33/stable` channel:
 
     ```bash
-    sudo snap install microk8s --classic --channel=1.19/stable
+    sudo snap install microk8s --classic --channel=1.33/stable
     sudo usermod -a -G microk8s $USER
     sudo su - $USER
     ```
@@ -48,7 +50,7 @@ Install MicroK8s on the machine:
 4.  If you're running MicroK8s using a single node, disable high-availability clustering for improved performance:
 
     ```bash
-    microk8s.disable ha-cluster
+    microk8s.disable ha-cluster --force
     ```
 
 ## 3. Configuring MicroK8s
@@ -68,7 +70,7 @@ Now that MicroK8s is running on the machine we can proceed to enabling the neces
     ```bash
     microk8s.enable dns
     microk8s.status --wait-ready
-    microk8s.enable storage
+    microk8s.enable hostpath-storage
     microk8s.status --wait-ready
     microk8s.enable ingress
     microk8s.status --wait-ready
@@ -90,7 +92,9 @@ Now that MicroK8s is running on the machine we can proceed to enabling the neces
 4.  Export your kubeconfig so that Helm knows on which cluster to install the charts:
 
     ```bash
+    mkdir -p ~/.kube
     microk8s.config > ~/.kube/config
+    chmod 600 ~/.kube/config
     ```
 
 5.  The addons are now enabled and the MicroK8s instance bootstrapped. However, we must wait for some MicroK8s pods to be ready, as failing to do so can result in the pods entering a `CrashLoopBackoff` state:
@@ -108,27 +112,7 @@ Now that MicroK8s is running on the machine we can proceed to enabling the neces
     microk8s.status --wait-ready
     ```
 
-    The output of the command should be the following:
-
-    ```text
-    microk8s is running
-    addons:
-    knative: disabled
-    jaeger: disabled
-    fluentd: disabled
-    gpu: disabled
-    cilium: disabled
-    storage: enabled
-    registry: disabled
-    rbac: disabled
-    ingress: enabled
-    dns: enabled
-    metrics-server: disabled
-    linkerd: disabled
-    prometheus: disabled
-    istio: disabled
-    dashboard: disabled
-    ```
+    The output must start with `microk8s is running`, and list `dns`, `hostpath-storage`, and `ingress` under `enabled`.
 
 After these steps you have ensured that DNS, HTTP, and NGINX Ingress are enabled and working inside the MicroK8s instance.
 
@@ -144,4 +128,4 @@ You can now follow the generic [Codacy installation instructions](../index.md#2-
     alias kubectl=microk8s.kubectl
     ```
 
--   When running the `helm upgrade` command that installs the Codacy chart, you will be instructed to also use the file [`values-microk8s.yaml`](https://raw.githubusercontent.com/codacy/chart/{{ self_hosted_latest.version }}/codacy/values-microk8s.yaml) that downsizes some component limits, making it easier to fit Codacy in the lightweight MicroK8s solution.
+-   When running the `helm upgrade` command that installs the Codacy chart, you will be instructed to also use the file `values-microk8s.yaml`, which you'll find in the chart's folder. It downsizes some component limits, making it easier to fit Codacy in the lightweight MicroK8s solution. It also points the installer of the analysis tools' security profile at the folder where MicroK8s keeps the kubelet's files, `/var/snap/microk8s/common/var/lib/kubelet`.

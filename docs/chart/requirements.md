@@ -23,6 +23,10 @@ The cluster running Codacy must satisfy the following requirements:
 -   The infrastructure hosting the cluster must be provisioned with the hardware and networking requirements described below
 -   The orchestration platform managing the cluster must be [Kubernetes](https://kubernetes.io/) or [MicroK8s](https://microk8s.io/), at a version that your Codacy Self-hosted version supports
 -   The [NGINX Ingress controller](https://github.com/kubernetes/ingress-nginx) must be installed and correctly set up in the cluster
+-   The cluster must allow privileged pods, and every node must have an NFS client installed, such as the package `nfs-common` on Ubuntu. Each analysis worker pod runs an NFS server that the pods of the analysis tools mount.
+-   The chart installs a security (seccomp) profile for the analysis tools on every node, using a DaemonSet that runs as root and writes to the kubelet's folder on the node. If your cluster's policies forbid that, read the `toolSeccompProfile` section of the chart's [`values.yaml`](https://github.com/codacy/chart/blob/sh-vnext/codacy/values.yaml) to install the profile yourself.
+
+<!-- TODO: verify: add the vNext row to data/self-hosted-versions.yml at release. The preview runs on Kubernetes 1.34 (DigitalOcean) and k3s; MicroK8s is untested. -->
 
 {{ self_hosted_table("kubernetes", "microk8s") }}
 
@@ -40,6 +44,7 @@ The cluster must be configured to accept and establish connections on the follow
 | Outbound | SMTPS        | TCP/465       | Connection to your SMTP server over TLS/SSL                        |
 | Outbound | Docker Hub   | \*            | Connection to Docker Hub to download the required container images |
 | Outbound | Git provider | \*            | Connection to the ports required by your remote Git provider       |
+| Outbound | Helm charts  | TCP/443       | **Machine running Helm only**, to download the Codacy chart from `github.com`, `charts.codacy.com`, `charts.rustfs.com`, and `raw.githubusercontent.com` |
 
 ### Cluster hardware requirements
 
@@ -88,8 +93,13 @@ The storage requirements recommended on the following table **depend mainly on t
 | ---------- | ---------------------------- | ----------------------- |
 | NFS        | Yes                          | **200 GB**              |
 | RabbitMQ   | Yes                          | **8 GB**                |
-| MinIO      | Yes                          | **20 GB**               |
+| RustFS     | Yes                          | **40 GB**               |
 | PostgreSQL | No (external DB recommended) | **500 GB+**             |
+
+<!-- TODO: verify: vNext no longer runs 17.x's NFS server provisioner (the listeners use an emptyDir cache, and each worker pod serves its own NFS share). Check what storage the NFS row should ask for. RustFS replaces MinIO as the bundled object storage; 40 GB is the size in values-production.yaml. -->
+<!-- TODO: verify: the vNext preview adds six services. Re-measure the hardware tables above; values-size-small.yaml was measured on one node with 12 to 16 GiB for Codacy. -->
+
+The chart bundles [RustFS](https://rustfs.com/), an S3-compatible object storage, where Codacy keeps analysis data, logs, and support bundles.
 
 !!! note
     Please note that due to the way Codacy works, a small number of pods will run in privileged mode with the `CAP_SYS_ADMIN` capability. This is required to allow the Worker pods to serve NFS shares to be mounted by the pods running the static code analysis tools.
@@ -102,6 +112,8 @@ Codacy requires a database server to persist data that must satisfy the followin
 -   The DBMS server must be [PostgreSQL](https://www.postgresql.org/), at a version that your Codacy Self-hosted version supports
 -   The PostgreSQL server must be configured to accept connections from the cluster
 -   The Codacy databases and a dedicated user must be created using the instructions below
+
+<!-- TODO: verify: the vNext preview runs on PostgreSQL 16 (local rig) and 17 (DigitalOcean). Add the supported range to data/self-hosted-versions.yml at release. -->
 
 {{ self_hosted_table("postgresql") }}
 
@@ -144,11 +156,15 @@ Before installing Codacy you must create a set of databases that will be used by
 
     Take note of the username and password you define, as you will require them later to configure the connection from Codacy to the PostgreSQL server.
 
+    `CREATEDB` lets Codacy create the databases of services added in later versions when you upgrade. Some managed services, such as DigitalOcean, don't give it to regular users: there, an admin user creates every database in step 4.
+
 3.  Make sure that you can connect to the PostgreSQL database using the newly created user. For example, using the `psql` command line client:
 
     ```bash
     psql -U codacy -d postgres -h <PostgreSQL server hostname>
     ```
+
+    If your server has no `postgres` database, connect to one that exists instead, such as `defaultdb` on DigitalOcean.
 
 4.  Create the databases required by Codacy:
 
@@ -161,4 +177,40 @@ Before installing Codacy you must create a set of databases that will be used by
     CREATE DATABASE jobs WITH OWNER=codacy;
     CREATE DATABASE listener WITH OWNER=codacy;
     CREATE DATABASE crow WITH OWNER=codacy;
+    CREATE DATABASE seat WITH OWNER=codacy;
+    CREATE DATABASE metricsaggregation WITH OWNER=codacy;
+    CREATE DATABASE itemsdb WITH OWNER=codacy;
+    CREATE DATABASE dependenciesdb WITH OWNER=codacy;
+    CREATE DATABASE activeanalysisconfigdb WITH OWNER=codacy;
+    CREATE DATABASE aiinventory WITH OWNER=codacy;
+    CREATE DATABASE codacytoolsdb WITH OWNER=codacy;
     ```
+
+    The `codacy` user must own every database: on PostgreSQL 15 and later, the database migrations otherwise fail with `permission denied for schema public`. To fix a database that another user created, run `ALTER DATABASE <database name> OWNER TO codacy;`.
+
+    The last seven databases belong to the services added in this version:
+
+    -   **`seat`:** seat-service, which counts the users that your license covers.
+    -   **`metricsaggregation`:** metrics-aggregation-service, which computes the metrics of the organization dashboards.
+    -   **`itemsdb`, `dependenciesdb`, and `activeanalysisconfigdb`:** srm-service, which keeps the security findings and dependencies.
+    -   **`aiinventory`:** ai-inventory-service, which keeps the AI usage that Codacy detects in your repositories.
+    -   **`codacytoolsdb`:** codacy-tools, which keeps the catalog of analysis tools and their patterns.
+
+    These services connect to the server and with the credentials of `global.defaultdb` in your `values-production.yaml`. To put one of their databases on another server, set `host`, `service.port`, `postgresqlUsername`, `postgresqlPassword`, or `postgresqlDatabase` under its key in `global`: `seatdb`, `metricsaggregationdb`, `itemsdb`, `dependenciesdb`, `activeanalysisconfigdb`, `aiinventorydb`, or `codacytoolsdb`.
+
+5.  Prepare the server for metrics-aggregation-service, which partitions its tables with the [`pg_partman`](https://github.com/pgpartman/pg_partman) extension and runs their maintenance with [`pg_cron`](https://github.com/citusdata/pg_cron):
+
+    1.  Install both extensions on the PostgreSQL server. Managed services such as Amazon RDS include them.
+
+    2.  Load `pg_cron` when PostgreSQL starts, and set it to run its jobs in the `metricsaggregation` database. Add these settings to `postgresql.conf`, or to your managed service's parameters, and restart PostgreSQL:
+
+        ```text
+        shared_preload_libraries = 'pg_cron'
+        cron.database_name = 'metricsaggregation'
+        ```
+
+    3.  The service's database migrations create both extensions as the `codacy` user, so that user must be allowed to create them. On Amazon RDS, grant it the `rds_superuser` role.
+
+    <!-- TODO: verify: metrics-aggregation-service-sh's migrations run `CREATE EXTENSION pg_cron` (V5, without IF NOT EXISTS) and `ALTER EXTENSION pg_partman UPDATE TO '5.2.4'` (V13) as codacy. An admin can't create the extensions beforehand (V5 then fails), and a server whose pg_partman is newer than 5.2.4 fails V13. Fix the migrations in the fork, then document the admin route and the pg_partman versions that work. Not yet run on any self-hosted install. -->
+
+    pg_cron runs its jobs in one database per server. If you already use it for another database on the same server, put `metricsaggregation` on a server of its own by setting `global.metricsaggregationdb`.
