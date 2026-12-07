@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-10 20:53:05">
+    <meta http-equiv="last-modified" content="2026-12-07 10:10:36">
   
 
     
@@ -5177,6 +5177,15 @@
   </a>
   
 </li><li class="md-nav__item">
+  <a href="#measure-complexity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measure complexity
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#upload-results-to-codacy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10026,6 +10035,15 @@
   </a>
   
 </li><li class="md-nav__item">
+  <a href="#measure-complexity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measure complexity
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#upload-results-to-codacy" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10193,7 +10211,7 @@ codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--install-
 <p>It takes your provider — <code>gh</code> for GitHub, <code>gl</code> for GitLab, or <code>bb</code> for Bitbucket — then your organization and repository name, and it needs <a href="#authentication">authentication</a>.</p>
 <p>If you want the rules Codacy enforces as well as the tools the CLI detects locally, you can have both: see <a href="#merge-auto-and-remote">analyzing against your stack and your Codacy Cloud rules</a>.</p>
 <h3 id="if-your-repository-isnt-on-codacy">If your repository isn't on Codacy<a class="headerlink" href="#if-your-repository-isnt-on-codacy" title="Permanent link">#</a></h3>
-<p><code>init --auto</code> discovers your languages and frameworks and selects patterns to match, enabling framework-specific rules only when it finds the corresponding dependency. This is the mode to reach for:</p>
+<p><code>init --auto</code> discovers your languages and frameworks and enables Codacy's default patterns for them. Framework-specific rules switch on only when it finds the corresponding dependency, and only the ones Codacy selected from each tool's recommended rules for that framework. This is the mode to reach for:</p>
 <div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>init<span class="w"> </span>--auto
 </code></pre></div>
 <p>Narrow it with comma-separated severities and categories when a full run reports more than you want to act on:</p>
@@ -10274,6 +10292,14 @@ codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--max-file
 </code></pre></div>
 <p>By default <code>analyze</code> skips files over 150 KB, like <a href="../faq/troubleshooting/why-is-my-file-over-150-kb-missing/">Codacy Cloud</a>, and lists them in its output. Dependency manifests and lockfiles are always analyzed, whatever their size.</p>
 <p>Logs are written to <code>~/.codacy/logs/</code> as JSON lines and rotate at 10 MB. Add <code>--no-log</code> to disable file logging, which is worth doing in CI.</p>
+<h2 id="measure-complexity">Measure complexity<a class="headerlink" href="#measure-complexity" title="Permanent link">#</a></h2>
+<p><code>complexity</code> reports complexity values instead of issues, measured with Lizard: cyclomatic complexity, cognitive complexity, and nesting depth per function, and their sum, average, and maximum per file and for the whole run. A file's sum matches the complexity Codacy Cloud shows for that file, give or take a unit or two on some files, because Codacy Cloud rounds it.</p>
+<div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>complexity
+codacy-analysis<span class="w"> </span>complexity<span class="w"> </span>src/app.py
+codacy-analysis<span class="w"> </span>complexity<span class="w"> </span>--diff<span class="w"> </span>develop<span class="w"> </span>--output-format<span class="w"> </span>json<span class="w"> </span>--output<span class="w"> </span>complexity.json
+</code></pre></div>
+<p>It selects files the same way as <code>analyze</code>: a path or glob, <code>--files</code>, and the <a href="#scope-the-analysis">git-aware flags</a>. Output is <code>text</code> or <code>json</code>. Lizard doesn't need to be enabled in your configuration; on a first run, add <code>--install-dependencies</code>. The command exits <code>0</code> when it measures the files and <code>2</code> on failure, so it never fails a job because of the values it reports.</p>
+<p>Codacy Cloud measures Kotlin with detekt instead of Lizard, so Kotlin values can differ from the ones Codacy Cloud shows, and Codacy Cloud shows no complexity for Lua.</p>
 <h2 id="upload-results-to-codacy">Upload results to Codacy<a class="headerlink" href="#upload-results-to-codacy" title="Permanent link">#</a></h2>
 <p><code>upload</code> sends a report to Codacy and attaches its issues to a commit. Reports produced by <code>analyze</code> already carry Codacy pattern IDs. A SARIF report from another tool is mapped to the matching Codacy tool by its driver name; if the CLI can't tell which tool produced it, name it with <code>--tool</code>.</p>
 <div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--output-format<span class="w"> </span>sarif<span class="w"> </span>--output<span class="w"> </span>results.sarif
@@ -10371,7 +10397,7 @@ codacy-analysis<span class="w"> </span>config<span class="w"> </span>--merge<spa
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-10 20:53:05"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 10, 2026 20:53:05 UTC">November 10, 2026</span></time>
+    <time datetime="2026-12-07 10:10:36"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:10:36 UTC">December 7, 2026</span></time>
   </aside>
 
 
