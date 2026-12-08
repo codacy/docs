@@ -123,6 +123,7 @@ Codacy requires a database server to persist data that must satisfy the followin
 -   The DBMS server must be [PostgreSQL](https://www.postgresql.org/), at a version that your Codacy Self-hosted version supports
 -   The PostgreSQL server must be configured to accept connections from the cluster
 -   The Codacy databases and a dedicated user must be created using the instructions below
+-   coverage-service needs a second PostgreSQL server for its own database, as described in [step 6](#preparing-postgresql-for-codacy) below
 
 <!-- TODO: verify: the vNext preview runs on PostgreSQL 16 (local rig) and 17 (DigitalOcean). Add the supported range to data/self-hosted-versions.yml at release. -->
 
@@ -224,3 +225,22 @@ Before installing Codacy you must create a set of databases that will be used by
     <!-- TODO: verify: metrics-aggregation-service-sh's migrations run `CREATE EXTENSION pg_cron` (V5, without IF NOT EXISTS) and `ALTER EXTENSION pg_partman UPDATE TO '5.2.4'` (V13) as codacy. An admin can't create the extensions beforehand (V5 then fails), and a server whose pg_partman is newer than 5.2.4 fails V13. Fix the migrations in the fork, then document the admin route and the pg_partman versions that work. Not yet run on any self-hosted install. -->
 
     pg_cron runs its jobs in one database per server. If you already use it for another database on the same server, put `metricsaggregation` on a server of its own by setting `global.metricsaggregationdb`.
+
+6.  Prepare a second PostgreSQL server for coverage-service, which stores your coverage reports. Its database migrations also create `pg_cron` and schedule jobs with it, so its database can't share the server above, where `pg_cron` belongs to `metricsaggregation`:
+
+    1.  Set up the second server as in steps 1 to 3, with the `pg_partman` and `pg_cron` extensions as in step 5, but with `pg_cron` running its jobs in the `coveragedb` database:
+
+        ```text
+        shared_preload_libraries = 'pg_cron'
+        cron.database_name = 'coveragedb'
+        ```
+
+    2.  Create the database on the second server:
+
+        ```sql
+        CREATE DATABASE coveragedb WITH OWNER=codacy;
+        ```
+
+    3.  Set the second server's address and the `codacy` user's credentials under `global.coveragedb` in your `values-production.yaml`. Without them, the installation stops with a message that asks for them.
+
+    <!-- TODO: verify: the hardware the second server needs. Coverage was tested on PostgreSQL 17 with pg_partman 5.2.4 (the chart's bundled server, codacy/postgres-sh) only. SH-53 decides whether coverage can share the main server before the release; this step then becomes optional. -->

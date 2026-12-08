@@ -98,6 +98,7 @@ Install Codacy on an existing cluster using our Helm chart:
     Note the following while editing the file:
 
     -   The services added in this version each use a database of their own, on the server and with the credentials of `global.defaultdb`. You don't need to add them to the file, but they must exist: see [preparing PostgreSQL for Codacy](requirements.md#preparing-postgresql-for-codacy).
+    -   coverage-service's database, `coveragedb`, is on a second PostgreSQL server. Fill in its address and credentials under `global.coveragedb`.
     -   To use the license that Codacy gave you, set it in `global.codacy.license`. Without it, Codacy runs with a trial license for 4 users.
 
         ```yaml
