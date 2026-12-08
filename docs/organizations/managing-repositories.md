@@ -48,6 +48,8 @@ To add new repositories to Codacy:
 
 Although Codacy immediately starts analyzing newly added repositories, they display empty metrics until the first analysis returns results.
 
+Before the first analysis, Codacy sets up each new repository and adds ignore rules for files such as generated code, vendored code, and build output. See [ignore rules from the repository setup](../repositories-configure/ignoring-files.md#repository-setup).
+
 ![Waiting for first analysis results](images/repositories-analyzing.png)
 
 ## Following or unfollowing a repository {: id="follow-unfollow"}
