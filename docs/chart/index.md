@@ -137,7 +137,6 @@ Install Codacy on an existing cluster using our Helm chart:
     codacy-analysis-scheduler-c574c768b-t5pm9            1/1     Running   2          9m12s
     codacy-api-85bf99fb44-bb9h5                          1/1     Running   0          9m12s
     codacy-api-85bf99fb44-k2x7w                          1/1     Running   0          9m12s
-    codacy-crow-89fdf667f-f7xms                          1/1     Running   0          9m12s
     codacy-engine-769d476ffc-tg4xz                       1/1     Running   0          9m12s
     codacy-engine-769d476ffc-w8n5q                       1/1     Running   0          9m12s
     codacy-fluent-bit-2fvts                              1/1     Running   0          9m12s

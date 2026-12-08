@@ -187,7 +187,6 @@ Before installing Codacy you must create a set of databases that will be used by
     CREATE DATABASE filestore WITH OWNER=codacy;
     CREATE DATABASE jobs WITH OWNER=codacy;
     CREATE DATABASE listener WITH OWNER=codacy;
-    CREATE DATABASE crow WITH OWNER=codacy;
     CREATE DATABASE seat WITH OWNER=codacy;
     CREATE DATABASE metricsaggregation WITH OWNER=codacy;
     CREATE DATABASE itemsdb WITH OWNER=codacy;

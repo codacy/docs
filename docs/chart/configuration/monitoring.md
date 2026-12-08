@@ -2,7 +2,7 @@
 description: Monitor Codacy Self-hosted with Prometheus and Grafana, and read the dashboards that show the analysis queue, running analyses, failures, and cluster capacity.
 ---
 
-<!-- TODO: verify: this page describes the vNext preview, installed from the sh-vnext branch of codacy/chart, like ../index.md. The chart still installs Crow: when it stops (SH-59), remove the Crow section at the end of this page, the crow database from ../requirements.md, and the Crow pod from the example output in ../index.md. -->
+<!-- TODO: verify: this page describes the vNext preview, installed from the sh-vnext branch of codacy/chart, like ../index.md. -->
 
 # Monitoring
 
@@ -235,24 +235,27 @@ helm upgrade --install --atomic --timeout 600s promtail grafana/promtail \
 
 ## Crow {: id="setting-up-monitoring-using-crow"}
 
-This version of Codacy Self-hosted still installs Crow, an earlier built-in monitoring page that shows the projects pending analysis and the jobs running. The [Codacy / Analysis dashboard](#reading-the-codacy-analysis-dashboard) shows the same information, and Crow will be removed in a future version.
+Codacy Self-hosted no longer installs Crow, the earlier built-in monitoring page at `/monitoring`. The [Codacy / Analysis dashboard](#reading-the-codacy-analysis-dashboard) shows the same information: the repositories waiting for analysis and the analyses running.
 
-By default, you can access Crow as follows:
+When you upgrade from an earlier version, the upgrade removes Crow and deletes its RabbitMQ queue. Crow's database, `crow`, stays on your PostgreSQL server: delete it once you no longer need its data.
 
--   **URL:** `http://<codacy hostname>/monitoring`, where `<codacy hostname>` is the hostname of your Codacy instance
--   **Username:** `codacy`
--   **Password:** `C0dacy123`
+To keep Crow running while you move to the dashboards:
 
-Change Crow's password, because anyone who can reach Codacy can otherwise log in with the default one:
+1.  Keep the `crow` database.
 
-1.  Set your own password in `global.crow.config.passwordAuth.password`, in the `values-production.yaml` file that you used to install Codacy:
+1.  Add the following to your `values-production.yaml`. If you already set `codacy-ingress.ingress.extraPaths`, add the entry to your list instead:
 
     ```yaml
-    global:
-      crow:
-        config:
-          passwordAuth:
-            password: <--- your Crow password --->
+    crow:
+      create: true
+    codacy-ingress:
+      ingress:
+        extraPaths:
+          - path: /monitoring
+            pathType: ImplementationSpecific
+            backend: { service: { name: codacy-crow, port: { name: http } } }
     ```
+
+1.  Set your own password for Crow in `global.crow.config.passwordAuth.password`. Crow's default user is `codacy` with the password `C0dacy123`, so anyone who can reach Codacy could otherwise log in.
 
 1.  Apply it with a Helm upgrade, running the command [used to install Codacy](../index.md#helm-upgrade).
