@@ -750,6 +750,7 @@ nav:
                       - chart/configuration/file-size-limit.md
                       - chart/configuration/monitoring.md
                       - chart/configuration/logging.md
+                      - chart/configuration/webhooks.md
                 - Maintenance and operations:
                       - chart/maintenance/license.md
                       - chart/maintenance/upgrade.md

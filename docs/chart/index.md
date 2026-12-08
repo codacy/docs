@@ -195,7 +195,7 @@ After successfully installing Codacy on your cluster, you're now ready to perfor
 6.  As a last step we recommend that you [set up monitoring](configuration/monitoring.md) on your Codacy instance.
 
 !!! note
-    This version doesn't include the services behind coverage, the Jira and Slack integrations, outbound webhooks, DAST, and audit logs. Codacy hides the pages of the integrations, outbound webhooks, DAST, and audit logs. <!-- TODO: verify what the coverage pages show without coverage-service -->
+    This version doesn't include the services behind coverage, the Jira and Slack integrations, DAST, and audit logs. Codacy hides the pages of the integrations, DAST, and audit logs. <!-- TODO: verify what the coverage pages show without coverage-service -->
 
 If you run into any issues while configuring Codacy, be sure to [check our troubleshooting guide](troubleshoot/troubleshoot.md) for more help.
 
