@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-02 08:58:52">
+    <meta http-equiv="last-modified" content="2026-12-08 12:24:07">
   
 
     
@@ -1119,6 +1119,15 @@
     <span class="md-ellipsis">
       
         Managing ignore rules
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignore rules from the repository setup
       
     </span>
   </a>
@@ -9981,6 +9990,15 @@
   </a>
   
 </li><li class="md-nav__item">
+  <a href="#repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ignore rules from the repository setup
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#ignore-rules-or-configuration-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10149,6 +10167,14 @@
 <p>The <strong>Matching files</strong> column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows <strong>Not analyzed yet</strong> until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.</p>
 <p>To edit or delete a rule, click the <strong>⋯</strong> menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.</p>
 <p>The list also shows the <a href="#default-ignored-files">paths that Codacy ignores by default</a> that match files in your repository. You can't edit or delete them.</p>
+<h2 id="repository-setup">Ignore rules from the repository setup<a class="headerlink" href="#repository-setup" title="Permanent link">#</a></h2>
+<p>When you add a repository, Codacy sets it up before the first analysis. The setup adds ignore rules for files that Codacy doesn't already <a href="#default-ignored-files">ignore by default</a>, such as generated code, vendored code, and build output. These rules show <strong>Auto-configuration</strong> in the <strong>Source</strong> column, with the reason <code>Repository setup</code>.</p>
+<ul>
+<li>Rules for test folders apply only to the tools that skip tests by default, such as Lizard. The other tools still analyze your tests. See <a href="#specific-tools">ignoring files for specific tools</a>.</li>
+<li>The setup doesn't add rules for test fixtures.</li>
+<li>If your repository has a <a href="#ignore-rules-or-configuration-file">Codacy configuration file</a>, the setup doesn't add any rules.</li>
+</ul>
+<p>To list these rules, on the <strong>Ignore rules</strong> tab, click <strong>Source</strong> and select <strong>Auto-configuration</strong>. You can <a href="#managing-ignore-rules">edit or delete them</a> like any other rule.</p>
 <h2 id="ignore-rules-or-configuration-file">Choosing between ignore rules and a Codacy configuration file<a class="headerlink" href="#ignore-rules-or-configuration-file" title="Permanent link">#</a></h2>
 <p>You can also ignore files with <code>exclude_paths</code> in a <a href="../codacy-configuration-file/#ignore-files">Codacy configuration file</a>. <strong>If your repository has a <code>.codacy.yml</code> or <code>.codacy.yaml</code> file on its default branch, none of its ignore rules apply,</strong> even if the file doesn't use <code>exclude_paths</code>. The <strong>Ignore rules</strong> tab becomes read-only, and you ignore files by committing changes to the configuration file.</p>
 <p>Use a configuration file if you need to analyze files that a Codacy default ignores, with <a href="../codacy-configuration-file/#include-files"><code>include_paths</code></a>, if you use it for other settings, or if you want changes to what Codacy ignores reviewed in pull requests. Otherwise, use ignore rules: you manage them on the Codacy UI, without a commit, and they apply to every branch.</p>
@@ -10199,7 +10225,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-02 08:58:52"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 08:58:52 UTC">December 2, 2026</span></time>
+    <time datetime="2026-12-08 12:24:07"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 12:24:07 UTC">December 8, 2026</span></time>
   </aside>
 
 
