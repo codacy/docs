@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-07 10:10:36">
+    <meta http-equiv="last-modified" content="2026-12-09 17:24:14">
   
 
     
@@ -10250,6 +10250,16 @@ codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--output-f
 </code></pre></div>
 <p>The command exits <code>0</code> when it finds no issues and <code>1</code> when it finds issues, which is what makes it usable as a gate in CI. An invalid combination of flags exits <code>2</code>.</p>
 <p>A tool the CLI can't run is reported as unavailable and the rest of the analysis continues. <code>--fail-if-missing</code> adds an explicit error to the report for those tools, but it doesn't change the exit code, so it doesn't by itself fail a job.</p>
+<h3 id="apply-fixes">Apply fixes<a class="headerlink" href="#apply-fixes" title="Permanent link">#</a></h3>
+<p>Some tools report a fix along with an issue. The text output labels each fix as safe or unsafe, and ends with a count of the issues <code>--fix</code> can fix. To apply those fixes to your files:</p>
+<div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--fix
+</code></pre></div>
+<p><code>--fix</code> applies only the fixes that the tools mark as safe, then reports the issues that remain. The exit code follows the remaining issues, so a run that fixes everything exits <code>0</code>.</p>
+<p>To also apply the fixes that the tools mark as unsafe, add <code>--unsafe-fixes</code>. Unsafe fixes can change how your code behaves, so review the diff before you commit:</p>
+<div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--tool<span class="w"> </span>Ruff<span class="w"> </span>--fix<span class="w"> </span>--unsafe-fixes
+</code></pre></div>
+<p>A fix can expose or introduce other issues, so run <code>analyze</code> again afterward. If a file changed between the analysis and the fix, <code>--fix</code> skips that file.</p>
+<p><code>--fix</code> can't be combined with <code>--staged</code>, because the staging area can differ from the files it would change. It's also not available with <code>--inspect</code> or for container scans.</p>
 <h3 id="restrict-to-specific-tools">Restrict to specific tools<a class="headerlink" href="#restrict-to-specific-tools" title="Permanent link">#</a></h3>
 <p><code>--tool</code> is repeatable and matches the tool IDs recorded in <code>.codacy/codacy.config.json</code>. Only tools listed there run:</p>
 <div class="highlight"><pre><span></span><code>codacy-analysis<span class="w"> </span>analyze<span class="w"> </span>--tool<span class="w"> </span>ESLint9<span class="w"> </span>--tool<span class="w"> </span>Ruff
@@ -10397,7 +10407,7 @@ codacy-analysis<span class="w"> </span>config<span class="w"> </span>--merge<spa
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-07 10:10:36"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:10:36 UTC">December 7, 2026</span></time>
+    <time datetime="2026-12-09 17:24:14"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 9, 2026 17:24:14 UTC">December 9, 2026</span></time>
   </aside>
 
 
