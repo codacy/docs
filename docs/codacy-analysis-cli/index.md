@@ -168,7 +168,7 @@ A tool the CLI can't run is reported as unavailable and the rest of the analysis
 
 ### Apply fixes {: id="apply-fixes"}
 
-Some tools report a fix along with an issue. The text output shows each fix as a short diff and ends with a count of the issues `--fix` can fix. To apply those fixes to your files:
+Some tools report a fix along with an issue. The text output labels each fix as safe or unsafe, and ends with a count of the issues `--fix` can fix. To apply those fixes to your files:
 
 ```bash
 codacy-analysis analyze --fix
