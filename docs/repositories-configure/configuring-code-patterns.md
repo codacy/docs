@@ -42,7 +42,7 @@ To configure the tools and code patterns for a repository using the Codacy UI:
 
 ## Auto-configuring your repository {: id="auto-configuring-your-repository"}
 
-Instead of configuring tools and code patterns by hand, you can have an AI agent review your repository and apply the settings for you. The agent applies the same kind of tool and code pattern settings described above — the same settings you could otherwise set through the Codacy UI or a [Codacy configuration file](codacy-configuration-file.md). It also recommends [paths to exclude](ignoring-files.md) from analysis, which you review and apply yourself. Auto-configure does not change patterns that come from a [coding standard](../organizations/using-coding-standards.md).
+Instead of configuring tools and code patterns by hand, you can have an AI agent review your repository and apply the settings for you. The agent applies the same kind of tool and code pattern settings described above — the same settings you could otherwise set through the Codacy UI or a [Codacy configuration file](codacy-configuration-file.md). It also adds [ignore rules](ignoring-files.md) for paths that add noise to the analysis, such as generated code, vendored code, and build output. Auto-configure does not change patterns that come from a [coding standard](../organizations/using-coding-standards.md).
 
 There are two ways to run it.
 
@@ -62,7 +62,7 @@ There are two ways to run it.
 
 1.  In the dialog, on the **Run here** tab, select **Run auto-configure**.
 1.  Follow the run's status (queued, running, successful, or failed) on this page.
-1.  Once the run finishes, the same button reads **Review auto-configuration** — select it to see a summary of what changed, including any recommended paths to exclude.
+1.  Once the run finishes, the same button reads **Review auto-configuration** — select it to see a summary of what changed. The **Paths** section of the **Changes** tab lists the paths that the run ignored, with the reason for each.
 
 **Notes**
 
@@ -73,6 +73,8 @@ There are two ways to run it.
 -   Each run has a fixed amount of time and AI usage it can use, so a run always finishes or fails instead of continuing indefinitely.
 -   You can start a new run at any time; it replaces the configuration from the previous run.
 -   The agent only has access to the repository's code during that one run. It's immediately discarded when the run ends.
+-   A run adds up to 50 ignore rules, with **Auto-configuration** in the **Source** column and the reason `Auto-configuration`. To list them, on the **Ignore rules** tab of the repository **Files** page, click **Source** and select **Auto-configuration**. Rules with the reason `Repository setup` come from the [repository setup](ignoring-files.md#repository-setup). You can [edit or delete the rules](ignoring-files.md#managing-ignore-rules) like any other rule. A new run keeps the rules that earlier runs added.
+-   If your repository has a [Codacy configuration file](ignoring-files.md#ignore-rules-or-configuration-file), the run doesn't add any ignore rules.
 
 ### Running it with Codacy Skills {: id="running-it-with-codacy-skills"}
 

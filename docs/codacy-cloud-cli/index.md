@@ -289,6 +289,7 @@ codacy tool gh my-org my-repo eslint --enable
 codacy tool gh my-org my-repo pylint --disable
 
 # Import tool configuration from .codacy/codacy.config.json
+# Its exclude paths become ignore rules. Add --dry-run to preview the changes.
 codacy tools gh my-org my-repo --import
 ```
 
