@@ -222,6 +222,7 @@ https://docs.codacy.com/release-notes/cloud/cloud-2026-09-adding-oxlint/,"We're 
 https://docs.codacy.com/release-notes/cloud/cloud-2026-09/,Release notes for Codacy Cloud September 2026.
 https://docs.codacy.com/release-notes/cloud/cloud-2026-10/,Release notes for Codacy Cloud October 2026.
 https://docs.codacy.com/release-notes/cloud/cloud-2026-11-stylelint-a11y-patterns-renamed/,"We've fixed how Codacy runs the Stylelint accessibility patterns! Until now, these 12 patterns didn't check your code. Stylelint didn't recognize their names, so each one reported an issue saying the rule was unknown instead of a real finding."
+https://docs.codacy.com/release-notes/cloud/cloud-2026-11/,Release notes for Codacy Cloud November 2026.
 https://docs.codacy.com/release-notes/self-hosted/self-hosted-v1.0.0/,Release notes for Codacy Self-hosted v1.0.0.
 https://docs.codacy.com/release-notes/self-hosted/self-hosted-v1.0.1/,Release notes for Codacy Self-hosted v1.0.1.
 https://docs.codacy.com/release-notes/self-hosted/self-hosted-v1.1.0/,Release notes for Codacy Self-hosted v1.1.0.
