@@ -36,7 +36,7 @@ Use the search box to filter the list and find specific files or folders:
 
 ![Finding specific files](images/files-search.png)
 
-To ignore files and folders from the list, select their checkboxes and click **Ignore selected**. See [ignoring files and folders from the Files page](../repositories-configure/ignoring-files.md#from-the-files-page).
+To ignore files and folders from the list, select their checkboxes and click **Ignore selected**. See [Ignoring files](../repositories-configure/ignoring-files.md).
 
 ## File details
 
@@ -44,7 +44,7 @@ Click a specific file to see more detailed analysis information for that file.
 
 The header of the file detail page displays the same code quality metrics as the Files page, as well as:
 
--   An **Ignore file** button that opens the **Add ignore rules** dialog with the file path filled in, to [ignore the file](../repositories-configure/ignoring-files.md#from-a-file-or-issue) on future Codacy analysis. If the file is already ignored, the header shows a **Review ignore rules** link instead.
+-   An **Ignore file** button that opens the **Add ignore rules** dialog with the file path filled in, to [ignore the file](../repositories-configure/ignoring-files.md) on future Codacy analysis. If the file is already ignored, the header shows a **Review ignore rules** link instead.
 -   A link to view the file on your Git provider
 
 ![File detail](images/files-details.png)

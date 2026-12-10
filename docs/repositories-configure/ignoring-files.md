@@ -31,26 +31,11 @@ To add ignore rules to a repository:
 
 ![The Ignore rules tab on the Files page](images/ignored-files.png)
 
-You can also add ignore rules from the places where you find the files: the **Analyzed** tab of the **Files** page, a file page, and the **Issues** page. Each of these opens the **Add ignore rules** dialog with the paths already filled in, so you can review them, set the tools and the reason, and add the rules.
+You can also ignore files from where you find them. Each of these opens the **Add ignore rules** dialog with the paths filled in:
 
-To ignore files from these places, you must be a repository admin, and the repository can't have a [Codacy configuration file](#ignore-rules-or-configuration-file).
-
-### Ignoring files and folders from the Files page {: id="from-the-files-page"}
-
-To ignore several files and folders at once:
-
-1.  Open your repository **Files** page, tab **Analyzed**.
-
-1.  Select the checkboxes next to the files and folders to ignore. You can select up to 10 at a time. To select every file and folder in the current folder, use the checkbox in the header of the list.
-
-1.  Click **Ignore selected**. The **Add ignore rules** dialog opens with one path per selected item. A folder becomes a rule that ignores everything in it, such as `docs/**`.
-
-1.  Click **Add ignore rule**, or **Add N ignore rules** when you selected more than one item.
-
-### Ignoring a file from the file page or an issue {: id="from-a-file-or-issue"}
-
--   **File page:** Open a file from the **Files** page and click **Ignore file** in the header. If the file is already ignored, the header shows **Review ignore rules** instead, which opens the **Ignore rules** tab.
--   **Issues page:** Open the **⋯** menu of an issue and select **Ignore file** to ignore the file where Codacy found the issue.
+-   On the **Files** page, select files and folders and click **Ignore selected**. A folder becomes a rule for everything in it, such as `docs/**`.
+-   On a file page, click **Ignore file**.
+-   On the **Issues** page, open the **⋯** menu of an issue and select **Ignore file**.
 
 ![The Add ignore rules dialog with the path of the file filled in](images/ignoring-a-file.png)
 
