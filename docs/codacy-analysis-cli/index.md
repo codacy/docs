@@ -166,6 +166,26 @@ The command exits `0` when it finds no issues and `1` when it finds issues, whic
 
 A tool the CLI can't run is reported as unavailable and the rest of the analysis continues. `--fail-if-missing` adds an explicit error to the report for those tools, but it doesn't change the exit code, so it doesn't by itself fail a job.
 
+### Apply fixes {: id="apply-fixes"}
+
+Some tools report a fix along with an issue. The text output labels each fix as safe or unsafe, and ends with a count of the issues `--fix` can fix. To apply those fixes to your files:
+
+```bash
+codacy-analysis analyze --fix
+```
+
+`--fix` applies only the fixes that the tools mark as safe, then reports the issues that remain. The exit code follows the remaining issues, so a run that fixes everything exits `0`.
+
+To also apply the fixes that the tools mark as unsafe, add `--unsafe-fixes`. Unsafe fixes can change how your code behaves, so review the diff before you commit:
+
+```bash
+codacy-analysis analyze --tool Ruff --fix --unsafe-fixes
+```
+
+A fix can expose or introduce other issues, so run `analyze` again afterward. If a file changed between the analysis and the fix, `--fix` skips that file.
+
+`--fix` can't be combined with `--staged`, because the staging area can differ from the files it would change. It's also not available with `--inspect` or for container scans.
+
 ### Restrict to specific tools
 
 `--tool` is repeatable and matches the tool IDs recorded in `.codacy/codacy.config.json`. Only tools listed there run:
