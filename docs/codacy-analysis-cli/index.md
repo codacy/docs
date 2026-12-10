@@ -95,7 +95,7 @@ If you want the rules Codacy enforces as well as the tools the CLI detects local
 
 ### If your repository isn't on Codacy
 
-`init --auto` discovers your languages and frameworks and selects patterns to match, enabling framework-specific rules only when it finds the corresponding dependency. This is the mode to reach for:
+`init --auto` discovers your languages and frameworks and enables Codacy's default patterns for them. Framework-specific rules switch on only when it finds the corresponding dependency, and only the ones Codacy selected from each tool's recommended rules for that framework. This is the mode to reach for:
 
 ```bash
 codacy-analysis init --auto
@@ -166,6 +166,26 @@ The command exits `0` when it finds no issues and `1` when it finds issues, whic
 
 A tool the CLI can't run is reported as unavailable and the rest of the analysis continues. `--fail-if-missing` adds an explicit error to the report for those tools, but it doesn't change the exit code, so it doesn't by itself fail a job.
 
+### Apply fixes {: id="apply-fixes"}
+
+Some tools report a fix along with an issue. The text output labels each fix as safe or unsafe, and ends with a count of the issues `--fix` can fix. To apply those fixes to your files:
+
+```bash
+codacy-analysis analyze --fix
+```
+
+`--fix` applies only the fixes that the tools mark as safe, then reports the issues that remain. The exit code follows the remaining issues, so a run that fixes everything exits `0`.
+
+To also apply the fixes that the tools mark as unsafe, add `--unsafe-fixes`. Unsafe fixes can change how your code behaves, so review the diff before you commit:
+
+```bash
+codacy-analysis analyze --tool Ruff --fix --unsafe-fixes
+```
+
+A fix can expose or introduce other issues, so run `analyze` again afterward. If a file changed between the analysis and the fix, `--fix` skips that file.
+
+`--fix` can't be combined with `--staged`, because the staging area can differ from the files it would change. It's also not available with `--inspect` or for container scans.
+
 ### Restrict to specific tools
 
 `--tool` is repeatable and matches the tool IDs recorded in `.codacy/codacy.config.json`. Only tools listed there run:
@@ -228,6 +248,20 @@ codacy-analysis analyze --max-file-size 1MB
 By default `analyze` skips files over 150 KB, like [Codacy Cloud](../faq/troubleshooting/why-is-my-file-over-150-kb-missing.md), and lists them in its output. Dependency manifests and lockfiles are always analyzed, whatever their size.
 
 Logs are written to `~/.codacy/logs/` as JSON lines and rotate at 10 MB. Add `--no-log` to disable file logging, which is worth doing in CI.
+
+## Measure complexity {: id="measure-complexity"}
+
+`complexity` reports complexity values instead of issues, measured with Lizard: cyclomatic complexity, cognitive complexity, and nesting depth per function, and their sum, average, and maximum per file and for the whole run. A file's sum matches the complexity Codacy Cloud shows for that file, give or take a unit or two on some files, because Codacy Cloud rounds it.
+
+```bash
+codacy-analysis complexity
+codacy-analysis complexity src/app.py
+codacy-analysis complexity --diff develop --output-format json --output complexity.json
+```
+
+It selects files the same way as `analyze`: a path or glob, `--files`, and the [git-aware flags](#scope-the-analysis). Output is `text` or `json`. Lizard doesn't need to be enabled in your configuration; on a first run, add `--install-dependencies`. The command exits `0` when it measures the files and `2` on failure, so it never fails a job because of the values it reports.
+
+Codacy Cloud measures Kotlin with detekt instead of Lizard, so Kotlin values can differ from the ones Codacy Cloud shows, and Codacy Cloud shows no complexity for Lua.
 
 ## Upload results to Codacy {: id="upload-results-to-codacy"}
 

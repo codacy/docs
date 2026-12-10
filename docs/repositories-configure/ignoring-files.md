@@ -73,6 +73,16 @@ To edit or delete a rule, click the **⋯** menu on its row. If you change a rul
 
 The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't edit or delete them.
 
+## Ignore rules from the repository setup {: id="repository-setup"}
+
+When you add a repository, Codacy sets it up before the first analysis. The setup adds ignore rules for files that Codacy doesn't already [ignore by default](#default-ignored-files), such as generated code, vendored code, and build output. These rules show **Auto-configuration** in the **Source** column, with the reason `Repository setup`.
+
+-   Rules for test folders apply only to the tools that skip tests by default, such as Lizard. The other tools still analyze your tests. See [ignoring files for specific tools](#specific-tools).
+-   The setup doesn't add rules for test fixtures.
+-   If your repository has a [Codacy configuration file](#ignore-rules-or-configuration-file), the setup doesn't add any rules.
+
+To list these rules, on the **Ignore rules** tab, click **Source** and select **Auto-configuration**. You can [edit or delete them](#managing-ignore-rules) like any other rule.
+
 ## Choosing between ignore rules and a Codacy configuration file {: id="ignore-rules-or-configuration-file"}
 
 You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). **If your repository has a `.codacy.yml` or `.codacy.yaml` file on its default branch, none of its ignore rules apply,** even if the file doesn't use `exclude_paths`. The **Ignore rules** tab becomes read-only, and you ignore files by committing changes to the configuration file.
