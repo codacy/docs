@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-08 12:24:07">
+    <meta http-equiv="last-modified" content="2026-12-10 16:47:11">
   
 
     
@@ -10133,8 +10133,13 @@
 </li>
 </ol>
 <p><img width="1456" height="819" decoding="async" alt="The Ignore rules tab on the Files page" src="../images/ignored-files.png" /></p>
-<p>You can also ignore a single file from the <strong>Files</strong> page: select the file and click <strong>Ignore file</strong>.</p>
-<p><img width="1456" height="819" decoding="async" loading="lazy" alt="Ignoring a file" src="../images/ignoring-a-file.png" /></p>
+<p>You can also ignore files from where you find them. Each of these opens the <strong>Add ignore rules</strong> dialog with the paths filled in:</p>
+<ul>
+<li>On the <strong>Files</strong> page, select files and folders and click <strong>Ignore selected</strong>. A folder becomes a rule for everything in it, such as <code>docs/**</code>.</li>
+<li>On a file page, click <strong>Ignore file</strong>.</li>
+<li>On the <strong>Issues</strong> page, open the <strong>⋯</strong> menu of an issue and select <strong>Ignore file</strong>.</li>
+</ul>
+<p><img width="692" height="397" decoding="async" loading="lazy" alt="The Add ignore rules dialog with the path of the file filled in" src="../images/ignoring-a-file.png" /></p>
 <h2 id="path-syntax">Writing a path<a class="headerlink" href="#path-syntax" title="Permanent link">#</a></h2>
 <p>Paths are relative to the root of your repository and use <code>/</code> to separate folders. They use the same glob syntax as <a href="../codacy-configuration-file/#syntax-for-ignoring-files"><code>exclude_paths</code> in a Codacy configuration file</a>:</p>
 <table>
@@ -10184,10 +10189,12 @@
 <p>By default, an ignore rule applies to all tools. To ignore a path only for some tools, select those tools under <strong>Advanced options</strong> › <strong>Tools</strong> when you add the rule, or under <strong>Tools</strong> when you edit it. The tools that you don't select still analyze the files.</p>
 <p>For example, ignore <code>tests/**</code> only for the tools that report issues you don't fix in test code, and keep analyzing your tests for security issues with the other tools.</p>
 <p>The <strong>Tools</strong> column on the list of ignore rules shows which tools each rule applies to.</p>
+<p>You can also see and add the rules for one tool on the <a href="../configuring-code-patterns/">Code patterns page</a>. Select a tool to see <strong>Ignored paths for</strong> that tool, which lists the rules that apply only to some tools and include it. Rules for all tools also apply, but aren't on this list. Click <strong>Add ignored path</strong> to open the <strong>Add ignore rules</strong> dialog with that tool already selected, or <strong>Manage ignore rules</strong> to open the <strong>Ignore rules</strong> tab.</p>
 <h2 id="managing-ignore-rules">Managing ignore rules<a class="headerlink" href="#managing-ignore-rules" title="Permanent link">#</a></h2>
 <p>The <strong>Matching files</strong> column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows <strong>Not analyzed yet</strong> until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.</p>
 <p>To edit or delete a rule, click the <strong>⋯</strong> menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.</p>
-<p>The list also shows the <a href="#default-ignored-files">paths that Codacy ignores by default</a> that match files in your repository. You can't edit or delete them.</p>
+<p>To delete several rules at once, select the checkboxes next to them and click <strong>Delete N rules</strong>.</p>
+<p>The list also shows the <a href="#default-ignored-files">paths that Codacy ignores by default</a> that match files in your repository. You can't select, edit, or delete them.</p>
 <h2 id="repository-setup">Ignore rules from the repository setup<a class="headerlink" href="#repository-setup" title="Permanent link">#</a></h2>
 <p>When you add a repository, Codacy sets it up before the first analysis. The setup adds ignore rules for files that Codacy doesn't already <a href="#default-ignored-files">ignore by default</a>, such as generated code, vendored code, and build output. These rules show <strong>Auto-configuration</strong> in the <strong>Source</strong> column, with the reason <code>Repository setup</code>.</p>
 <ul>
@@ -10246,7 +10253,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-08 12:24:07"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 8, 2026 12:24:07 UTC">December 8, 2026</span></time>
+    <time datetime="2026-12-10 16:47:11"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 16:47:11 UTC">December 10, 2026</span></time>
   </aside>
 
 
