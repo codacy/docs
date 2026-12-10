@@ -52,7 +52,7 @@ To ignore several files and folders at once:
 -   **File page:** Open a file from the **Files** page and click **Ignore file** in the header. If the file is already ignored, the header shows **Review ignore rules** instead, which opens the **Ignore rules** tab.
 -   **Issues page:** Open the **⋯** menu of an issue and select **Ignore file** to ignore the file where Codacy found the issue.
 
-![Ignoring a file](images/ignoring-a-file.png)
+![The Add ignore rules dialog with the path of the file filled in](images/ignoring-a-file.png)
 
 ## Writing a path {: id="path-syntax"}
 
