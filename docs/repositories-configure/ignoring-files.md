@@ -31,9 +31,13 @@ To add ignore rules to a repository:
 
 ![The Ignore rules tab on the Files page](images/ignored-files.png)
 
-You can also ignore a single file from the **Files** page: select the file and click **Ignore file**.
+You can also ignore files from where you find them. Each of these opens the **Add ignore rules** dialog with the paths filled in:
 
-![Ignoring a file](images/ignoring-a-file.png)
+-   On the **Files** page, select files and folders and click **Ignore selected**. A folder becomes a rule for everything in it, such as `docs/**`.
+-   On a file page, click **Ignore file**.
+-   On the **Issues** page, open the **⋯** menu of an issue and select **Ignore file**.
+
+![The Add ignore rules dialog with the path of the file filled in](images/ignoring-a-file.png)
 
 ## Writing a path {: id="path-syntax"}
 
@@ -65,13 +69,17 @@ For example, ignore `tests/**` only for the tools that report issues you don't f
 
 The **Tools** column on the list of ignore rules shows which tools each rule applies to.
 
+You can also see and add the rules for one tool on the [Code patterns page](configuring-code-patterns.md). Select a tool to see **Ignored paths for** that tool, which lists the rules that apply only to some tools and include it. Rules for all tools also apply, but aren't on this list. Click **Add ignored path** to open the **Add ignore rules** dialog with that tool already selected, or **Manage ignore rules** to open the **Ignore rules** tab.
+
 ## Managing ignore rules
 
 The **Matching files** column shows how many files each rule ignores, counted on the last analysis of the default branch. A new rule shows **Not analyzed yet** until the next analysis. A rule with 0 matching files ignores nothing: check the path for a typo, or delete the rule.
 
 To edit or delete a rule, click the **⋯** menu on its row. If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, Codacy analyzes its files again from the next analysis and reports their issues.
 
-The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't edit or delete them.
+To delete several rules at once, select the checkboxes next to them and click **Delete N rules**.
+
+The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't select, edit, or delete them.
 
 ## Ignore rules from the repository setup {: id="repository-setup"}
 

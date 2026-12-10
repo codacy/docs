@@ -87,7 +87,7 @@ Use the options in the menu of each issue to:
 
 -   **Ignore the file** where the issue was detected.
 
-    Codacy will no longer analyze that file on your repository, so be sure that you're no longer interested in identifying any type of issues on that file. To analyze the file again, delete its rule on the **Ignore rules** tab of your repository's Files page. See [Ignoring files](../repositories-configure/ignoring-files.md).
+    This opens the **Add ignore rules** dialog with the path of the file filled in. By default, the rule applies to all tools: Codacy will no longer analyze that file on your repository, so be sure that you're no longer interested in identifying any type of issues on that file. To analyze the file again, delete its rule on the **Ignore rules** tab of your repository's Files page. To ignore the file only for some tools, select them under **Advanced options**. See [Ignoring files](../repositories-configure/ignoring-files.md#specific-tools).
 
 <table>
   <tr>
