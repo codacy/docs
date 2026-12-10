@@ -30,13 +30,11 @@ and delete the rest, heading included. Delete these comments before saving the r
 or how to start. End with a docs link: "Learn more in [Page title](../../path.md)."
 -->
 
-![<What the image shows>](../images/<YYYY-MM-DD>-<slug>.png)
+<!-- TODO: screenshot of <the screen to capture, and where in the product>. The reviewer takes it in codacy-acme. -->
 
 ## <Second feature>
 
-<!-- Same shape. One section per completed project, most valuable first. -->
-
-![<What the image shows>](../images/<YYYY-MM-DD>-<slug>.png)
+<!-- Same shape, no screenshot. One section per completed project, most valuable first. -->
 
 ## Improvements
 

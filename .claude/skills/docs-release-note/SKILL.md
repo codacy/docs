@@ -1,6 +1,6 @@
 ---
 name: docs-release-note
-description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need three edits rather than one; the third edit is the one people forget and no check catches. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window. It can run unattended, for example as a scheduled cloud task, and then ends in a draft pull request with a checklist of what a person must still do.
+description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need three edits rather than one; the index bullet is the one people forget and no check catches. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window. It can run unattended, for example as a scheduled cloud task, and then ends in a draft pull request with a checklist of what a person must still do, including the main feature's screenshot.
 ---
 
 # Writing a release note
@@ -9,9 +9,7 @@ Three things make release notes different from every other page in the repo:
 
 -   **The filename is date-based**, not title-based.
 -   **The voice is a deliberate exception** to the house style.
--   **Registering the note takes three edits** instead of one. Get the third wrong and the note is absent from the page readers browse, and nothing warns anyone.
-
-Read [`.claude/reference/voice.md`](../../reference/voice.md), specifically the release-notes exception, before writing.
+-   **Registering the note takes three edits**. Skip the index bullet and the note is absent from the page readers browse, and nothing warns anyone.
 
 There are three kinds of note. Pick one first:
 
@@ -21,17 +19,16 @@ There are three kinds of note. Pick one first:
 | **Single-topic Cloud note** | One change that needs its own page: a breaking change, a migration, a new tool, something users must act on | `docs/release-notes/cloud/cloud-YYYY-MM-<slug>.md` |
 | **Self-hosted release** | A new Self-hosted version | `docs/release-notes/self-hosted/self-hosted-vX.Y.Z.md`. Start from `docs-self-hosted-version`, which hands back here for the note |
 
-Until November 2026, roundups were monthly and named `cloud-YYYY-MM.md`. Leave those as they are.
+Until November 2026, roundups were monthly and named `cloud-YYYY-MM.md`.
 
 Sections 1 to 3 are for the roundup. A single-topic or Self-hosted note skips to [section 4](#4-write-the-page) and uses [`.claude/templates/release-note.md`](../../templates/release-note.md).
 
 ## 1. Set the window
 
-The roundup covers **the day after the previous roundup's window ended, up to and including the day before you run it.**
+The roundup covers **the day after the previous roundup's window ended, up to and including the day you run it.**
 
--   **Find the previous roundup.** It's the newest `cloud-YYYY-MM-DD.md`, or `cloud-2026-11.md` for the first one. Its filename date is the last day it covered; a monthly note covered up to the month's last day. Don't add the dates to the front matter: Vale reads them as number ranges.
+-   **Find and read the previous roundup.** It's the cloud release note. Its filename date is the last day it covered. You need it to avoid repeating items, to pick up items it missed, and to take its last analyzer tools tag as your starting point.
 -   **State the window in the first line of your handoff**, for example "1–13 December 2026". Every inclusion decision below is made against it.
--   **Read the previous roundup in full.** You need it to avoid repeating items, to pick up items it missed, and to take its last analyzer tools tag as your starting point.
 
 ## 2. Collect what shipped
 
@@ -42,14 +39,13 @@ Go through every source below. For each candidate, write down the go-live date a
 | Area | Source | How |
 |---|---|---|
 | Codacy Cloud features | Linear projects in the Odin, TCE and Tarot teams set to **Completed** in the window. Project milestones don't count | `list_projects`, then the project's issues |
-| Codacy Cloud fixes and improvements | Linear issues **completed** in the window in the Odin (OD), TCE and Tarot (TAR) teams, bugs included. Tarot owns most analyzer tool fixes | `list_issues` with `completedAt`, then `get_issue` with `stateHistory` and `attachments` |
+| Codacy Cloud fixes and improvements | Linear issues with no project, **completed** in the window in the Odin (OD), TCE and Tarot (TAR) teams, bugs included. Tarot owns most analyzer tool fixes | `list_issues` with `completedAt`, then `get_issue` with `stateHistory` and `attachments` |
 | Codacy Analysis CLI | npm `@codacy/analysis-cli` and the `codacy/analysis-cli` releases | `npm view @codacy/analysis-cli time --json` |
 | Codacy Cloud CLI | npm `@codacy/codacy-cloud-cli` and the `codacy/codacy-cloud-cli` releases | `npm view @codacy/codacy-cloud-cli time --json` |
 | IDE extensions | `codacy/codacy-vscode-extension` and `codacy/codacy-intellij-extension` releases and changelogs | `gh release list -R <repo>` |
 | Codacy MCP server | `codacy/codacy-mcp-server` releases | `gh release list -R <repo>` |
 | Codacy Skills | `codacy/codacy-skills`: new skills and user-visible changes to existing ones | `gh api "repos/codacy/codacy-skills/commits?since=<start>"` |
 | Analyzer tools | `codacy/codacy-tools` tags, from the previous roundup's `Codacy_tools_version_new` to the last tag on or before the window's end | `docker-list.txt` at each tag, then the real tool version in each changed image's repository. See **Tool versions** in section 4 |
-| Confirmation | Slack: the product showcase, design-system updates, `#team-success` | Search for "released", "live", or the feature name |
 
 Some service repositories are private, and the GitHub token may not read them. Then use the Linear state history and the PR attachments on the issue as evidence, and say so in the handoff.
 
@@ -65,7 +61,7 @@ Some service repositories are private, and the GitHub token may not read them. T
 
 ### Deciding whether it shipped in the window
 
--   **It counts from when users could use it**, not from when it merged. In Linear, that's the move to **Staging / Prod** or **Done**, whichever came first once the code reached production. A CLI or extension counts from its publish date on npm or the marketplace.
+-   **It counts from when users could use it**, not from when it merged. In Linear, that's the move to **Done**, whichever came first once the code reached production. A CLI or extension counts from its publish date on npm or the marketplace.
 -   **Behind a feature flag that's off for customers?** It hasn't shipped. It goes in the roundup in which the flag is turned on.
 -   **Went live after the window ends?** It belongs to the next roundup, even if the Linear issue closed inside the window. Check CLI and extension release dates especially: they're easy to pull forward by mistake.
 -   **Went live in an earlier window but isn't in any note?** Include it, and say so in the handoff. Check the previous roundup first, so it isn't there twice.
@@ -82,7 +78,7 @@ Every item must say what a Codacy user sees, can now do, or no longer runs into.
 
 List what you dropped in the handoff, one line each with the reason, so a reviewer can bring something back.
 
-## 3. Choose the features and the screenshots
+## 3. Choose the features and the screenshot
 
 **Each project completed in the window is a feature.** Order them by how much new value they give users, most first. If more than four completed, the smaller ones become Improvements bullets.
 
@@ -94,19 +90,7 @@ List what you dropped in the handoff, one line each with the reason, so a review
 
 For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project completed in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
 
-**Each feature gets a screenshot** of the change in the product, as users see it. Try these in order:
-
-1.  **The product, on `codacy-acme`.** `codacy-acme` is the public organization Codacy uses for testing, so it holds no customer data. Open the screen there and capture it. Use Claude in Chrome when the person you're working with is signed in to Codacy in their Chrome; otherwise use the built-in browser and ask them to sign in. If `codacy-acme` can't show the change (it needs SSO, a paid plan, or a setting it doesn't have), say so and use the next option.
-2.  **Images on the Linear issue or its PR**, in the description, comments or attachments. Use `extract_images` to look at them, and use one only if it shows the shipped UI, not a mockup.
-3.  **The Figma delivery file**, only if you can confirm it matches what shipped.
-
-Rules for the image:
-
--   **No customer data.** No organization, repository, user or file names except those in `codacy-acme` or another Codacy test organization. Crop or blur anything else.
--   Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`, lowercase and hyphenated. Crop to the part that changed, at a width that's readable on the page.
--   Write alt text that says what the image shows, not "screenshot".
-
-If you can't get a usable image, leave `<!-- TODO: screenshot of <what, and where in the product> -->` in its place and say so in the handoff. No screenshot is better than a mockup presented as the product.
+**The main feature gets a screenshot** of the change in the product, as users see it. The reviewer takes it, not the run: leave a TODO marker under the feature's section that names the screen to capture, and add the screenshot box to the pull request checklist.
 
 ## 4. Write the page
 
@@ -125,7 +109,7 @@ Start from [`.claude/templates/release-note-roundup.md`](../../templates/release
 **Structure: read in a minute, scanned in ten seconds.** The page has, in this order:
 
 1.  **The title and a one- or two-sentence intro** (about 35 words) that says what's new in this release, naming the features.
-2.  **One section per feature**, under a heading that names it. Each is 40 to 80 words with no bullets: the first sentence says what you can now do, then a concrete example or how to start, then a docs link ("Learn more in [Ignoring files](...)."). Then its screenshot.
+2.  **One section per feature**, under a heading that names it. Each is 40 to 80 words with no bullets: the first sentence says what you can now do, then a concrete example or how to start, then a docs link ("Learn more in [Ignoring files](...)."). The main feature also gets the screenshot.
 3.  **Improvements**: one bullet each, for things that work better than before.
 4.  **Fixes**: one bullet each, for things that were broken and now work.
 5.  **Tool versions.**
@@ -143,7 +127,7 @@ Improvements and Fixes are optional, like every section but the title. An empty 
 -   **One bullet per thing users get, not per release or per ticket.** Merge fixes to the same area into one bullet.
 -   **No nested lists**, anywhere on the page.
 
-**CLIs, IDE extensions and Codacy Skills** go in **Improvements** or **Fixes**, under their own area, held to the same bar as the product: what users can now do from the terminal, the editor or their agent. Merge the releases in the window into one bullet per capability, and end it with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). A release that only changed internals gets no bullet. A completed project that ships in a CLI or a skill is a feature like any other.
+**CLIs, IDE extensions and Codacy Skills** go in **Improvements** or **Fixes** under their own area, held to the same bar: what users can now do from the terminal, editor or agent. One bullet per capability across the window's releases, ending with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). Internals-only releases get no bullet. A completed project that ships in a CLI or skill is a feature.
 
 **Tool versions.** List the updated tools in full, as "**<Tool>** has a new version: <new> (updated from <old>)". Put the unchanged tools in a collapsed block, so they don't take over the page:
 
@@ -153,14 +137,14 @@ Improvements and Fixes are optional, like every section but the title. An empty 
     -   **<Tool>**: <version>
 ```
 
-This is the one place a release note hides content: the list is reference, not news, and [`formatting.md`](../../reference/formatting.md) otherwise keeps collapsibles for alternatives. Set `Codacy_tools_version_old` to the previous roundup's `Codacy_tools_version_new`, and `Codacy_tools_version_new` to the last tag on or before the window's end. An image bump isn't a tool version: most image changes keep the same tool.
+The collapsible is the one exception to [`formatting.md`](../../reference/formatting.md): the list is reference, not news. Set `Codacy_tools_version_old` to the previous roundup's `Codacy_tools_version_new`, and `Codacy_tools_version_new` to the last tag on or before the window's end. An image bump isn't a tool version: most keep the same tool.
 
 To get the real versions:
 
 1.  Read `docker-list.txt` in `codacy/codacy-tools` at both tags, and list the images whose tag changed.
-2.  For each changed image, read the underlying tool version in the image's own repository at the new image tag (`package.json`, `requirements.txt`, `Dockerfile`, `build.sbt` and similar), and compare it with the version in the previous roundup.
+2.  For each changed image, read the tool version in its repository at the new tag (`package.json`, `requirements.txt`, `Dockerfile`, `build.sbt`), and compare it with the previous roundup.
 3.  Only tools whose version changed go in the Updated list. Codacy's own tools, such as Scalameta Pro and `ai-detect`, have no upstream version: leave them out of both lists.
-4.  Check that the new tag reached production before the window ended (the codacy-tools production deploy). A tag waiting for approval belongs to the next roundup.
+4.  Check the new tag reached production before the window ended. A tag waiting for approval goes in the next roundup.
 
 The Codacy team's `tool-version-diff` skill automates steps 1 to 3 with a script. Use it if you have it.
 
@@ -173,13 +157,7 @@ The formatting rules in [`.claude/reference/formatting.md`](../../reference/form
 ## 5. Register it: three edits
 
 1.  **The page**, named as above.
-
-2.  **A bullet in `docs/release-notes/index.md`.** Under the correct channel section and the correct `### <year> {.release-series}` heading, newest first. The link text is the page title.
-
-    ```markdown
-    -   [<Page title>](cloud/cloud-YYYY-MM-DD.md)
-    ```
-
+2.  **A bullet in `docs/release-notes/index.md`.** Under the correct channel section and the correct `### <year> {.release-series}` heading, newest first. The link text is the page title: `-   [<Page title>](cloud/cloud-YYYY-MM-DD.md)`
 3.  **A `nav:` entry in `mkdocs.yml`**, under `Release notes` → the channel → the year, also newest first.
 
 **Edit 2 is the one that gets skipped.** Nothing catches it: the page is in `nav:`, so the build passes, and the note is missing from the index. That index matters more here than elsewhere because release notes are excluded from the site search index (check `exclude-search` in `mkdocs.yml`), so the index link and the RSS feed are how readers find them.
@@ -212,15 +190,8 @@ The roundup can run with no one watching, for example as a scheduled cloud task 
 | GitHub write access to `codacy/docs` | Pushing a branch and opening the draft pull request |
 | npm and the public Codacy API, no auth | CLI releases and tool versions |
 | `mkdocs` (from `requirements.txt`) and Vale installed | Section 6 |
-| Slack connector, read only (optional) | A second source for go-live dates |
 
 **If a source can't be reached, carry on.** Leave out what depends on it, say which source failed and what it would have checked in the pull request, and finish the rest. Don't stop, and don't fill the gap from memory.
-
-### What the run never does
-
--   **Sign in anywhere.** It holds no Codacy, Linear or Slack credentials beyond the connectors and the token it was given.
--   **Decide what it can't verify.** A go-live date it can't confirm, a feature flag it can't see in production, a close call on which feature leads: each becomes a checklist item, not a guess.
--   **Publish.** It opens a draft, never merges, and posts nowhere unless the person who set up the schedule asked it to.
 
 ### The draft pull request
 
@@ -229,7 +200,7 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 ```markdown
 ## Before merging
 
-- [ ] Screenshot of <feature>: <the screen in codacy-acme, and what to show>. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
+- [ ] Required: screenshot of <main feature>, replacing its TODO marker. Take it in codacy-acme, Codacy's test organization, so it shows no customer data. Crop it to the change, write alt text that says what it shows, and save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
 - [ ] Confirm <change> is on in production: it's behind <flag>.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
 - [ ] Order of features: the run put <A> first because <reason>.
@@ -237,11 +208,11 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 - [ ] Review and merge.
 ```
 
-Leave out a box that doesn't apply. There.s a screenshot box for every feature: an unattended run can't capture one.
+Leave out a box that doesn't apply. The screenshot box is always there, marked required.
 
 ## Handoff
 
--   The window, the three files you edited, and the image.
+-   The window and the three files you edited.
 -   For every item, its Linear issue IDs (or release), its source and its go-live date, in a table. The page has no ticket numbers, so this is how reviewers trace each bullet. They check dates more than prose.
 -   What you dropped and why, what you pulled in from an earlier window, and what you left for the next one.
 -   Every `TODO` marker, which checks ran, and which you couldn't run.
