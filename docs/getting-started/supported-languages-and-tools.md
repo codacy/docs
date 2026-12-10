@@ -178,7 +178,7 @@ See how Codacy calculates [static analysis issues](../faq/code-analysis/which-me
 | Elixir | <a href="https://trivy.dev">Trivy</a>, scans <code>mix.lock</code> (Mix) |
 | Go | <a href="https://trivy.dev">Trivy</a>, scans <code>go.mod</code> |
 | Java | <a href="https://trivy.dev">Trivy</a>, scans <code>pom.xml</code> and <code>gradle.lockfile</code> |
-| JavaScript | <a href="https://trivy.dev">Trivy</a>, scans <code>package.json</code> and <code>package-lock.json</code> (npm), <code>yarn.lock</code> (Yarn) |
+| JavaScript | <a href="https://trivy.dev">Trivy</a>, scans <code>package.json</code> and <code>package-lock.json</code> (npm), <code>yarn.lock</code> (Yarn), <code>pnpm-lock.yaml</code> (pnpm) |
 | Kotlin | <a href="https://trivy.dev">Trivy</a>, scans <code>pom.xml</code> and <code>gradle.lockfile</code> |
 | PHP | <a href="https://trivy.dev">Trivy</a>, scans <code>composer.lock</code> (Composer) |
 | Python | <a href="https://trivy.dev">Trivy</a>, scans <code>requirements.txt</code> (pip), <code>Pipfile.lock</code> (pipenv), <code>poetry.lock</code> (Poetry), <code>uv.lock</code> (UV) |
