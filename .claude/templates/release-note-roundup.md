@@ -23,14 +23,14 @@ and delete the rest, heading included. Delete these comments before saving the r
 
 <One or two sentences, about 35 words: what's new in this release, naming the features.>
 
+<!-- TODO: screenshot of <the main feature: the screen to capture, and where in the product>. The reviewer takes it in codacy-acme. -->
+
 ## <First feature>
 
 <!--
 40 to 80 words, no bullets. First sentence: what you can now do. Then a concrete example
 or how to start. End with a docs link: "Learn more in [Page title](../../path.md)."
 -->
-
-<!-- TODO: screenshot of <the screen to capture, and where in the product>. The reviewer takes it in codacy-acme. -->
 
 ## <Second feature>
 

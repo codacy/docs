@@ -90,7 +90,7 @@ List what you dropped in the handoff, one line each with the reason, so a review
 
 For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project completed in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
 
-**The main feature gets a screenshot** of the change in the product, as users see it. The reviewer takes it, not the run: leave a TODO marker under the feature's section that names the screen to capture, and add the screenshot box to the pull request checklist.
+**The main feature gets a screenshot** of the change in the product, as users see it. The reviewer takes it, not the run: leave a TODO marker that names the screen to capture right above the main feature's heading, as Linear's changelog does, and add the screenshot box to the pull request checklist.
 
 ## 4. Write the page
 
@@ -109,10 +109,11 @@ Start from [`.claude/templates/release-note-roundup.md`](../../templates/release
 **Structure: read in a minute, scanned in ten seconds.** The page has, in this order:
 
 1.  **The title and a one- or two-sentence intro** (about 35 words) that says what's new in this release, naming the features.
-2.  **One section per feature**, under a heading that names it. Each is 40 to 80 words with no bullets: the first sentence says what you can now do, then a concrete example or how to start, then a docs link ("Learn more in [Ignoring files](...)."). The main feature also gets the screenshot.
-3.  **Improvements**: one bullet each, for things that work better than before.
-4.  **Fixes**: one bullet each, for things that were broken and now work.
-5.  **Tool versions.**
+2.  **The screenshot of the main feature**, straight after the intro and above that feature's heading.
+3.  **One section per feature**, under a heading that names it. Each is 40 to 80 words with no bullets: the first sentence says what you can now do, then a concrete example or how to start, then a docs link ("Learn more in [Ignoring files](...).").
+4.  **Improvements**: one bullet each, for things that work better than before.
+5.  **Fixes**: one bullet each, for things that were broken and now work.
+6.  **Tool versions.**
 
 Improvements and Fixes are optional, like every section but the title. An empty heading or "No changes" is noise.
 
