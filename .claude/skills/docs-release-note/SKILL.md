@@ -1,6 +1,6 @@
 ---
 name: docs-release-note
-description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need three edits rather than one; the third edit is the one people forget and no check catches. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window.
+description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need three edits rather than one; the third edit is the one people forget and no check catches. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window. It can run unattended, for example as a scheduled cloud task, and then ends in a draft pull request with a checklist of what a person must still do.
 ---
 
 # Writing a release note
@@ -182,6 +182,46 @@ vale docs/release-notes/cloud/<file>.md
 -   Read every item once more against its go-live date and the window.
 -   Vale flags the `github.com/codacy` URLs in the front matter on every note with tool versions, and the spaced en dash in the title, which is the convention for release-note titles. Leave those. In CI, Vale only comments on added lines and never fails the build, so read its comments on the PR.
 
+## Unattended run
+
+The roundup can run with no one watching, for example as a scheduled cloud task every other Monday. Then the run's only output is a draft pull request, and everything a person must still do is a checklist in it.
+
+### What the run needs
+
+| Access | For |
+|---|---|
+| Linear connector, read only | Issues, projects, state history |
+| GitHub token that reads Codacy's private repositories | Go-live evidence: merged PRs, release tags, where feature flags are checked |
+| GitHub write access to `codacy/docs` | Pushing a branch and opening the draft pull request |
+| npm and the public Codacy API, no auth | CLI releases and tool versions |
+| `mkdocs` (from `requirements.txt`) and Vale installed | Section 6 |
+| Slack connector, read only (optional) | A second source for go-live dates |
+
+**If a source can't be reached, carry on.** Leave out what depends on it, say which source failed and what it would have checked in the pull request, and finish the rest. Don't stop, and don't fill the gap from memory.
+
+### What the run never does
+
+-   **Sign in anywhere.** It holds no Codacy, Linear or Slack credentials beyond the connectors and the token it was given.
+-   **Decide what it can't verify.** A go-live date it can't confirm, a feature flag it can't see in production, a close call between two headlines: each becomes a checklist item, not a guess.
+-   **Publish.** It opens a draft, never merges, and posts nowhere unless the person who set up the schedule asked it to.
+
+### The draft pull request
+
+Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Release notes: Cloud, <window>". The page goes in with `TODO` markers where a person must act. The pull request description holds the handoff below, plus a checklist of what's left for a person, one box per item:
+
+```markdown
+## Before merging
+
+- [ ] Screenshot of <headline change>: <the screen in codacy-acme, and what to show>. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
+- [ ] Confirm <change> is on in production: it's behind <flag>.
+- [ ] Confirm go-live date of <change>: <what's unclear>.
+- [ ] Headline: <A> or <B>. The run picked <A> because <reason>.
+- [ ] Close <project> in Linear: all its issues are Done. Its items are held back until then.
+- [ ] Review and merge.
+```
+
+Leave out a box that doesn't apply. The screenshot box is there whenever there's a headline: an unattended run can't capture one.
+
 ## Handoff
 
 -   The window, the three files you edited, and the image.
@@ -189,4 +229,4 @@ vale docs/release-notes/cloud/<file>.md
 -   What you dropped and why, what you pulled in from an earlier window, and what you left for the next one.
 -   Every `TODO` marker, which checks ran, and which you couldn't run.
 
-Nothing is committed or pushed unless you were asked to.
+Nothing is committed or pushed unless you were asked to. An unattended run counts as asked: it pushes its branch and opens the draft pull request, and nothing else.
