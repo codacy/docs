@@ -82,17 +82,19 @@ Every item must say what a Codacy user sees, can now do, or no longer runs into.
 
 List what you dropped in the handoff, one line each with the reason, so a reviewer can bring something back.
 
-## 3. Choose the headline and the screenshot
+## 3. Choose the features and the screenshots
 
-**The headline is the change that gives users the most new value in the window.** Usually it's a completed project, not a fix. It names the page:
+**Each project completed in the window is a feature.** Order them by how much new value they give users, most first. If more than four completed, the smaller ones become Improvements bullets.
+
+**The title names the one or two main features**, as a short phrase, not a sentence about one change:
 
 ```markdown
-# <What users can now do, in a few words> – <Month D, YYYY>
+# <Main feature> and <second feature> – <Month D, YYYY>
 ```
 
-Write the title as a benefit, in sentence case, with a verb where possible: "The AI Reviewer now reads your Linear issues", "Ignore files without a configuration file". Not "Cloud December 2026", and not a codename. If no project completed in the window, there is no headline: use "Codacy Cloud updates – <Month D, YYYY>", skip the headline section, and say so in the handoff.
+For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project completed in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
 
-**The screenshot shows the headline change in the product**, as users see it. Try these in order:
+**Each feature gets a screenshot** of the change in the product, as users see it. Try these in order:
 
 1.  **The product, on `codacy-acme`.** `codacy-acme` is the public organization Codacy uses for testing, so it holds no customer data. Open the screen there and capture it. Use Claude in Chrome when the person you're working with is signed in to Codacy in their Chrome; otherwise use the built-in browser and ask them to sign in. If `codacy-acme` can't show the change (it needs SSO, a paid plan, or a setting it doesn't have), say so and use the next option.
 2.  **Images on the Linear issue or its PR**, in the description, comments or attachments. Use `extract_images` to look at them, and use one only if it shows the shipped UI, not a mockup.
@@ -120,13 +122,28 @@ Start from [`.claude/templates/release-note-roundup.md`](../../templates/release
 -   **No ticket numbers, PR numbers, codenames or team names.** Readers don't have them.
 -   **Customers by company name only, if at all.** Never a person's name, never one account's usage numbers.
 
-**Structure: keep it short enough to read in a minute.** Three sections: the headline, **Improvements and fixes**, and **Tool versions**. Add a **More new features** section only when a second feature is too big for one bullet. An empty heading or "No changes" is noise.
+**Structure: read in a minute, scanned in ten seconds.** The page has, in this order:
 
--   **Bullets are flat**, each with a bold lede ending in a colon. The only nested list allowed is inside the headline section, when the headline change has several parts.
--   **One bullet per thing users get, not per release or per ticket.** Several fixes to the same area become one bullet ("**More reliable analyzers:** ..."). A change that spans several tools gets one bullet that names them all, such as a Codacy Cloud CLI command that a Codacy Skill now uses.
--   **Order by how many users notice it:** product changes first, then analyzers, then the CLIs, IDE extensions and Codacy Skills.
+1.  **The title and a one- or two-sentence intro** (about 35 words) that says what's new in this release, naming the features.
+2.  **One section per feature**, under a heading that names it. Each is 40 to 80 words with no bullets: the first sentence says what you can now do, then a concrete example or how to start, then a docs link ("Learn more in [Ignoring files](...)."). Then its screenshot.
+3.  **Improvements**: one bullet each, for things that work better than before.
+4.  **Fixes**: one bullet each, for things that were broken and now work.
+5.  **Tool versions.**
 
-**CLIs, IDE extensions and Codacy Skills** go in **Improvements and fixes**, held to the same bar as the product: what users can now do from the terminal, the editor or their agent. Merge the releases in the window into one bullet per capability, and end it with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). A release that only changed internals gets no bullet. If developer tools ever outweigh the product in a window, that change is the headline.
+Improvements and Fixes are optional, like every section but the title. An empty heading or "No changes" is noise.
+
+**Improvements and Fixes bullets** start with the product area in bold, then one sentence, about 10 to 25 words:
+
+```markdown
+-   **Jira integration:** Retries during short Atlassian outages, instead of disconnecting.
+-   **Opengrep:** Large files no longer time out.
+```
+
+-   **Areas are what users see in the product or install**: AI Reviewer, Analysis CLI, App scanning, Cloud CLI, Code patterns, Codacy Skills, Integrations, Security and risk management, VS Code extension, or the analyzer's name (ESLint, Opengrep). Sort the bullets by area, alphabetically, so readers find their tool.
+-   **One bullet per thing users get, not per release or per ticket.** Merge fixes to the same area into one bullet.
+-   **No nested lists**, anywhere on the page.
+
+**CLIs, IDE extensions and Codacy Skills** go in **Improvements** or **Fixes**, under their own area, held to the same bar as the product: what users can now do from the terminal, the editor or their agent. Merge the releases in the window into one bullet per capability, and end it with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). A release that only changed internals gets no bullet. A completed project that ships in a CLI or a skill is a feature like any other.
 
 **Tool versions.** List the updated tools in full, as "**<Tool>** has a new version: <new> (updated from <old>)". Put the unchanged tools in a collapsed block, so they don't take over the page:
 
@@ -202,7 +219,7 @@ The roundup can run with no one watching, for example as a scheduled cloud task 
 ### What the run never does
 
 -   **Sign in anywhere.** It holds no Codacy, Linear or Slack credentials beyond the connectors and the token it was given.
--   **Decide what it can't verify.** A go-live date it can't confirm, a feature flag it can't see in production, a close call between two headlines: each becomes a checklist item, not a guess.
+-   **Decide what it can't verify.** A go-live date it can't confirm, a feature flag it can't see in production, a close call on which feature leads: each becomes a checklist item, not a guess.
 -   **Publish.** It opens a draft, never merges, and posts nowhere unless the person who set up the schedule asked it to.
 
 ### The draft pull request
@@ -212,15 +229,15 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 ```markdown
 ## Before merging
 
-- [ ] Screenshot of <headline change>: <the screen in codacy-acme, and what to show>. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
+- [ ] Screenshot of <feature>: <the screen in codacy-acme, and what to show>. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
 - [ ] Confirm <change> is on in production: it's behind <flag>.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
-- [ ] Headline: <A> or <B>. The run picked <A> because <reason>.
+- [ ] Order of features: the run put <A> first because <reason>.
 - [ ] Close <project> in Linear: all its issues are Done. Its items are held back until then.
 - [ ] Review and merge.
 ```
 
-Leave out a box that doesn't apply. The screenshot box is there whenever there's a headline: an unattended run can't capture one.
+Leave out a box that doesn't apply. There.s a screenshot box for every feature: an unattended run can't capture one.
 
 ## Handoff
 

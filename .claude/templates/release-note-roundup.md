@@ -15,42 +15,39 @@ FILENAME: cloud-YYYY-MM-DD.md, dated the last day of the window.
 THREE FILES CHANGE: this page, a bullet in docs/release-notes/index.md, and the nav: entry in
 mkdocs.yml, both newest first. The index link text is this page's H1.
 
-Sections marked OPTIONAL appear only when something shipped in them. Delete the rest,
-heading included. Delete these comments before saving the real page.
+Every section but the title is optional: keep it only when something shipped in it,
+and delete the rest, heading included. Delete these comments before saving the real page.
 -->
 
-# <What users can now do, in a few words> – <Month D, YYYY>
+# <Main feature> and <second feature> – <Month D, YYYY>
 
-These release notes cover the Codacy Cloud updates from <Month D> to <Month D, YYYY>.
+<One or two sentences, about 35 words: what's new in this release, naming the features.>
 
-📢 [Visit the Codacy roadmap](https://roadmap.codacy.com) and <span class="skip-vale">let us know</span> your feedback on both new and planned product updates!
-
-## <The headline change, as a benefit>
+## <First feature>
 
 <!--
-Two or three sentences, first person: what users can now do and why it helps them.
-If it has several parts, a short nested list is fine here, and only here.
-Then what to do to use it, if anything, and a link to the docs page.
+40 to 80 words, no bullets. First sentence: what you can now do. Then a concrete example
+or how to start. End with a docs link: "Learn more in [Page title](../../path.md)."
 -->
 
 ![<What the image shows>](../images/<YYYY-MM-DD>-<slug>.png)
 
-<!-- OPTIONAL: only when a second feature is too big for one bullet. -->
-## More new features
+## <Second feature>
 
--   **<Benefit in a few words>:** <What users can now do. Link to the docs page.>
+<!-- Same shape. One section per completed project, most valuable first. -->
 
-## Improvements and fixes
+![<What the image shows>](../images/<YYYY-MM-DD>-<slug>.png)
 
-<!--
-One bullet per thing users get, not per release or ticket. Merge fixes to the same area.
-Order: product changes, then analyzers, then the CLIs, IDE extensions and Codacy Skills.
-CLI, extension and skill bullets end with the version to update to.
--->
+## Improvements
 
--   **<Benefit in a few words>:** <What's better or fixed, from the user's side.>
+<!-- One sentence each, area in bold, sorted by area. CLI, extension and skill bullets end with the version to update to. -->
 
--   **<Benefit>:** <What users can now do from the terminal, editor or agent.> Update to <Codacy Analysis CLI X.Y.Z>.
+-   **<Area>:** <What works better now.>
+-   **<Area>:** <What you can now do.> Update to <Codacy Analysis CLI X.Y.Z>.
+
+## Fixes
+
+-   **<Area>:** <What was broken and now works.>
 
 ## Tool versions
 
