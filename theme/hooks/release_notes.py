@@ -35,8 +35,8 @@ _listings: dict[str, tuple[str, int]] = {}
 # Lines every monthly Cloud note repeats under its title: the date (now in the left
 # column) and the roadmap link (now there too).
 _BOILERPLATE = re.compile(
-    r"^(These release notes are for the Codacy Cloud updates during .*|📢 \[Visit the Codacy roadmap\].*)\n+", re.M)
-_HEADING = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.S)
+    r"^(These release notes are for the Codacy Cloud updates during .*|📢 \[Visit the Codacy roadmap\].*)\n+", re.MULTILINE)
+_HEADING = re.compile(r'<h([23]) id="([^"]+)"[^>]*>(.*?)</h\1>', re.DOTALL)
 
 
 def on_files(files, config, **kwargs):
@@ -62,7 +62,7 @@ def on_page_markdown(text, page, **kwargs):
     headline = rn.summary(note)[0]
     if headline != note.title:
         text = re.sub(r"^(# .+\n)", lambda m: m.group(1) + f'\n<p class="rn-note__headline">{headline}</p>\n',
-                      text, count=1, flags=re.M)
+                      text, count=1, flags=re.MULTILINE)
     return text
 
 

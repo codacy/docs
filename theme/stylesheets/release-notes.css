@@ -12,7 +12,8 @@
 .md-typeset .rn-hero__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.5rem; }
 .md-typeset .rn-button { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border: 1px solid var(--docs-border); border-radius: var(--docs-radius); color: var(--docs-text); font-size: .8rem; font-weight: 600; text-decoration: none; }
 .md-typeset .rn-button:hover { border-color: var(--docs-border-strong); background: var(--docs-bg-secondary); color: var(--docs-text); }
-.md-typeset .rn-button img { width: 1em; height: 1em; margin: 0; }
+/* The RSS icon is decorative, so it's a background rather than an image needing alt text. */
+.md-typeset .rn-button--rss::before { width: 1em; height: 1em; background: url("../assets/images/icon-rss-feed.svg") center / contain no-repeat; content: ""; }
 
 /* Tabs: links to the All, Cloud and Self-hosted listings. */
 .md-typeset .rn-tabs { display: flex; gap: 1.25rem; margin: 0 0 2rem; border-bottom: 1px solid var(--docs-border); }

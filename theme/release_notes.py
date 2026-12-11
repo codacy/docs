@@ -19,9 +19,9 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 _CLOUD_FILE = re.compile(r"^cloud-(\d{4})-(\d{2})(?:-(\d{2}))?(-.+)?\.md$")
 _SH_FILE = re.compile(r"^self-hosted-v(\d+)\.(\d+)\.(\d+)\.md$")
 _RELEASED = re.compile(r"released on (\w+)(?: (\d{1,2}))?, (\d{4})")
-_LINK = re.compile(r"(\]\(|src=\")([^)\"\s]+)")
+_LINK = re.compile(r"(\]\(|src=\"|href=\")([^)\"\s]+)")
 _TOOLS = ("tool versions", "updated tools", "unchanged tools")
-_INCLUDE = re.compile(r"\{%\s*include-markdown.*?%\}", re.S)
+_INCLUDE = re.compile(r"\{%\s*include-markdown.*?%\}", re.DOTALL)
 
 
 @dataclass
@@ -128,7 +128,7 @@ FEED_ITEMS = 6  # top-level items per entry in a feed; the rest stay on the note
 
 def _bullets(body: str) -> int:
     """Top-level list items only."""
-    return len(re.findall(r"^-\s+", body, re.M))
+    return len(re.findall(r"^-\s+", body, re.MULTILINE))
 
 
 def _first_items(body: str, limit: int) -> tuple[str, int]:
@@ -163,7 +163,7 @@ def summary(note: Note) -> tuple[str, str, str]:
         lead = by_name.get("features") or next(
             (b for h, b in note.sections if h.lower().startswith("product enhancements")), "")
         if lead:
-            labels = [l.rstrip(":") for l in re.findall(r"^-\s+\*\*(.+?):?\*\*", lead, re.M)]
+            labels = [l.rstrip(":") for l in re.findall(r"^-\s+\*\*(.+?):?\*\*", lead, re.MULTILINE)]
             if len(labels) > 2:
                 headline = f"{labels[0]}, {labels[1]} and {len(labels) - 2} more"
             else:
@@ -213,6 +213,10 @@ def page_count(notes: list[Note], channel: str) -> int:
     return max(1, -(-count // PER_PAGE))
 
 
+def _version_key(note: Note) -> tuple[int, ...]:
+    return tuple(int(part) for part in _SH_FILE.match(posixpath.basename(note.src)).groups())
+
+
 def listing_context(notes: list[Note], channel: str, page: int, to_html) -> dict:
     """What theme/release-notes.html needs to draw a listing page. `to_html` renders Markdown."""
     src = listing_src(channel, page)
@@ -228,8 +232,10 @@ def listing_context(notes: list[Note], channel: str, page: int, to_html) -> dict
         })
     versions = None
     if channel == "self-hosted" and page == 1:
+        # By version, not release date: a patch can ship after the next major (v3.5.1 after v4.0.0).
+        shipped = sorted((n for n in notes if n.channel == "self-hosted"), key=_version_key, reverse=True)
         versions = [{"label": n.title.replace("Self-hosted ", ""), "url": n.url, "date_label": n.date_label}
-                    for n in notes if n.channel == "self-hosted"]
+                    for n in shipped]
     return {
         "channel": channel, "page": page, "pages": pages, "entries": entries, "versions": versions,
         "tabs": [{"label": label, "url": url_of(listing_src(key, 1)), "active": key == channel}

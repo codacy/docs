@@ -25,7 +25,7 @@
   <h1>{{ page.title }}</h1>
   <p class="rn-hero__lead">{{ leads[rn.channel] }}</p>
   <p class="rn-hero__actions">
-    <a class="rn-button" href="{{ 'feed_rss_created.xml' | url }}"><img src="{{ 'assets/images/icon-rss-feed.svg' | url }}" alt="">Subscribe via RSS</a>
+    <a class="rn-button rn-button--rss" href="{{ 'feed_rss_created.xml' | url }}">Subscribe via RSS</a>
     <a class="rn-button" href="https://roadmap.codacy.com">See what's planned</a>
   </p>
 
@@ -72,9 +72,11 @@
 
   {% if rn.channel == "all" and rn.page == 1 %}
     <script>
-      // The Cloud and Self-hosted lists that used to be on this page have their own pages now.
-      if (location.hash === "#cloud") location.replace("{{ 'release-notes/cloud/' | url }}");
-      if (location.hash === "#self-hosted") location.replace("{{ 'release-notes/self-hosted/' | url }}");
+      // The Cloud and Self-hosted lists that used to be on this page have their own pages now,
+      // and so do their year (#2026) and version series (#v17) sections.
+      var hash = location.hash;
+      if (hash === "#cloud" || /^#\d{4}$/.test(hash)) location.replace("{{ 'release-notes/cloud/' | url }}");
+      if (hash === "#self-hosted" || /^#v\d+$/.test(hash)) location.replace("{{ 'release-notes/self-hosted/' | url }}#versions");
     </script>
   {% endif %}
 {% endblock %}
