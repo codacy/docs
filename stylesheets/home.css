@@ -28,5 +28,5 @@
 .md-content article.md-typeset:has(#codacy-release-notes) .release-series + ul > li:hover { background: var(--docs-bg-secondary); }
 .md-content article.md-typeset:has(#codacy-release-notes) .release-series + ul a { color: var(--docs-text-secondary); font-weight: 500; text-decoration: none; }
 .md-content article.md-typeset:has(#codacy-release-notes) .release-series + ul a:hover { color: var(--docs-link); }
-.md-typeset #tool-versions + ul, .md-typeset #tool-versions + p + ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; margin-top: 1rem; font-size: .875rem; line-height: 1.5; }
-.md-typeset #tool-versions + ul > li, .md-typeset #tool-versions + p + ul > li { margin: .18rem 0; break-inside: avoid; }
+.md-typeset #tool-versions + ul, .md-typeset #tool-versions + p + ul, .md-typeset #tool-versions ~ details.neutral > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; margin-top: 1rem; font-size: .875rem; line-height: 1.5; }
+.md-typeset #tool-versions + ul > li, .md-typeset #tool-versions + p + ul > li, .md-typeset #tool-versions ~ details.neutral > ul > li { margin: .18rem 0; break-inside: avoid; }
