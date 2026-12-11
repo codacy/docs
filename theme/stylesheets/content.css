@@ -143,6 +143,14 @@ html .md-typeset details[class] > :last-child { margin-bottom: 0; }
 .md-typeset .admonition.important, .md-typeset details.important { border-color: color-mix(in srgb, var(--docs-link) 78%, var(--docs-bg)); background: color-mix(in srgb, var(--docs-link) 7%, var(--docs-bg)); }
 .md-typeset .admonition.tip, .md-typeset details.tip, .md-typeset .admonition.success, .md-typeset details.success { border-color: color-mix(in srgb, var(--docs-success) 35%, var(--docs-border)); background: color-mix(in srgb, var(--docs-success) 6%, var(--docs-bg)); }
 .md-typeset .admonition.warning, .md-typeset details.warning { border-color: color-mix(in srgb, var(--docs-warning) 38%, var(--docs-border)); background: color-mix(in srgb, var(--docs-warning) 6%, var(--docs-bg)); }
+/* `neutral`: reference material a reader can skip, such as the list of unchanged tool
+   versions in a release note. It carries no severity, so it gets the page's own border and
+   secondary surface, and no icon: the title starts at the box's edge. */
+.md-typeset .admonition.neutral, .md-typeset details.neutral { border-color: var(--docs-border); background: var(--docs-bg-secondary); }
+.md-typeset .admonition.neutral > .admonition-title, .md-typeset details.neutral > summary { padding-left: 0; }
+.md-typeset .admonition.neutral > .admonition-title::before, .md-typeset details.neutral > summary::before { content: none; }
+.md-typeset .admonition.neutral:not(:has(> .admonition-title)) { padding-left: .9rem; }
+.md-typeset .admonition.neutral:not(:has(> .admonition-title))::before { content: none; }
 .md-typeset .admonition.danger, .md-typeset details.danger { border-color: color-mix(in srgb, var(--docs-danger) 35%, var(--docs-border)); background: color-mix(in srgb, var(--docs-danger) 6%, var(--docs-bg)); }
 .md-content article.md-typeset blockquote { margin: 1.5rem 0; padding: .15rem 0 .15rem 1rem; border-left: 2px solid var(--docs-border-strong); color: var(--docs-text-secondary); }
 .md-content article.md-typeset blockquote > :first-child { margin-top: 0; }

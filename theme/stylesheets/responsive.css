@@ -176,7 +176,7 @@
 @media screen and (max-width: 40em) {
   .content-columns-wrapper, .topic-row { grid-template-columns: 1fr; gap: .75rem; }
   .topic-row .topic-card:last-child { grid-column: auto; }
-  .md-typeset #tool-versions + ul, .md-typeset #tool-versions + p + ul { grid-template-columns: 1fr; }
+  .md-typeset #tool-versions + ul, .md-typeset #tool-versions + p + ul, .md-typeset #tool-versions ~ details.neutral > ul { grid-template-columns: 1fr; }
   .md-typeset .nav-multistep ol { grid-template-columns: 1fr; }
 }
 @media screen and (max-width: 27rem) {
