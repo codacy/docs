@@ -1,6 +1,6 @@
 ---
 name: docs-release-note
-description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need three edits rather than one; the index bullet is the one people forget and no check catches. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window. It can run unattended, for example as a scheduled cloud task, and then ends in a draft pull request with a checklist of what a person must still do, including the main feature's screenshot.
+description: Write a Codacy release note for something that has shipped. Covers the two-week Cloud roundup ("write the release note", "what shipped since the last release note", "draft this fortnight's release notes"), a single-topic note ("announce that X shipped"), and Self-hosted releases. Release notes have their own filename convention and their own voice, and they need two edits rather than one: the page and its `nav:` entry. The roundup also needs a sweep of Linear, the CLIs, the IDE extensions, the skills and the analyzer tools, with every item's go-live date checked against the window. It can run unattended, for example as a scheduled cloud task, and then ends in a draft pull request with a checklist of what a person must still do, including the main feature's screenshot.
 ---
 
 # Writing a release note
@@ -9,7 +9,7 @@ Three things make release notes different from every other page in the repo:
 
 -   **The filename is date-based**, not title-based.
 -   **The voice is a deliberate exception** to the house style.
--   **Registering the note takes three edits**. Skip the index bullet and the note is absent from the page readers browse, and nothing warns anyone.
+-   **Registering the note takes two edits**: the page and its `nav:` entry. The release notes homepage and its Cloud and Self-hosted feeds list notes on their own, from the filename, so don't edit `docs/release-notes/index.md`.
 
 There are three kinds of note. Pick one first:
 
@@ -195,15 +195,18 @@ The Codacy team's `tool-version-diff` skill automates steps 1 to 3 with a script
 
 The formatting rules in [`.claude/reference/formatting.md`](../../reference/formatting.md) still apply. A release note is short, not exempt.
 
-## 5. Register it: three edits
+## 5. Register it: two edits
 
 1.  **The page**, named as above.
-2.  **A bullet in `docs/release-notes/index.md`.** Under the correct channel section and the correct `### <year> {.release-series}` heading, newest first. The link text is the page title: `-   [<Page title>](cloud/cloud-YYYY-MM-DD.md)`
-3.  **A `nav:` entry in `mkdocs.yml`**, under `Release notes` → the channel → the year, also newest first.
+2.  **A `nav:` entry in `mkdocs.yml`**, under `Release notes` → the channel → the year, newest first.
 
-**Edit 2 is the one that gets skipped.** Nothing catches it: the page is in `nav:`, so the build passes, and the note is missing from the index. That index matters more here than elsewhere because release notes are excluded from the site search index (check `exclude-search` in `mkdocs.yml`), so the index link and the RSS feed are how readers find them.
+If the year heading doesn't exist yet in the nav, add it in the same form as the existing ones. The first roundup of each year needs this.
 
-If the year heading doesn't exist yet, add it in the same form as the existing ones, in both the index and the nav. The first roundup of each year needs this.
+The feeds on `docs/release-notes/index.md`, `release-notes/cloud/` and `release-notes/self-hosted/` are built from the note files by `theme/hooks/release_notes.py`, so don't edit `index.md`. What the hook reads:
+
+-   **The filename** sets the kind and the date: `cloud-YYYY-MM-DD.md` is a release, `cloud-YYYY-MM-<slug>.md` an announcement, and a Self-hosted note's date comes from its "released on <Month D, YYYY>" line.
+-   **The title** is the entry's heading. Its ` – <date>` ending is dropped on the feeds and the note, because the date column shows it.
+-   **The intro and its image** are what a release's entry shows, with a link that counts its updates: one per feature section, plus each item in Improvements and Fixes. So the intro names the main features.
 
 ## 6. Verify
 
@@ -212,9 +215,9 @@ mkdocs build --strict
 vale docs/release-notes/cloud/<file>.md
 ```
 
--   Confirm all three edits by eye, and name each one in the handoff.
--   Confirm both lists are newest first, and that the note is under the right year in both.
--   Confirm the link in `index.md` resolves to the new file, and that the screenshot renders.
+-   Confirm both edits by eye, and name each one in the handoff.
+-   Confirm the `nav:` entry is newest first and under the right year.
+-   Confirm the note is the first entry on `release-notes/` and `release-notes/cloud/` in the built site, and that the screenshot renders on the note and in its feed entry.
 -   Read every item once more against its go-live date and the window.
 -   Vale flags the `github.com/codacy` URLs in the front matter on every note with tool versions, and the spaced en dash in the title, which is the convention for release-note titles. Leave those. In CI, Vale only comments on added lines and never fails the build, so read its comments on the PR.
 
@@ -249,7 +252,7 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 Keep the description under 25 lines:
 
 ```markdown
-**Window:** <window>. Edits: the note, its index bullet and `mkdocs.yml`.
+**Window:** <window>. Edits: the note and `mkdocs.yml`.
 
 ## Before merging
 

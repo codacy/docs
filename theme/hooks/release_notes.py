@@ -36,13 +36,15 @@ _RELEASED = re.compile(r"released on (\w+)(?: (\d{1,2}))?, (\d{4})")
 _LINK = re.compile(r"(\]\(|src=\"|href=\")([^)\"\s]+)")
 _TOOLS = ("tool versions", "updated tools", "unchanged tools")
 _INCLUDE = re.compile(r"\{%\s*include-markdown.*?%\}", re.DOTALL)
+# Titles end with their date ("Ignore files … – December 11, 2026"), which the date column already shows.
+_TITLE_DATE = re.compile(r"\s+[–—-]\s+(?:" + "|".join(MONTHS) + r")(?: \d{1,2})?,? \d{4}$")
 
 
 @dataclass
 class Note:
     src: str            # path relative to docs/, e.g. release-notes/cloud/cloud-2026-11.md
     channel: str        # "cloud" or "self-hosted"
-    kind: str           # "Monthly release", "Announcement" or "Version"
+    kind: str           # "Release", "Monthly release", "Announcement" or "Version"
     title: str
     date: tuple[int, int, int]
     sections: list[tuple[str, str]]
@@ -87,11 +89,13 @@ def scan(docs_dir: Path) -> list[Note]:
         if not m:
             continue
         title, sections = split(path.read_text(encoding="utf-8"))
+        title = _TITLE_DATE.sub("", title)
         monthly = not m.group(3) and not m.group(4)
         # A month's announcements sort just below that month's monthly release.
         day = int(m.group(3) or 0) if not monthly else 31
-        # Before monthly notes, releases were dated notes titled "Cloud <date>".
-        kind = "Monthly release" if monthly else "Release" if title.startswith("Cloud ") else "Announcement"
+        # cloud-YYYY-MM-DD.md is a release: the two-week roundups since December 2026, and
+        # the "Cloud <date>" notes before monthly ones. A slug makes it a single-topic note.
+        kind = "Monthly release" if monthly else "Announcement" if m.group(4) else "Release"
         notes.append(Note(f"{RN_DIR}/cloud/{path.name}", "cloud", kind,
                           title, (int(m.group(1)), int(m.group(2)), day), sections))
     for path in (docs_dir / RN_DIR / "self-hosted").glob("self-hosted-v*.md"):
@@ -188,10 +192,16 @@ def summary(note: Note) -> tuple[str, str, str]:
             more = f"{rest} more updates in {note.title}" if rest > 0 else f"Read {note.title}"
             return headline, body, more
     # Otherwise: the intro, or if there's none, the first section that isn't a tool list.
-    body = _intro(note.sections[0][1]) or next(
+    intro = _intro(note.sections[0][1])
+    body = intro or next(
         (b for h, b in note.sections[1:] if b and h.lower() not in _TOOLS), "")
     body, _ = _first_items(body, FEED_ITEMS)
-    more = "Read the full announcement" if note.kind == "Announcement" else f"Read {note.title}"
+    if note.kind == "Announcement":
+        return note.title, body, "Read the full announcement"
+    # A roundup: its intro names the main features; count everything the note holds.
+    # A section without a list is one feature; a list (Improvements, Fixes) counts its items.
+    updates = sum(_bullets(b) or 1 for h, b in note.sections[1:] if b and h.lower() not in _TOOLS)
+    more = f"Read all {updates} updates" if intro and updates > 1 else f"Read {note.title}"
     return note.title, body, more
 
 
@@ -293,6 +303,8 @@ def on_page_markdown(text, page, **kwargs):
         return text
     page.meta["template"] = "release-note.html"
     text = _BOILERPLATE.sub("", text)
+    # The date sits in the left column, so the heading drops it.
+    text = re.sub(r"^# .+$", lambda m: _TITLE_DATE.sub("", m.group(0)), text, count=1, flags=re.MULTILINE)
     headline = summary(note)[0]
     if headline != note.title:
         text = re.sub(r"^(# .+\n)", lambda m: m.group(1) + f'\n<p class="rn-note__headline">{headline}</p>\n',
