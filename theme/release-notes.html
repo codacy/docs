@@ -8,7 +8,6 @@
     tabs           [{label, url, active}]
     entries        [{url, date_label, channel, channel_label, kind, headline, body, more}]
                    body is HTML, rendered from the note's Markdown
-    versions       Self-hosted page 1 only: [{label, url, date_label}]
     newer, older   URLs of the neighbouring pages, or none
   URLs are site-relative; `| url` makes them relative to this page.
 -#}
@@ -17,7 +16,7 @@
 {% set leads = {
   "all": "What's new in Codacy Cloud and Codacy Self-hosted.",
   "cloud": "What's new in Codacy Cloud, newest first.",
-  "self-hosted": "Every Codacy Self-hosted version. Before you upgrade, read the release notes for every version between yours and the one you're upgrading to.",
+  "self-hosted": "What's new in Codacy Self-hosted, newest first. Before you upgrade, read the release notes for every version between yours and the one you're upgrading to.",
 } %}
 
 {% block content %}
@@ -34,15 +33,6 @@
       <a class="rn-tabs__tab{% if tab.active %} rn-tabs__tab--active{% endif %}" href="{{ tab.url | url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
     {% endfor %}
   </nav>
-
-  {% if rn.versions %}
-    <h2 class="rn-versions__title" id="versions">All versions</h2>
-    <ul class="rn-versions">
-      {% for version in rn.versions %}
-        <li><a href="{{ version.url | url }}">{{ version.label }}</a><span>{{ version.date_label }}</span></li>
-      {% endfor %}
-    </ul>
-  {% endif %}
 
   <div class="rn-feed">
     {% for entry in rn.entries %}
@@ -76,7 +66,7 @@
       // and so do their year (#2026) and version series (#v17) sections.
       var hash = location.hash;
       if (hash === "#cloud" || /^#\d{4}$/.test(hash)) location.replace("{{ 'release-notes/cloud/' | url }}");
-      if (hash === "#self-hosted" || /^#v\d+$/.test(hash)) location.replace("{{ 'release-notes/self-hosted/' | url }}#versions");
+      if (hash === "#self-hosted" || /^#v\d+$/.test(hash)) location.replace("{{ 'release-notes/self-hosted/' | url }}");
     </script>
   {% endif %}
 {% endblock %}

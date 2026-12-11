@@ -21,12 +21,6 @@
 .md-typeset .rn-tabs__tab:hover { color: var(--docs-text); }
 .md-typeset .rn-tabs__tab--active { border-bottom-color: var(--docs-link); color: var(--docs-text); }
 
-/* Self-hosted: every version at a glance, for planning an upgrade. */
-.md-typeset .rn-versions__title { margin: 0 0 .75rem; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.md-typeset ul.rn-versions { columns: 3 12rem; column-gap: 2rem; margin: 0 0 2.5rem; padding: 0 0 2rem; border-bottom: 1px solid var(--docs-border); list-style: none; font-size: .82rem; }
-.md-typeset ul.rn-versions > li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .2rem 0; break-inside: avoid; }
-.md-typeset ul.rn-versions > li > span { color: var(--docs-text-tertiary); }
-
 /* Pagination. */
 .md-typeset .rn-pager__count { margin: .75rem 0 0; color: var(--docs-text-tertiary); font-size: .78rem; text-align: center; }
 .rn-pager a:only-child.docs-page-nav__next { grid-column: 2; }

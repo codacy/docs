@@ -227,10 +227,6 @@ def page_count(notes: list[Note], channel: str) -> int:
     return max(1, -(-count // PER_PAGE))
 
 
-def _version_key(note: Note) -> tuple[int, ...]:
-    return tuple(int(part) for part in _SH_FILE.match(posixpath.basename(note.src)).groups())
-
-
 def listing_context(notes: list[Note], channel: str, page: int, to_html) -> dict:
     """What theme/release-notes.html needs to draw a listing page. `to_html` renders Markdown."""
     src = listing_src(channel, page)
@@ -244,14 +240,8 @@ def listing_context(notes: list[Note], channel: str, page: int, to_html) -> dict
             "channel_label": note.channel_label, "kind": note.kind, "headline": headline,
             "body": to_html(relink(body, note.src, src)), "more": more,
         })
-    versions = None
-    if channel == "self-hosted" and page == 1:
-        # By version, not release date: a patch can ship after the next major (v3.5.1 after v4.0.0).
-        shipped = sorted((n for n in notes if n.channel == "self-hosted"), key=_version_key, reverse=True)
-        versions = [{"label": n.title.replace("Self-hosted ", ""), "url": n.url, "date_label": n.date_label}
-                    for n in shipped]
     return {
-        "channel": channel, "page": page, "pages": pages, "entries": entries, "versions": versions,
+        "channel": channel, "page": page, "pages": pages, "entries": entries,
         "tabs": [{"label": label, "url": url_of(listing_src(key, 1)), "active": key == channel}
                  for key, label in CHANNELS],
         "newer": url_of(listing_src(channel, page - 1)) if page > 1 else None,
