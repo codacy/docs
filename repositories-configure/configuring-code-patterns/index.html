@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-11 10:51:13">
+    <meta http-equiv="last-modified" content="2026-12-11 13:44:57">
   
 
     
@@ -10130,7 +10130,7 @@
 </li>
 </ol>
 <h2 id="auto-configuring-your-repository">Auto-configuring your repository<a class="headerlink" href="#auto-configuring-your-repository" title="Permanent link">#</a></h2>
-<p>Instead of configuring tools and code patterns by hand, you can have an AI agent review your repository and apply the settings for you. The agent applies the same kind of tool and code pattern settings described above — the same settings you could otherwise set through the Codacy UI or a <a href="../codacy-configuration-file/">Codacy configuration file</a>. It also recommends <a href="../ignoring-files/">paths to exclude</a> from analysis, which you review and apply yourself. Auto-configure does not change patterns that come from a <a href="../../organizations/using-coding-standards/">coding standard</a>.</p>
+<p>Instead of configuring tools and code patterns by hand, you can have an AI agent review your repository and apply the settings for you. The agent applies the same kind of tool and code pattern settings described above — the same settings you could otherwise set through the Codacy UI or a <a href="../codacy-configuration-file/">Codacy configuration file</a>. It also adds <a href="../ignoring-files/">ignore rules</a> for paths that add noise to the analysis, such as generated code, vendored code, and build output. Auto-configure does not change patterns that come from a <a href="../../organizations/using-coding-standards/">coding standard</a>.</p>
 <p>There are two ways to run it.</p>
 <h3 id="running-it-from-codacy">Running it from Codacy<a class="headerlink" href="#running-it-from-codacy" title="Permanent link">#</a></h3>
 <div class="admonition info">
@@ -10146,7 +10146,7 @@
 <p>In the dialog, on the <strong>Run here</strong> tab, select <strong>Run auto-configure</strong>.</p>
 </li>
 <li>Follow the run's status (queued, running, successful, or failed) on this page.</li>
-<li>Once the run finishes, the same button reads <strong>Review auto-configuration</strong> — select it to see a summary of what changed, including any recommended paths to exclude.</li>
+<li>Once the run finishes, the same button reads <strong>Review auto-configuration</strong> — select it to see a summary of what changed. The <strong>Paths</strong> section of the <strong>Changes</strong> tab lists the paths that the run ignored, with the reason for each.</li>
 </ol>
 <p><strong>Notes</strong></p>
 <ul>
@@ -10157,6 +10157,9 @@
 <li>Each run has a fixed amount of time and AI usage it can use, so a run always finishes or fails instead of continuing indefinitely.</li>
 <li>You can start a new run at any time; it replaces the configuration from the previous run.</li>
 <li>The agent only has access to the repository's code during that one run. It's immediately discarded when the run ends.</li>
+<li>A run adds up to 50 ignore rules, with <strong>Auto-configuration</strong> in the <strong>Source</strong> column and the reason <code>Auto-configuration</code>. To list them, on the <strong>Ignore rules</strong> tab of the repository <strong>Files</strong> page, click <strong>Source</strong> and select <strong>Auto-configuration</strong>. Rules with the reason <code>Repository setup</code> come from the <a href="../ignoring-files/#repository-setup">repository setup</a>. A new run keeps the rules that earlier runs added.</li>
+<li>If you want Codacy to analyze a path that auto-configuration ignored, delete its rule: on the <strong>Ignore rules</strong> tab, click the <strong>⋯</strong> menu on the rule's row. Codacy analyzes those files again from the next analysis. See <a href="../ignoring-files/#managing-ignore-rules">Managing ignore rules</a>.</li>
+<li>If your repository has a <a href="../ignoring-files/#ignore-rules-or-configuration-file">Codacy configuration file</a>, the run doesn't add any ignore rules.</li>
 </ul>
 <h3 id="running-it-with-codacy-skills">Running it with Codacy Skills<a class="headerlink" href="#running-it-with-codacy-skills" title="Permanent link">#</a></h3>
 <p>If you'd rather run auto-configuration locally with your own AI agent, use the <code>configure-codacy</code> <a href="../../codacy-skills/">skill</a> instead. This option is open-source and isn't limited to paid plans.</p>
@@ -10482,7 +10485,7 @@ You can add extra tools and patterns, if these are not enabled by any applied co
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-11 10:51:13"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 10:51:13 UTC">December 11, 2026</span></time>
+    <time datetime="2026-12-11 13:44:57"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 13:44:57 UTC">December 11, 2026</span></time>
   </aside>
 
 
