@@ -143,7 +143,7 @@ Install Codacy on an existing cluster using our Helm chart:
     codacy-fluent-bit-2fvts                              1/1     Running   0          9m12s
     codacy-metrics-aggregation-service-7d9c6b5f4-q4ldm   1/1     Running   0          9m12s
     codacy-portal-59544d7ffb-lprv9                       1/1     Running   0          9m12s
-    codacy-rabbitmq-ha-0                                 1/1     Running   0          9m12s
+    codacy-rabbitmq-0                                    1/1     Running   0          9m12s
     codacy-ragnaros-57986954db-s9wmh                     1/1     Running   0          9m12s
     codacy-remote-provider-service-5755984dfb-x4msq      1/1     Running   0          9m12s
     codacy-rustfs-69568bd6d5-p2gfv                       1/1     Running   0          9m12s

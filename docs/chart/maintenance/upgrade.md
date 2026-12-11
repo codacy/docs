@@ -41,6 +41,13 @@ To upgrade Codacy Self-hosted to the latest stable version:
                  --values codacy.yaml
     ```
 
+    !!! note "Upgrading from v17: a new RabbitMQ"
+        The upgrade replaces the bundled RabbitMQ 3.8 with RabbitMQ 4.2, which can't read the old broker's data, so the new broker starts empty on a volume of its own:
+
+        -   Before the upgrade changes anything, it waits up to 5 minutes for Codacy's services to finish the messages already waiting in the old broker. Any it couldn't wait for are listed in the output of `kubectl logs job/codacy-rabbitmq-drain --namespace codacy`. Set `upgrade.rabbitmqDrainMinutes` to change the wait.
+        -   The old broker's volume, `data-codacy-rabbitmq-ha-0`, stays. Delete it once Codacy works on the new version.
+        -   If your values set `rabbitmq-ha.replicaCount` above 1 or set `rabbitmq-ha.image`, the upgrade stops with a message that names the value: remove it and run the upgrade again.
+
 1.  Update your Codacy command-line tools to the versions that Codacy Self-hosted v{{ self_hosted_latest.version }} works with:
 
     <!-- The lowercase "codacy" and "github" below are inside URLs that Vale reads as prose because of the template variable. -->

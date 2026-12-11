@@ -113,21 +113,20 @@ We use RabbitMQ for the internal message queue between our components.
 
 If you need to access the RabbitMQ dashboard:
 
-1.  Create a `port-forward` from the `rabbitmq` pod to your local machine, replacing `<namespace>` with the namespace in which Codacy was installed:
+1.  Create a `port-forward` from the RabbitMQ service to your local machine, replacing `<namespace>` with the namespace in which Codacy was installed:
 
     ```bash
-    kubectl port-forward codacy-rabbitmq-ha-0 15672:15672 --namespace=<namespace>
+    kubectl port-forward service/codacy-rabbitmq-ha 15672:15672 --namespace=<namespace>
     ```
 
     !!! important
         **If you're using MicroK8s** use `microk8s.kubectl` instead of `kubectl`.
 
-2.  Access the RabbitMQ dashboard on the address `localhost:15672`, and log in with the configured RabbitMQ credentials.
+2.  Access the RabbitMQ dashboard on the address `localhost:15672`, and log in with the RabbitMQ username and password that Codacy uses: `global.rabbitmq.rabbitmqUsername` and `global.rabbitmq.rabbitmqPassword` in your values file. If your file doesn't set them, check the values that Helm used:
 
-    The default RabbitMQ credentials are the following:
-
-    -   **Username:** `rabbitmq-codacy`
-    -   **Password:** `rabbitmq-codacy`
+    ```bash
+    helm get values codacy --all --namespace=<namespace> --output json | jq .global.rabbitmq
+    ```
 
 ## Missing new tools
 
