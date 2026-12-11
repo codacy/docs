@@ -68,7 +68,7 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 -   **Issues with no project** are judged on their own, by the rules below. These are mostly bugs and support fixes.
 -   **Public releases have shipped.** A CLI, extension or MCP server version on npm or a marketplace is in users' hands from its publish date, whatever project its changes belong to. Give each user-visible change in it a bullet under its area.
 -   **Tool image releases without a Linear issue:** find the issue behind each change from the PR title, branch or body, and apply the rules above. If there's no issue at all, judge it on its own.
--   **List what you left out for this reason** under "How the run decided" in the pull request, grouped by project, with the issues still open in each, so it's easy to pick up when the project finishes.
+-   **List what you left out for this reason** under "How the run decided" in the handoff, grouped by project, with the issues still open in each, so it's easy to pick up when the project finishes.
 
 ### Deciding whether it shipped in the window
 
@@ -91,7 +91,7 @@ Check every feature and improvement for a flag before you include it. A Done iss
 
 **Backend flags aren't in LaunchDarkly.** A service gates new work with a config value, an organization allowlist or a plan check, and you can't read those. Use Linear instead: look for an open issue to turn it on, enable it or roll it out, in the feature's project and in any project its work depends on. For example, "Check the stack setup on dev and turn it on in production".
 
--   **An open rollout issue:** leave the change out, and add a box to the pull request: "Include <change> once <issue> is Done."
+-   **An open rollout issue:** leave the change out, and say in the handoff: "Include <change> once <issue> is Done."
 -   **A flag named in the issue or pull request but no rollout issue:** include the change, and add the "Confirm <change> is on in production" box.
 
 **No LaunchDarkly access?** Treat web app flags like backend ones, and say in the handoff that LaunchDarkly couldn't be read.
@@ -109,7 +109,7 @@ Every item must say what a Codacy user sees, can now do, or no longer runs into.
 -   Security hardening. **Never describe an unpatched vulnerability**, and describe a patched one in no more detail than "we fixed a security issue in X".
 -   Work on internal tools, admin pages, or anything only Codacy staff see.
 
-Anything else you leave out, and anything you're unsure about, goes under "How the run decided" in the pull request, so the reviewer makes the call, not the run.
+Anything else you leave out, and anything you're unsure about, goes under "How the run decided" in the handoff, so the reviewer makes the call, not the run.
 
 ## 3. Choose the features and the screenshot
 
@@ -220,7 +220,7 @@ vale docs/release-notes/cloud/<file>.md
 
 ## Unattended run
 
-The roundup can run with no one watching, for example as a scheduled cloud task every other Monday. Then the run's only output is a draft pull request, and everything a person must still do is a checklist in it.
+The roundup can run with no one watching, for example as a scheduled cloud task every other Monday. Then the run's output is a draft pull request, with a checklist of what a person must still do on the page, and a private handoff in its final reply.
 
 ### What the run needs
 
@@ -233,32 +233,52 @@ The roundup can run with no one watching, for example as a scheduled cloud task 
 | npm and the public Codacy API, no auth | CLI releases and tool versions |
 | `mkdocs` (from `requirements.txt`) and Vale installed | Section 6 |
 
-**If a source can't be reached, carry on.** Leave out what depends on it, say which source failed and what it would have checked in the pull request, and finish the rest. Don't stop, and don't fill the gap from memory.
+**If a source can't be reached, carry on.** Leave out what depends on it, say in the handoff which source failed and what it would have checked, and finish the rest. Don't stop, and don't fill the gap from memory.
 
 ### The draft pull request
 
-Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Release notes: Cloud, <window>". The page goes in with `TODO` markers where a person must act. The pull request description holds the handoff below, plus a checklist of what's left for a person, one box per item:
+Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Release notes: Cloud, <window>". The page goes in with `TODO` markers where a person must act.
+
+**`codacy/docs` is public.** Anyone can read the pull request's title, branch, description, commits and comments, and they stay readable after it's closed. So the description holds only what the page itself makes public, and the handoff goes to a private place (see [Handoff](#handoff)). Never put any of these in the pull request:
+
+-   Work that hasn't shipped or that you held back: its project, issue titles or issue IDs.
+-   Feature flag keys and who they serve.
+-   Internal project names, codenames, team processes, services and private repositories.
+-   Customers, people's names and email addresses, and links to Linear, Slack or LaunchDarkly.
+
+Keep the description under 25 lines:
 
 ```markdown
+**Window:** <window>. Edits: the note, its index bullet and `mkdocs.yml`.
+
 ## Before merging
 
 - [ ] Required: image of <main feature>, replacing its TODO marker. Ask Claude Code to make it with `.claude/skills/docs-release-note/screenshot.md`: it rebuilds the screen from codacy-acme, Codacy's test organization, so it shows no customer data. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`, with alt text that says what it shows.
-- [ ] Confirm <change> is on in production: it's behind <flag>.
-- [ ] Include <change> once <issue> is Done: it's still rolling out.
+- [ ] Confirm <change> is on for customers in production.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
-- [ ] Order of features: the run put <A> first because <reason>.
-- [ ] Close <project> in Linear: all its issues are Done, so this note includes it.
 - [ ] Confirm `Codacy_tools_version_new` (<tag>) reached production by <window's last day>.
 - [ ] Review and merge.
+
+## Sources
+
+| Section | Issues or release |
+|---|---|
+| <feature heading> | OD-1247, OD-1248 |
+| Cloud CLI | 1.18.0 |
+
+Checks: <checks that ran>. Not run: <checks that couldn't run>.
 ```
 
-Leave out a box that doesn't apply. The screenshot box is always there, marked required.
+Leave out a box that doesn't apply. The screenshot box is always there, marked required. Issue IDs go in the Sources table only for items on the page.
 
 ## Handoff
 
--   The window and the three files you edited.
--   For every item, its Linear issue IDs (or release), its source and its go-live date, in a table. The page has no ticket numbers, so this is how reviewers trace each bullet. They check dates more than prose.
--   **How the run decided**: every judgement call, one line each with its reason, so the reviewer can overturn it. That covers what you held back for an unfinished project or a feature flag, what you pulled in from an earlier window, what you left for the next one, what you merged into one bullet, the order of the features, and each item you weren't sure was user-visible. Group the internal items you dropped (refactors, infrastructure, dependency bumps) into one line per kind, not one per ticket.
--   Every `TODO` marker, which checks ran, and which you couldn't run.
+The handoff is private. In an unattended run it's the run's final reply, which only the task's owner can read. In a local run it's your reply in the chat. Never write it to the repository, a commit, the pull request or a comment on it. Keep it to one line per item:
+
+-   The window, and the pull request link.
+-   The go-live date of each item on the page, with its source. Reviewers check dates more than prose.
+-   **How the run decided**: every judgement call, one line each with its reason, so the reviewer can overturn it. That covers what you held back for an unfinished project or a feature flag (with the open issues or the flag), what you pulled in from an earlier window, what you left for the next one, what you merged into one bullet, the order of the features, and each item you weren't sure was user-visible. Group the internal items you dropped (refactors, infrastructure, dependency bumps) into one line per kind, not one per ticket.
+-   **In Linear**: projects to close because all their issues are Done, and changes to include once their rollout issue is Done.
+-   Every `TODO` marker, which sources and checks failed, and what they would have checked.
 
 Nothing is committed or pushed unless you were asked to. An unattended run counts as asked: it pushes its branch and opens the draft pull request, and nothing else.
