@@ -1,0 +1,31 @@
+{#-
+  A single release note. theme/hooks/release_notes.py assigns this template to every
+  note under release-notes/cloud/ and release-notes/self-hosted/, and passes:
+    rn_note           {date_label, channel, channel_label, kind, listing_url}
+    rn_newer/rn_older the neighbouring notes in the same channel: {url, title}, or none
+  On desktop the date column sits where other pages have the sidebar, as on the listings.
+-#}
+{% extends "main.html" %}
+
+{% block content %}
+  {% include "partials/notices.html" %}
+  <div class="rn-note">
+    <aside class="rn-note__meta" aria-label="About this release">
+      <a class="rn-note__back" href="{{ rn_note.listing_url | url }}">← All {{ rn_note.channel_label }} release notes</a>
+      <time>{{ rn_note.date_label }}</time>
+      <span class="rn-entry__channel rn-entry__channel--{{ rn_note.channel }}">{{ rn_note.channel_label }}</span>
+      <span class="rn-entry__kind">{{ rn_note.kind }}</span>
+      <a class="rn-note__roadmap" href="https://roadmap.codacy.com">See what's planned →</a>
+    </aside>
+    <div class="rn-note__body">
+      {% include "partials/content.html" %}
+    </div>
+  </div>
+  {% include "partials/integrations/feedback.html" %}
+  {% if rn_newer or rn_older %}
+    <nav class="docs-page-nav" aria-label="{{ rn_note.channel_label }} release notes">
+      {% if rn_older %}<a href="{{ rn_older.url | url }}"><span>Older</span><strong>{{ rn_older.title }}</strong></a>{% endif %}
+      {% if rn_newer %}<a href="{{ rn_newer.url | url }}" class="docs-page-nav__next"><span>Newer</span><strong>{{ rn_newer.title }}</strong></a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}
