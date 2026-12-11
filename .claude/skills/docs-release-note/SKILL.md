@@ -64,6 +64,7 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 -   **Already announced?** Until November 2026, the monthly notes announced work issue by issue, so some of a project's work may already be in an earlier note. Read the previous roundups. Only what they don't already say goes in, as an Improvements bullet if the main feature was announced before.
 -   **Finished by its issues but not set to Completed?** Include it, and name it in the handoff so someone can close it in Linear.
 -   **Milestones don't count.** A finished milestone in an unfinished project is still unfinished.
+-   **Decide from the issue list, not the project's name or status.** A project you leave out must have at least one open issue you can name. If you can't name one, the project is finished: include it.
 -   **Issues with no project** are judged on their own, by the rules below. These are mostly bugs and support fixes.
 -   **Public releases have shipped.** A CLI, extension or MCP server version on npm or a marketplace is in users' hands from its publish date, whatever project its changes belong to. Give each user-visible change in it a bullet under its area.
 -   **Tool image releases without a Linear issue:** find the issue behind each change from the PR title, branch or body, and apply the rules above. If there's no issue at all, judge it on its own.
@@ -72,10 +73,30 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 ### Deciding whether it shipped in the window
 
 -   **It counts from when users could use it**, not from when it merged. In Linear, that's the move to **Done**, whichever came first once the code reached production. A CLI or extension counts from its publish date on npm or the marketplace.
--   **Behind a feature flag that's off for customers?** It hasn't shipped. It goes in the roundup in which the flag is turned on.
+-   **Behind a feature flag that's off for customers?** It hasn't shipped. It goes in the roundup in which the flag is turned on. See "Checking feature flags" below.
 -   **Went live after the window ends?** It belongs to the next roundup, even if the Linear issue closed inside the window. Check CLI and extension release dates especially: they're easy to pull forward by mistake.
 -   **Went live in an earlier window but isn't in any note?** Include it, and say so in the handoff. Check the previous roundup first, so it isn't there twice.
 -   **Not sure?** Look for a second source: a Slack announcement, a docs PR, a release tag. If you still can't tell, keep the item with `<!-- TODO: verify go-live date -->` and list it in the handoff. Don't guess.
+
+### Checking feature flags
+
+Check every feature and improvement for a flag before you include it. A Done issue and a merged pull request don't mean customers have it.
+
+**Web app flags live in LaunchDarkly** (project `default`, environment `production`). They're the only flags there: no backend service uses LaunchDarkly.
+
+1.  **Find the flag in the code.** Search `codacy-spa` for the component the change touched, or for `flags.` near it. Flag keys are camelCase in the code (`tempIgnoreRules`) and kebab-case in LaunchDarkly (`temp-ignore-rules`).
+2.  **Read the whole flag in production**, not the flag list. The list's `on: true` only means targeting is enabled. What customers get is the default rule (the fallthrough) plus any enabled rules. A flag that serves `true` only to named Codacy staff or to Codacy's own organizations is off for customers.
+3.  **Off for customers:** leave the change out, and give one line under "How the run decided" with the flag key and what it serves.
+4.  **On for everyone:** it counts from when the default rule changed to `true`, not from the issue's Done date. Read the change history if the dates differ.
+
+**Backend flags aren't in LaunchDarkly.** A service gates new work with a config value, an organization allowlist or a plan check, and you can't read those. Use Linear instead: look for an open issue to turn it on, enable it or roll it out, in the feature's project and in any project its work depends on. For example, "Check the stack setup on dev and turn it on in production".
+
+-   **An open rollout issue:** leave the change out, and add a box to the pull request: "Include <change> once <issue> is Done."
+-   **A flag named in the issue or pull request but no rollout issue:** include the change, and add the "Confirm <change> is on in production" box.
+
+**No LaunchDarkly access?** Treat web app flags like backend ones, and say in the handoff that LaunchDarkly couldn't be read.
+
+**Never make a change you're unsure of a main feature.** The title and the image stay with that version of the page.
 
 ### Keeping only what users notice
 
@@ -112,6 +133,7 @@ Start from [`.claude/templates/release-note-roundup.md`](../../templates/release
 
 **Every item earns its place by saying what's better for the user.**
 
+-   **Write from the issue's description and its pull request, not its title.** Titles are written for the team and often describe the symptom loosely, or the wrong way round. Say what was wrong and what happens now. If neither makes it clear, list the item under "How the run decided".
 -   **Lead with the benefit, then the detail.** "**Faster analysis of large pull requests:** Pull requests with thousands of changed files now finish analyzing." Not "Refactored the diff loader."
 -   **Say what to do, if anything.** If users must act (enable a pattern, update a CLI, change a setting), say how, or link the page that does.
 -   **Link the docs page** for anything that has one, with a relative link.
@@ -206,6 +228,7 @@ The roundup can run with no one watching, for example as a scheduled cloud task 
 |---|---|
 | Linear connector, read only | Issues, projects, state history |
 | GitHub token that reads Codacy's private repositories | Go-live evidence: merged PRs, release tags, where feature flags are checked |
+| LaunchDarkly connector, read only | Whether a web app flag is on for customers. Without it, the checklist asks a person to confirm |
 | GitHub write access to `codacy/docs` | Pushing a branch and opening the draft pull request |
 | npm and the public Codacy API, no auth | CLI releases and tool versions |
 | `mkdocs` (from `requirements.txt`) and Vale installed | Section 6 |
@@ -221,6 +244,7 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 
 - [ ] Required: image of <main feature>, replacing its TODO marker. Ask Claude Code to make it with `.claude/skills/docs-release-note/screenshot.md`: it rebuilds the screen from codacy-acme, Codacy's test organization, so it shows no customer data. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`, with alt text that says what it shows.
 - [ ] Confirm <change> is on in production: it's behind <flag>.
+- [ ] Include <change> once <issue> is Done: it's still rolling out.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
 - [ ] Order of features: the run put <A> first because <reason>.
 - [ ] Close <project> in Linear: all its issues are Done, so this note includes it.
