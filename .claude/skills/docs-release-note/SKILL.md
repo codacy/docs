@@ -97,7 +97,7 @@ List what you dropped in the handoff, one line each with the reason, so a review
 
 For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project finished in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
 
-**The main feature gets a screenshot** of the change in the product, as users see it. The reviewer takes it, not the run: leave a TODO marker that names the screen to capture right above the main feature's heading, as Linear's changelog does, and add the screenshot box to the pull request checklist.
+**The main feature gets an image** of the change in the product, as users see it. Make it with [`screenshot.md`](screenshot.md): the product UI rebuilt from production, on a light frame, with no headline. That needs Claude in Chrome, so a scheduled run can't make it: leave a TODO marker that names the screen to capture right above the main feature's heading, as Linear's changelog does, and add the screenshot box to the pull request checklist.
 
 ## 4. Write the page
 
@@ -214,7 +214,7 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 ```markdown
 ## Before merging
 
-- [ ] Required: screenshot of <main feature>, replacing its TODO marker. Take it in codacy-acme, Codacy's test organization, so it shows no customer data. Crop it to the change, write alt text that says what it shows, and save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`.
+- [ ] Required: image of <main feature>, replacing its TODO marker. Ask Claude Code to make it with `.claude/skills/docs-release-note/screenshot.md`: it rebuilds the screen from codacy-acme, Codacy's test organization, so it shows no customer data. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`, with alt text that says what it shows.
 - [ ] Confirm <change> is on in production: it's behind <flag>.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
 - [ ] Order of features: the run put <A> first because <reason>.
