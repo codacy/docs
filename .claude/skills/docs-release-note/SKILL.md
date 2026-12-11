@@ -38,26 +38,33 @@ Go through every source below. For each candidate, write down the go-live date a
 
 | Area | Source | How |
 |---|---|---|
-| Codacy Cloud features | Linear projects in the Odin, TCE and Tarot teams set to **Completed** in the window. Project milestones don't count | `list_projects`, then the project's issues |
+| Codacy Cloud features | Linear projects in the Odin, TCE and Tarot teams that **finished** in the window: see [Projects decide what's in](#projects-decide-whats-in). Project milestones don't count | `list_projects`, then the project's issues |
 | Codacy Cloud fixes and improvements | Linear issues with no project, **completed** in the window in the Odin (OD), TCE and Tarot (TAR) teams, bugs included. Tarot owns most analyzer tool fixes | `list_issues` with `completedAt`, then `get_issue` with `stateHistory` and `attachments` |
 | Codacy Analysis CLI | npm `@codacy/analysis-cli` and the `codacy/analysis-cli` releases | `npm view @codacy/analysis-cli time --json` |
 | Codacy Cloud CLI | npm `@codacy/codacy-cloud-cli` and the `codacy/codacy-cloud-cli` releases | `npm view @codacy/codacy-cloud-cli time --json` |
 | IDE extensions | `codacy/codacy-vscode-extension` and `codacy/codacy-intellij-extension` releases and changelogs | `gh release list -R <repo>` |
 | Codacy MCP server | `codacy/codacy-mcp-server` releases | `gh release list -R <repo>` |
 | Codacy Skills | `codacy/codacy-skills`: new skills and user-visible changes to existing ones | `gh api "repos/codacy/codacy-skills/commits?since=<start>"` |
-| Analyzer tools | `codacy/codacy-tools` tags, from the previous roundup's `Codacy_tools_version_new` to the last tag on or before the window's end | `docker-list.txt` at each tag, then the real tool version in each changed image's repository. See **Tool versions** in section 4 |
+| Analyzer tools | `codacy/codacy-tools` release tags, from the previous roundup's `Codacy_tools_version_new` to the last release tag in production by the window's end | `docker-list.txt` at each tag, then the real tool version in each changed image's repository. See **Tool versions** in section 4 |
 
 Some service repositories are private, and the GitHub token may not read them. Then use the Linear state history and the PR attachments on the issue as evidence, and say so in the handoff.
 
 ### Projects decide what's in
 
-**An item that belongs to a Linear project goes in only once that project is set to Completed.** Until then, leave it out, even if its issue is Done and live: the project isn't finished, so the change may still grow or move. When the project completes, include all its user-facing work, including issues that went live in earlier windows.
+**An item that belongs to a Linear project goes in only once that project is finished.** A project is finished when it's set to **Completed**, or when **all its issues are Done**. Until then, leave its items out, even if an issue is Done and live: the change may still grow or move. When the project finishes, include all its user-facing work, including issues that went live in earlier windows.
 
--   **Check the project of every candidate issue** with `get_issue` (field `project`), then the project's status with `get_project`. Only `Completed` counts. Milestones don't.
--   **A project that isn't Completed but has no open issues left** may just not have been closed yet. Leave its items out, and name the project in the handoff so someone can close it in Linear.
+Teams don't close projects as soon as the work ships. Odin leaves finished projects in a working status, such as **Dev Sprint (Done)**, and sets them to Completed in batches, sometimes weeks later. So the project status alone leaves most product work out of the roundup.
+
+-   **Check the project of every candidate issue** with `get_issue` (field `project`), then the project with `get_project`, and its issues with `list_issues` filtered by project, in every state.
+-   **All its issues are Done** means none is left in Triage, Backlog, Todo, In Progress or any other open state. Canceled and Duplicate issues don't count either way. A project with no issues at all isn't finished.
+-   **It finished in the window** if it was set to Completed in the window, or if its last open issue moved to Done in the window, whichever came first.
+-   **Finished earlier but not in any note?** Include it, and say so in the handoff.
+-   **Already announced?** Until November 2026, the monthly notes announced work issue by issue, so some of a project's work may already be in an earlier note. Read the previous roundups. Only what they don't already say goes in, as an Improvements bullet if the main feature was announced before.
+-   **Finished by its issues but not set to Completed?** Include it, and name it in the handoff so someone can close it in Linear.
+-   **Milestones don't count.** A finished milestone in an unfinished project is still unfinished.
 -   **Issues with no project** are judged on their own, by the rules below. These are mostly bugs and support fixes.
--   **Releases without a Linear issue** (CLI, extension and tool image releases): find the issue behind each change from the PR title, branch or body. If it belongs to a project that isn't completed, leave it out. If there's no issue at all, judge it on its own.
--   **List what you left out for this reason** in the handoff, grouped by project, so it's easy to pick up when the project completes.
+-   **Releases without a Linear issue** (CLI, extension and tool image releases): find the issue behind each change from the PR title, branch or body. If it belongs to a project that isn't finished, leave it out. If there's no issue at all, judge it on its own.
+-   **List what you left out for this reason** in the handoff, grouped by project, with the issues still open in each, so it's easy to pick up when the project finishes.
 
 ### Deciding whether it shipped in the window
 
@@ -80,7 +87,7 @@ List what you dropped in the handoff, one line each with the reason, so a review
 
 ## 3. Choose the features and the screenshot
 
-**Each project completed in the window is a feature.** Order them by how much new value they give users, most first. If more than four completed, the smaller ones become Improvements bullets.
+**Each project that finished in the window is a feature.** Order them by how much new value they give users, most first. If more than four finished, the smaller ones become Improvements bullets.
 
 **The title names the one or two main features**, as a short phrase, not a sentence about one change:
 
@@ -88,7 +95,7 @@ List what you dropped in the handoff, one line each with the reason, so a review
 # <Main feature> and <second feature> – <Month D, YYYY>
 ```
 
-For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project completed in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
+For example "Smarter AI Reviewer and app scanning behind a login". Not "Cloud December 2026", and not a codename. If no project finished in the window, there are no features: use "Codacy Cloud updates – <Month D, YYYY>", skip the feature sections, and say so in the handoff.
 
 **The main feature gets a screenshot** of the change in the product, as users see it. The reviewer takes it, not the run: leave a TODO marker that names the screen to capture right above the main feature's heading, as Linear's changelog does, and add the screenshot box to the pull request checklist.
 
@@ -128,7 +135,7 @@ Improvements and Fixes are optional, like every section but the title. An empty 
 -   **One bullet per thing users get, not per release or per ticket.** Merge fixes to the same area into one bullet.
 -   **No nested lists**, anywhere on the page.
 
-**CLIs, IDE extensions and Codacy Skills** go in **Improvements** or **Fixes** under their own area, held to the same bar: what users can now do from the terminal, editor or agent. One bullet per capability across the window's releases, ending with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). Internals-only releases get no bullet. A completed project that ships in a CLI or skill is a feature.
+**CLIs, IDE extensions and Codacy Skills** go in **Improvements** or **Fixes** under their own area, held to the same bar: what users can now do from the terminal, editor or agent. One bullet per capability across the window's releases, ending with the version to update to ("Update to Codacy Analysis CLI 0.36.0."). Internals-only releases get no bullet. A finished project that ships in a CLI or skill is a feature.
 
 **Tool versions.** List the updated tools in full, as "**<Tool>** has a new version: <new> (updated from <old>)". Put the unchanged tools in a collapsed block, so they don't take over the page:
 
@@ -138,7 +145,13 @@ Improvements and Fixes are optional, like every section but the title. An empty 
     -   **<Tool>**: <version>
 ```
 
-The collapsible is the one exception to [`formatting.md`](../../reference/formatting.md): the list is reference, not news. Set `Codacy_tools_version_old` to the previous roundup's `Codacy_tools_version_new`, and `Codacy_tools_version_new` to the last tag on or before the window's end. An image bump isn't a tool version: most keep the same tool.
+The collapsible is the one exception to [`formatting.md`](../../reference/formatting.md): the list is reference, not news. An image bump isn't a tool version: most keep the same tool.
+
+**The two tag fields in the front matter** chain the roundups together: each note's `Codacy_tools_version_new` is the next note's `Codacy_tools_version_old`, and the tool versions are the difference between them.
+
+-   **Only release tags count.** A release tag is a plain version number cut from `master`, such as `9.12.8`. A tag with a suffix, such as `9.11.24-improveopengrep.1.sha.cce50f7d`, is a build from a feature branch, not a release. Never use one in either field.
+-   **`Codacy_tools_version_old`** is the previous roundup's `Codacy_tools_version_new`. If that's a branch build, use the last release tag on or before the previous roundup's last day instead, and say so in the handoff.
+-   **`Codacy_tools_version_new`** is the last release tag that reached production by the window's end. If you can't confirm when a tag reached production, use the last release tag cut before the window's last day, not one cut on the day you run, and add a box to the pull request checklist to confirm it.
 
 To get the real versions:
 
@@ -205,7 +218,8 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 - [ ] Confirm <change> is on in production: it's behind <flag>.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
 - [ ] Order of features: the run put <A> first because <reason>.
-- [ ] Close <project> in Linear: all its issues are Done. Its items are held back until then.
+- [ ] Close <project> in Linear: all its issues are Done, so this note includes it.
+- [ ] Confirm `Codacy_tools_version_new` (<tag>) reached production by <window's last day>.
 - [ ] Review and merge.
 ```
 
