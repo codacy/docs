@@ -2,8 +2,8 @@
 rss_title: Codacy release notes RSS feed
 rss_href: /feed_rss_created.xml
 description: Release notes for Codacy Cloud from <Month D> to <Month D, YYYY>.
-Codacy_tools_version_old: https://github.com/codacy/codacy-tools/releases/tag/<previous roundup's new tag>
-Codacy_tools_version_new: https://github.com/codacy/codacy-tools/releases/tag/<last tag on or before the window's last day>
+Codacy_tools_version_old: https://github.com/codacy/codacy-tools/releases/tag/<previous roundup's new tag, if it's a release tag>
+Codacy_tools_version_new: https://github.com/codacy/codacy-tools/releases/tag/<last release tag in production by the window's last day, such as 9.12.8>
 ---
 
 <!--
@@ -34,7 +34,7 @@ or how to start. End with a docs link: "Learn more in [Page title](../../path.md
 
 ## <Second feature>
 
-<!-- Same shape, no screenshot. One section per completed project, most valuable first. -->
+<!-- Same shape, no screenshot. One section per finished project, most valuable first. -->
 
 ## Improvements
 
