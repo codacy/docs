@@ -69,7 +69,7 @@ For example, ignore `tests/**` only for the tools that report issues you don't f
 
 The **Tools** column on the list of ignore rules shows which tools each rule applies to.
 
-You can also see and add the rules for one tool on the [Code patterns page](configuring-code-patterns.md). Select a tool to see **Ignored paths for** that tool, which lists the rules that apply only to some tools and include it. Rules for all tools also apply, but aren't on this list. Click **Add ignored path** to open the **Add ignore rules** dialog with that tool already selected, or **Manage ignore rules** to open the **Ignore rules** tab.
+You can also see and add the rules for one tool on the [Code patterns page](configuring-code-patterns.md). Select a tool to see **Ignored paths for** that tool, which lists the rules that apply only to some tools and include it. Codacy shows this list only when the tool has at least one of these rules. Rules for all tools also apply, but aren't on this list. Click **Add ignored path** to open the **Add ignore rules** dialog with that tool already selected, or **Manage ignore rules** to open the **Ignore rules** tab.
 
 ## Managing ignore rules
 

@@ -31,7 +31,7 @@ To configure the tools and code patterns for a repository using the Codacy UI:
 
     To see an explanation of the issues that a pattern detects and how to fix them, click the respective dropdown arrow.
 
-    Above the patterns, **Ignored paths for** the tool lists the [ignore rules for that tool](ignoring-files.md#specific-tools). Click **Add ignored path** to ignore a path only for that tool.
+    If the tool has its own [ignore rules](ignoring-files.md#specific-tools), **Ignored paths for** the tool lists them above the patterns. Click **Add ignored path** to ignore another path only for that tool.
 
     !!! tip
         -   To enable a group of code patterns, use the filter to select the relevant group of patterns and click the checkbox in the header of the patterns list.
