@@ -21,6 +21,7 @@ For product updates that are in progress or planned [visit the Codacy public roa
 ### 2026 {.release-series}
 
 
+-   [Ignore several files at once and setup that ignores generated code – December 11, 2026](cloud/cloud-2026-12-11.md)
 -   [Cloud November 2026](cloud/cloud-2026-11.md)
 -   [Cloud October 2026](cloud/cloud-2026-10.md)
 -   [Stylelint accessibility patterns renamed – November 2026](cloud/cloud-2026-11-stylelint-a11y-patterns-renamed.md)
