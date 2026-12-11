@@ -133,7 +133,7 @@ Improvements and Fixes are optional, like every section but the title. An empty 
 **Tool versions.** List the updated tools in full, as "**<Tool>** has a new version: <new> (updated from <old>)". Put the unchanged tools in a collapsed block, so they don't take over the page:
 
 ```markdown
-??? note "Unchanged tools (<count>)"
+??? neutral "Unchanged tools (<count>)"
 
     -   **<Tool>**: <version>
 ```

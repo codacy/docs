@@ -25,7 +25,9 @@ Check for these first, in this order. Each one makes a page unusable regardless 
 
 ## Admonitions
 
-Syntax is `!!! note`, with the body indented four spaces. The types used in this repo are `note`, `tip`, `info`, `important`, and `warning`. The Material admonition extension supports others, but they fall back to generic styling here — stick to these five.
+Syntax is `!!! note`, with the body indented four spaces. The types used in this repo are `note`, `tip`, `info`, `important`, `warning`, and `neutral`. The Material admonition extension supports others, but they fall back to generic styling here — stick to these six.
+
+`neutral` is grey and has no icon, because it carries no severity. Use it only for reference material a reader can skip, such as the list of unchanged tools in a release note. A message for the reader is a `note`.
 
 Two forms are both valid and both in use here. `!!! note` followed by an indented body renders the type name as the heading. `!!! note "Some text"` puts that text in the heading and needs no body — used throughout this repo for one-line asides, including ones containing markdown links, which do render inside the title. An empty title (`!!! note ""`) drops the heading entirely, for a message that doesn't need one. Do not convert between forms while making an unrelated change; match the page. Two things to get right in the title form: no leading space inside the quotes, and no closing period.
 

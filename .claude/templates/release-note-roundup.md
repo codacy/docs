@@ -51,7 +51,7 @@ or how to start. End with a docs link: "Learn more in [Page title](../../path.md
 
 -   **<Tool>** has a new version: <new> (updated from <old>)
 
-??? note "Unchanged tools (<count>)"
+??? neutral "Unchanged tools (<count>)"
 
     -   **<Tool>**: <version>
 
