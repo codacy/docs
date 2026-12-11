@@ -51,7 +51,9 @@ Some service repositories are private, and the GitHub token may not read them. T
 
 ### Projects decide what's in
 
-**An item that belongs to a Linear project goes in only once that project is finished.** A project is finished when it's set to **Completed**, or when **all its issues are Done**. Until then, leave its items out, even if an issue is Done and live: the change may still grow or move. When the project finishes, include all its user-facing work, including issues that went live in earlier windows.
+**A new capability that belongs to a Linear project goes in only once that project is finished.** A project is finished when it's set to **Completed**, or when **all its issues are Done**. Until then, leave its new capabilities out, even if an issue is Done and live: the feature may still grow or move. When the project finishes, include all its user-facing work, including issues that went live in earlier windows.
+
+**Fixes don't wait for their project.** Some projects are buckets of bugs, such as "Fix MORE SRM bugs" or a reliability project, and they may never close. An issue labelled **Bug**, or one that makes something that was broken work again, goes in as soon as it's live, whatever project it's in.
 
 Teams don't close projects as soon as the work ships. Odin leaves finished projects in a working status, such as **Dev Sprint (Done)**, and sets them to Completed in batches, sometimes weeks later. So the project status alone leaves most product work out of the roundup.
 
@@ -63,8 +65,9 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 -   **Finished by its issues but not set to Completed?** Include it, and name it in the handoff so someone can close it in Linear.
 -   **Milestones don't count.** A finished milestone in an unfinished project is still unfinished.
 -   **Issues with no project** are judged on their own, by the rules below. These are mostly bugs and support fixes.
--   **Releases without a Linear issue** (CLI, extension and tool image releases): find the issue behind each change from the PR title, branch or body. If it belongs to a project that isn't finished, leave it out. If there's no issue at all, judge it on its own.
--   **List what you left out for this reason** in the handoff, grouped by project, with the issues still open in each, so it's easy to pick up when the project finishes.
+-   **Public releases have shipped.** A CLI, extension or MCP server version on npm or a marketplace is in users' hands from its publish date, whatever project its changes belong to. Give each user-visible change in it a bullet under its area.
+-   **Tool image releases without a Linear issue:** find the issue behind each change from the PR title, branch or body, and apply the rules above. If there's no issue at all, judge it on its own.
+-   **List what you left out for this reason** under "How the run decided" in the pull request, grouped by project, with the issues still open in each, so it's easy to pick up when the project finishes.
 
 ### Deciding whether it shipped in the window
 
@@ -76,14 +79,16 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 
 ### Keeping only what users notice
 
-Every item must say what a Codacy user sees, can now do, or no longer runs into. Drop:
+**When in doubt, include it.** The roundup is the record of what changed, and readers scan it for their tool or their bug. The September to November 2026 notes left little out: small fixes such as a reset-filters link that works again, or a table that now loads past 100 rows, each got a bullet. A fix first reported by one customer still goes in if anyone using that feature could have hit it. Describe the fix, never the customer.
+
+Every item must say what a Codacy user sees, can now do, or no longer runs into. Drop only:
 
 -   Internal releases, refactors, infrastructure, monitoring, tests and CI.
 -   Dependency bumps with no visible effect.
 -   Security hardening. **Never describe an unpatched vulnerability**, and describe a patched one in no more detail than "we fixed a security issue in X".
 -   Work on internal tools, admin pages, or anything only Codacy staff see.
 
-List what you dropped in the handoff, one line each with the reason, so a reviewer can bring something back.
+Anything else you leave out, and anything you're unsure about, goes under "How the run decided" in the pull request, so the reviewer makes the call, not the run.
 
 ## 3. Choose the features and the screenshot
 
@@ -229,7 +234,7 @@ Leave out a box that doesn't apply. The screenshot box is always there, marked r
 
 -   The window and the three files you edited.
 -   For every item, its Linear issue IDs (or release), its source and its go-live date, in a table. The page has no ticket numbers, so this is how reviewers trace each bullet. They check dates more than prose.
--   What you dropped and why, what you pulled in from an earlier window, and what you left for the next one.
+-   **How the run decided**: every judgement call, one line each with its reason, so the reviewer can overturn it. That covers what you held back for an unfinished project or a feature flag, what you pulled in from an earlier window, what you left for the next one, what you merged into one bullet, the order of the features, and each item you weren't sure was user-visible. Group the internal items you dropped (refactors, infrastructure, dependency bumps) into one line per kind, not one per ticket.
 -   Every `TODO` marker, which checks ran, and which you couldn't run.
 
 Nothing is committed or pushed unless you were asked to. An unattended run counts as asked: it pushes its branch and opens the draft pull request, and nothing else.
