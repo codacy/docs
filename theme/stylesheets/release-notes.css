@@ -1,0 +1,63 @@
+/* Release notes: a dated feed on the index, and a release notes rail in the docs grid. */
+
+/* A single note: date column, then the note. */
+.rn-note__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1rem; color: var(--docs-text-tertiary); font-size: .78rem; }
+.rn-note__meta time { color: var(--docs-text); font-weight: 600; }
+.rn-note__back { flex-basis: 100%; font-weight: 500; text-decoration: none; }
+.rn-note__roadmap { text-decoration: none; }
+.md-typeset h1 + .rn-note__headline { margin: -1rem 0 1.5rem; color: var(--docs-text-secondary); font-size: 1.05rem; }
+
+/* Index intro. */
+.md-typeset .rn-hero__lead { margin: 0 0 1.25rem; color: var(--docs-text-secondary); font-size: 1.05rem; }
+.md-typeset .rn-hero__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.5rem; }
+.md-typeset .rn-button { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border: 1px solid var(--docs-border); border-radius: var(--docs-radius); color: var(--docs-text); font-size: .8rem; font-weight: 600; text-decoration: none; }
+.md-typeset .rn-button:hover { border-color: var(--docs-border-strong); background: var(--docs-bg-secondary); color: var(--docs-text); }
+.md-typeset .rn-button img { width: 1em; height: 1em; margin: 0; }
+
+/* Tabs: links to the All, Cloud and Self-hosted listings. */
+.md-typeset .rn-tabs { display: flex; gap: 1.25rem; margin: 0 0 2rem; border-bottom: 1px solid var(--docs-border); }
+.md-typeset .rn-tabs__tab { margin-bottom: -1px; padding: .6rem 0; border-bottom: 2px solid transparent; color: var(--docs-text-secondary); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.md-typeset .rn-tabs__tab:hover { color: var(--docs-text); }
+.md-typeset .rn-tabs__tab--active { border-bottom-color: var(--docs-link); color: var(--docs-text); }
+
+/* Self-hosted: every version at a glance, for planning an upgrade. */
+.md-typeset .rn-versions__title { margin: 0 0 .75rem; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.md-typeset ul.rn-versions { columns: 3 12rem; column-gap: 2rem; margin: 0 0 2.5rem; padding: 0 0 2rem; border-bottom: 1px solid var(--docs-border); list-style: none; font-size: .82rem; }
+.md-typeset ul.rn-versions > li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .2rem 0; break-inside: avoid; }
+.md-typeset ul.rn-versions > li > span { color: var(--docs-text-tertiary); }
+
+/* Pagination. */
+.md-typeset .rn-pager__count { margin: .75rem 0 0; color: var(--docs-text-tertiary); font-size: .78rem; text-align: center; }
+.rn-pager a:only-child.docs-page-nav__next { grid-column: 2; }
+
+/* Feed entries: date and channel on top on small screens... */
+.rn-entry { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--docs-border); }
+.rn-entry__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 .5rem; color: var(--docs-text-tertiary); font-size: .78rem; }
+.rn-entry__meta time { color: var(--docs-text); font-weight: 600; }
+.rn-entry__channel { padding: .05rem .45rem; border-radius: var(--docs-radius); font-weight: 600; }
+.rn-entry__channel--cloud { background: var(--docs-info-bg); color: var(--docs-info); }
+.rn-entry__channel--self-hosted { background: var(--docs-success-bg); color: var(--docs-success); }
+.md-typeset .rn-entry__title { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
+.md-typeset .rn-entry__title a { color: var(--docs-text); text-decoration: none; }
+.md-typeset .rn-entry__title a:hover { color: var(--docs-link); }
+.md-typeset .rn-entry__body > ul > li { margin-bottom: .75rem; }
+.md-typeset .rn-entry__more { margin: 1.25rem 0 0; font-size: .85rem; font-weight: 500; }
+.md-typeset .rn-entry__more a { text-decoration: none; }
+
+/* ...and in the docs grid's left column on desktop, where other pages have the sidebar. */
+@media screen and (min-width: 76.25em) {
+  .md-main__inner:is(:has(.rn-feed), :has(.rn-note)) > .md-sidebar--primary > * { display: none; }
+  .md-main__inner:is(:has(.rn-feed), :has(.rn-note))::before { content: none; }
+  .rn-entry, .rn-note {
+    display: grid;
+    grid-template-columns: var(--docs-primary-rail-width) minmax(0, 1fr);
+    column-gap: var(--docs-grid-gap);
+    margin-left: calc(-1 * (var(--docs-primary-rail-width) + var(--docs-grid-gap)));
+  }
+  .rn-note__meta { position: sticky; top: 7.5rem; align-self: start; display: grid; justify-items: end; gap: .4rem; margin: 0; padding: .6rem 0 0; text-align: right; }
+  .rn-note__meta time { font-size: .85rem; }
+  .rn-note__back { margin-bottom: 1rem; font-size: .8rem; }
+  .rn-note__roadmap { display: inline; margin-top: 1rem; font-size: .78rem; text-decoration: none; }
+  .rn-entry__meta { position: sticky; top: 7.5rem; align-self: start; display: grid; justify-items: end; gap: .4rem; margin: 0; padding: .35rem 0 0; text-align: right; }
+  .rn-entry__meta time { font-size: .85rem; }
+}

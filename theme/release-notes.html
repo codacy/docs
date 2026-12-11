@@ -1,0 +1,80 @@
+{#-
+  Release notes listings: the homepage (release-notes/index.md) and the pages
+  theme/hooks/release_notes.py generates for each channel and page number.
+
+  The hook passes `rn`:
+    channel        "all", "cloud" or "self-hosted"
+    page, pages    this page's number and how many there are
+    tabs           [{label, url, active}]
+    entries        [{url, date_label, channel, channel_label, kind, headline, body, more}]
+                   body is HTML, rendered from the note's Markdown
+    versions       Self-hosted page 1 only: [{label, url, date_label}]
+    newer, older   URLs of the neighbouring pages, or none
+  URLs are site-relative; `| url` makes them relative to this page.
+-#}
+{% extends "main.html" %}
+
+{% set leads = {
+  "all": "What's new in Codacy Cloud and Codacy Self-hosted.",
+  "cloud": "What's new in Codacy Cloud, newest first.",
+  "self-hosted": "Every Codacy Self-hosted version. Before you upgrade, read the release notes for every version between yours and the one you're upgrading to.",
+} %}
+
+{% block content %}
+  {% include "partials/notices.html" %}
+  <h1>{{ page.title }}</h1>
+  <p class="rn-hero__lead">{{ leads[rn.channel] }}</p>
+  <p class="rn-hero__actions">
+    <a class="rn-button" href="{{ 'feed_rss_created.xml' | url }}"><img src="{{ 'assets/images/icon-rss-feed.svg' | url }}" alt="">Subscribe via RSS</a>
+    <a class="rn-button" href="https://roadmap.codacy.com">See what's planned</a>
+  </p>
+
+  <nav class="rn-tabs" aria-label="Release notes for">
+    {% for tab in rn.tabs %}
+      <a class="rn-tabs__tab{% if tab.active %} rn-tabs__tab--active{% endif %}" href="{{ tab.url | url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if rn.versions %}
+    <h2 class="rn-versions__title" id="versions">All versions</h2>
+    <ul class="rn-versions">
+      {% for version in rn.versions %}
+        <li><a href="{{ version.url | url }}">{{ version.label }}</a><span>{{ version.date_label }}</span></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="rn-feed">
+    {% for entry in rn.entries %}
+      <article class="rn-entry" data-channel="{{ entry.channel }}">
+        <div class="rn-entry__meta">
+          <time>{{ entry.date_label }}</time>
+          <span class="rn-entry__channel rn-entry__channel--{{ entry.channel }}">{{ entry.channel_label }}</span>
+          <span class="rn-entry__kind">{{ entry.kind }}</span>
+        </div>
+        <div class="rn-entry__body">
+          <h2 class="rn-entry__title"><a href="{{ entry.url | url }}">{{ entry.headline }}</a></h2>
+          {{ entry.body }}
+          <p class="rn-entry__more"><a href="{{ entry.url | url }}">{{ entry.more }} →</a></p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if rn.pages > 1 %}
+    <nav class="docs-page-nav rn-pager" aria-label="Pages">
+      {% if rn.newer %}<a href="{{ rn.newer | url }}"><span>Newer</span><strong>Page {{ rn.page - 1 }}</strong></a>{% endif %}
+      {% if rn.older %}<a href="{{ rn.older | url }}" class="docs-page-nav__next"><span>Older</span><strong>Page {{ rn.page + 1 }}</strong></a>{% endif %}
+    </nav>
+    <p class="rn-pager__count">Page {{ rn.page }} of {{ rn.pages }}</p>
+  {% endif %}
+  {% include "partials/integrations/feedback.html" %}
+
+  {% if rn.channel == "all" and rn.page == 1 %}
+    <script>
+      // The Cloud and Self-hosted lists that used to be on this page have their own pages now.
+      if (location.hash === "#cloud") location.replace("{{ 'release-notes/cloud/' | url }}");
+      if (location.hash === "#self-hosted") location.replace("{{ 'release-notes/self-hosted/' | url }}");
+    </script>
+  {% endif %}
+{% endblock %}
