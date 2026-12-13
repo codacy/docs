@@ -197,35 +197,50 @@ Before installing Codacy you must create a set of databases that will be used by
     CREATE DATABASE dependenciesdb WITH OWNER=codacy;
     CREATE DATABASE activeanalysisconfigdb WITH OWNER=codacy;
     CREATE DATABASE aiinventory WITH OWNER=codacy;
+    CREATE DATABASE outboundhooks WITH OWNER=codacy;
     CREATE DATABASE codacytoolsdb WITH OWNER=codacy;
     ```
 
+    If the `codacy` user has `CREATEDB`, you only need to create the first seven databases. When you install or upgrade, Codacy creates the others that are missing.
+
     The `codacy` user must own every database: on PostgreSQL 15 and later, the database migrations otherwise fail with `permission denied for schema public`. To fix a database that another user created, run `ALTER DATABASE <database name> OWNER TO codacy;`.
 
-    The last seven databases belong to the services added in this version:
+    The last eight databases belong to the services added in this version:
 
     -   **`seat`:** seat-service, which counts the users that your license covers.
     -   **`metricsaggregation`:** metrics-aggregation-service, which computes the metrics of the organization dashboards.
     -   **`itemsdb`, `dependenciesdb`, and `activeanalysisconfigdb`:** srm-service, which keeps the security findings and dependencies.
     -   **`aiinventory`:** ai-inventory-service, which keeps the AI usage that Codacy detects in your repositories.
+    -   **`outboundhooks`:** outbound-hooks-service, which sends your [webhooks](configuration/webhooks.md).
     -   **`codacytoolsdb`:** codacy-tools, which keeps the catalog of analysis tools and their patterns.
 
-    These services connect to the server and with the credentials of `global.defaultdb` in your `values-production.yaml`. To put one of their databases on another server, set `host`, `service.port`, `postgresqlUsername`, `postgresqlPassword`, or `postgresqlDatabase` under its key in `global`: `seatdb`, `metricsaggregationdb`, `itemsdb`, `dependenciesdb`, `activeanalysisconfigdb`, `aiinventorydb`, or `codacytoolsdb`.
+    These services connect to the server and with the credentials of `global.defaultdb` in your `values-production.yaml`. To put one of their databases on another server, set `host`, `service.port`, `postgresqlUsername`, `postgresqlPassword`, or `postgresqlDatabase` under its key in `global`: `seatdb`, `metricsaggregationdb`, `itemsdb`, `dependenciesdb`, `activeanalysisconfigdb`, `aiinventorydb`, `outboundhooksdb`, or `codacytoolsdb`.
 
 5.  Prepare the server for metrics-aggregation-service, which partitions its tables with the [`pg_partman`](https://github.com/pgpartman/pg_partman) extension and runs their maintenance with [`pg_cron`](https://github.com/citusdata/pg_cron):
 
     1.  Install both extensions on the PostgreSQL server. Managed services such as Amazon RDS include them.
 
-    2.  Load `pg_cron` when PostgreSQL starts, and set it to run its jobs in the `metricsaggregation` database. Add these settings to `postgresql.conf`, or to your managed service's parameters, and restart PostgreSQL:
+    2.  Load `pg_cron` when PostgreSQL starts, set it to run its jobs in the `metricsaggregation` database, and run the jobs in background workers. Add these settings to `postgresql.conf`, or to your managed service's parameters, and restart PostgreSQL:
 
         ```text
         shared_preload_libraries = 'pg_cron'
         cron.database_name = 'metricsaggregation'
+        cron.use_background_workers = on
+        max_worker_processes = 20
         ```
 
-    3.  The service's database migrations create both extensions as the `codacy` user, so that user must be allowed to create them. On Amazon RDS, grant it the `rds_superuser` role.
+        Without background workers, `pg_cron` logs in to `localhost` as the `codacy` user for each job. If your server requires a password there, every job fails and partitions stop being maintained, with no error outside the `cron.job_run_details` table.
 
-    <!-- TODO: verify: metrics-aggregation-service-sh's migrations run `CREATE EXTENSION pg_cron` (V5, without IF NOT EXISTS) and `ALTER EXTENSION pg_partman UPDATE TO '5.2.4'` (V13) as codacy. An admin can't create the extensions beforehand (V5 then fails), and a server whose pg_partman is newer than 5.2.4 fails V13. Fix the migrations in the fork, then document the admin route and the pg_partman versions that work. Not yet run on any self-hosted install. -->
+    3.  The service's database migrations create both extensions as the `codacy` user, so that user must be allowed to create them. `pg_partman` only needs `codacy` to own the database, but only a superuser can create `pg_cron`. On a server that you manage yourself, make `codacy` a superuser with `ALTER ROLE codacy SUPERUSER;`. On Amazon RDS, grant it the `rds_superuser` role.
+
+    <!-- TODO: verify: metrics-aggregation-service-sh's migrations run `CREATE EXTENSION pg_cron` (V5, without IF NOT EXISTS) and `ALTER EXTENSION pg_partman UPDATE TO '5.2.4'` (V13) as codacy. An admin can't create the extensions beforehand (V5 then fails), and a server whose pg_partman is newer than 5.2.4 fails V13. Fix the migrations in the fork, then document the admin route and the pg_partman versions that work, and drop the superuser requirement. Ran on one self-managed test install (PostgreSQL 18, pg_partman 5.2.4 built from source, codacy a superuser) on 13 Dec 2026; its pg_cron jobs failed until background workers were on. -->
+
+    The day after you install Codacy, check that the jobs ran. In the `metricsaggregation` database, every row of this query should say `succeeded`:
+
+    ```sql
+    SELECT jobid, status, count(*) FROM cron.job_run_details
+    WHERE start_time > now() - interval '1 day' GROUP BY 1, 2;
+    ```
 
     pg_cron runs its jobs in one database per server. If you already use it for another database on the same server, put `metricsaggregation` on a server of its own by setting `global.metricsaggregationdb`.
 
@@ -236,9 +251,11 @@ Before installing Codacy you must create a set of databases that will be used by
         ```text
         shared_preload_libraries = 'pg_cron'
         cron.database_name = 'coveragedb'
+        cron.use_background_workers = on
+        max_worker_processes = 20
         ```
 
-    2.  Create the database on the second server:
+    2.  If the `codacy` user has `CREATEDB` on the second server, Codacy creates the database when you install. Otherwise, create it:
 
         ```sql
         CREATE DATABASE coveragedb WITH OWNER=codacy;
