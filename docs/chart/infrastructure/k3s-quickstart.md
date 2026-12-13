@@ -73,11 +73,12 @@ Install the NGINX Ingress Controller, which receives the traffic to Codacy on po
     ```bash
     helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
     helm repo update
-    helm upgrade --install --namespace ingress-nginx --create-namespace \
+    helm upgrade --install --namespace ingress-nginx --create-namespace --version 4.15.1 \
                  nginx-ingress ingress-nginx/ingress-nginx -f values-nginx.yaml
     ```
 
-    <!-- TODO: verify: pin the ingress-nginx chart version tested with k3s v1.33 (the EKS guide pins 4.8.3, which predates Kubernetes 1.33). -->
+    <!-- 4.15.1 with the sh-vnext values-nginx.yaml installed and served Codacy on k3s v1.37.2+k3s1 (test install, 2026-12-11). Before chart commit 21a1a0b, values-nginx.yaml failed on 4.15.1 with a YAML parse error (controller.service.clusterIP "-"). -->
+    <!-- TODO: verify: ingress-nginx 4.15.1 on the v1.33 channel (only tested on v1.37.2). The Kubernetes project retired ingress-nginx in March 2026, so there are no newer versions to pin. -->
 
 3.  Check that the controller is running and that k3s exposes it on the machine's IP address:
 

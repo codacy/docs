@@ -14,7 +14,7 @@ To create the GitHub App:
     | --------------------------------------- | ------------------------------------------------------- |
     | GitHub App name                         | Codacy                                                  |
     | Homepage URL                            | `https://codacy.example.com`                            |
-    | User authorization callback URL         | `https://codacy.example.com`                            |
+    | User authorization callback URL         | Add each URL with **Add Callback URL**.<br/><br/>For GitHub Cloud:<br/>`https://codacy.example.com`<br/>`https://codacy.example.com/login/GithubReadOnly`<br/>`https://codacy.example.com/login/Github`<br/><br/>For GitHub Enterprise:<br/>`https://codacy.example.com`<br/>`https://codacy.example.com/login/GitHubEnterprise`<br/><br/>GitHub rejects the login with "The redirect_uri is not associated with this application" if the URL that Codacy returns to isn't in the list. |
     | Request user authorization (OAuth) during installation | Enabled<br/><br/>Make sure this option is selected to request that the installing user grants access to their identity during the installation of your Codacy GitHub App. |
     | Webhook URL                             | For GitHub Cloud:<br/>`https://codacy.example.com/2.0/events/gh/organization`<br/><br/>For GitHub Enterprise:<br/>`https://codacy.example.com/2.0/events/ghe/organization` |
     | **Repository permissions**              |                                                         |
@@ -33,6 +33,8 @@ To create the GitHub App:
     | **Subscribe to events**                 | Organization<br/>Repository                             |
     | Where can this GitHub App be installed? | Any account                                             |
 
+    <!-- The callback URLs for GitHub Cloud come from a test install (2026-12-11): with only the base URL, GitHub refused the login's redirect_uri $URL/login/GithubReadOnly; adding it fixed the login. The local rig registers the same three (codacy-self-hosted rig/github-app.py). -->
+    <!-- TODO: verify: the GitHub Enterprise path comes from the local install, where GitHub Enterprise sign-in sent <codacy>/login/GitHubEnterprise as its redirect_uri. Not yet tested against a real GitHub Enterprise App. -->
     <!-- TODO: verify: the vNext website (codacy-website-sh, apiv2.routes) has /events/gh/organization but no /events/ghe/organization route. Check which URL GitHub Enterprise's organization events reach. -->
     <!-- The permissions and events match Codacy Cloud's GitHub App and the App the local rig creates (codacy-self-hosted rig/github-app.py), which analyze without Administration and Git SSH keys: vNext clones over HTTPS with the App's token, which needs Contents. -->
 
