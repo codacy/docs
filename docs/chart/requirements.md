@@ -42,7 +42,7 @@ The cluster must be configured to accept and establish connections on the follow
 | Outbound | PostgreSQL   | TCP/5432      | Connection to the PostgreSQL DBMS                                  |
 | Outbound | SMTP         | TCP/25        | Connection to your SMTP server                                     |
 | Outbound | SMTPS        | TCP/465       | Connection to your SMTP server over TLS/SSL                        |
-| Outbound | Docker Hub   | \*            | Connection to Docker Hub to download the required container images |
+| Outbound | Docker Hub   | \*            | Connection to Docker Hub to download the required container images, also during analyses: [proactive SCA](configuration/proactive-sca.md) downloads the Trivy image before every scan |
 | Outbound | Git provider | \*            | Connection to the ports required by your remote Git provider       |
 | Outbound | Helm charts  | TCP/443       | **Machine running Helm only**, to download the Codacy chart from `github.com`, `charts.codacy.com`, `charts.rustfs.com`, and `raw.githubusercontent.com` |
 
