@@ -99,15 +99,18 @@ Install Codacy on an existing cluster using our Helm chart:
 
     -   The services added in this version each use a database of their own, on the server and with the credentials of `global.defaultdb`. You don't need to add them to the file, but they must exist: see [preparing PostgreSQL for Codacy](requirements.md#preparing-postgresql-for-codacy).
     -   coverage-service's database, `coveragedb`, is on a second PostgreSQL server. Fill in its address and credentials under `global.coveragedb`.
-    -   To use the license that Codacy gave you, set it in `global.codacy.license`. Without it, Codacy runs with a trial license for 4 users.
+    -   Set the license and the public key that Codacy gave you in `global.codacy.license` and `global.codacy.licensePublicKey`. Without a valid license, users can log in and see their existing results, but Codacy doesn't analyze any commits or pull requests.
 
         ```yaml
         global:
           codacy:
             license: <--- your Codacy license --->
+            licensePublicKey: <--- the public key of your Codacy license --->
         ```
 
-        <!-- TODO: verify: the template's comment still asks for the 17.x key codacy-api.config.license. Check whether vNext still reads it, then fix the template comment or this step. -->
+        Licenses of Codacy Self-hosted 17 and earlier don't work with this version: ask Codacy for a new one.
+
+        <!-- TODO: verify: once Codacy's production signing key exists (SH-17), the chart may carry the public key as its default. Then drop licensePublicKey from this step. -->
 
 6.  Create an address record on your DNS provider mapping the hostname you used in the previous step to the IP address of your Ingress controller.
 
