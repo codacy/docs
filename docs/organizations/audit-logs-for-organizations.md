@@ -107,6 +107,7 @@ The sections below list the events that Codacy logs for your organization at use
 | Update coding standard from draft                                                                                       | Coding standard updated                                                            | `organizations.codingstandards.promote`                       |
 | Update coding standard | Coding standard updated | `organizations.codingstandards.update` |
 | Update tool in coding standard | Tool or code pattern settings of a coding standard updated | `organizations.codingstandards.tools.update` |
+| Update code patterns of a tool in coding standard in bulk | Code patterns of a coding standard's tool enabled or disabled in bulk. The details hold the request `body` and the `query` filters that selected the code patterns | `organizations.codingstandards.tools.bulk.update` |
 | Apply coding standard to repositories                                                                                   | Coding standard applied to a list of repositories                                  | `organizations.codingstandards.repositories`                  |
 | Make coding standard default                                                                                            | Coding standard was made the default                                               | `organizations.codingstandards.setdefault`                    |
 | Delete coding standard                                                                                                  | Coding standard deleted                                                            | `organizations.codingstandards.delete`                        |
@@ -122,6 +123,8 @@ The sections below list the events that Codacy logs for your organization at use
 
 |Event| Description                                                  |Action|
 |-----|--------------------------------------------------------------|------|
+| [Add repository](./managing-repositories.md#adding-a-repository) | Repository added to Codacy | `repositories.create` |
+| [Remove repository](../repositories-configure/removing-your-repository.md) | Repository removed from Codacy | `repositories.delete` |
 |Create new [post-commit hook](../repositories-configure/integrations/post-commit-hooks.md)| New repository hook created                                  |`repositories.integrations.postcommithook`|
 |Create [repository API token](../codacy-api/api-tokens.md#repository-api-tokens)| New repository API token created                             |`repositories.tokens.create`|
 |Read repository API token| List of repository API tokens retrieved                      |`repositories.tokens.read`|
@@ -130,11 +133,14 @@ The sections below list the events that Codacy logs for your organization at use
 |Apply organization Git provider settings to repository| Default Git provider configuration of the organization applied to the repository |`repositories.integrations.providersettings.apply`|
 |Refresh Git provider integration<br>(applies only to [Bitbucket](../repositories-configure/integrations/bitbucket-integration.md#refreshing) and [GitLab](../repositories-configure/integrations/gitlab-integration.md#refreshing))| Git provider integration for the repository refreshed        |`repositories.integrations.refreshprovider`|
 | Update issue                                                                                                         | For example ignore issue                                     |`repositories.issues.update`|
+| Ignore issues in bulk | A list of issues ignored at once | `repositories.issues.bulk.ignore` |
+| [Ignore false positive](../repositories/issues.md#managing-system-detected-false-positives) | Issue that Codacy detected as a false positive ignored | `repositories.issues.falsepositive.ignore` |
 | Update tool                                                                                                          | Tool or code pattern settings updated, for example enabling a tool or a single code pattern |`repositories.tools.update`|
 | Update code patterns in bulk | Enable or disable code patterns of a tool in bulk |`repositories.tools.bulk.update`|
 | Bypass pull request                                                                                                  | Bypass pull request by authorized person                     |`repositories.pullrequests.bypass`|
 | Update repository language                                                                                           | Change languages analyzed in repository                      |`repositories.settings.language.update`|
 | Update branch                                                                                                        | Enable or Disable branch for analyse                         |`repositories.branches.update`|
+| [Set default branch](../repositories-configure/managing-branches.md) | Default branch of the repository changed | `repositories.branches.setdefault` |
 | Update analysis settings                                                                                             | Update analysis settings                                     |`repositories.settings.analysis.update`|
 | Reanalyze commit                                                                                                     | Reanalyze commit or pull request                             |`repositories.reanalyzecommit`|
 | Synchronize repository with provider                                                                                 | Synchronize repository with provider                         |`repositories.settings.provider.sync`|
