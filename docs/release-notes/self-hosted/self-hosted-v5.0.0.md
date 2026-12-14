@@ -16,7 +16,7 @@ These release notes are for [Codacy Self-hosted v5.0.0](https://github.com/codac
 
 Follow the steps below to upgrade to Codacy Self-hosted v5.0.0:
 
-1.  [Check the release notes](../index.md#self-hosted) for all Codacy Self-hosted versions between your current version and the most recent version for breaking changes and follow the instructions provided <span class="skip-vale">carefully</span>.
+1.  [Check the release notes](index.md) for all Codacy Self-hosted versions between your current version and the most recent version for breaking changes and follow the instructions provided <span class="skip-vale">carefully</span>.
 
     !!! warning
         **This version drops the support for legacy manual organizations.** Please be sure to [review the breaking changes](#breaking-changes) introduced in this version before upgrading.

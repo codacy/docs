@@ -147,3 +147,4 @@ VSCode
 webserver
 Xcode
 endset
+github\.com/codacy/codacy-tools
