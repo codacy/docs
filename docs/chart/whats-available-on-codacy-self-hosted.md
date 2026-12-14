@@ -41,7 +41,7 @@ These features aren't available on Codacy Self-hosted:
 -   **Organizations:** [gate policies](../organizations/using-gate-policies.md), [segments](../organizations/segments.md), [audit logs](../organizations/audit-logs-for-organizations.md), [Issues metrics](../organizations/reporting/issues-metrics.md), [Codacy usage](../organizations/reporting/codacy-usage.md), organization-level [Jira](../organizations/integrations/jira-integration.md), [Slack](../organizations/integrations/slack-integration.md), and [webhooks](../organizations/integrations/webhooks.md), and [default Git provider settings](../organizations/integrations/default-git-provider-integration-settings.md)
 -   **Your account:** [user session management](../account/user-session-management.md)
 -   **Enterprise Cloud:** [GitHub Enterprise Cloud](../enterprise-cloud/github-enterprise-cloud.md)
--   **Tools:** Trivy, Opengrep, Lizard, Ruff, Biome, SQLFluff, and jscpd. The [supported languages and tools](../getting-started/supported-languages-and-tools.md) page lists every tool on Codacy Cloud. To check the tools and tool versions your Codacy Self-hosted version ships, see its [release note](../release-notes/index.md#self-hosted).
+-   **Tools:** Trivy, Opengrep, Lizard, Ruff, Biome, SQLFluff, and jscpd. The [supported languages and tools](../getting-started/supported-languages-and-tools.md) page lists every tool on Codacy Cloud. To check the tools and tool versions your Codacy Self-hosted version ships, see its [release note](../release-notes/self-hosted/index.md).
 
 ## See also
 

@@ -14,7 +14,7 @@ These release notes are for [Codacy Self-hosted v17.0.0](https://github.com/coda
 
 Follow the steps below to upgrade to Codacy Self-hosted v17.0.0:
 
-1.  Check the [release notes for all Codacy Self-hosted versions](../index.md#self-hosted) **between your current version and the most recent version** for breaking changes and follow the instructions provided <span class="skip-vale">carefully</span>.
+1.  Check the [release notes for all Codacy Self-hosted versions](index.md) **between your current version and the most recent version** for breaking changes and follow the instructions provided <span class="skip-vale">carefully</span>.
 
 1.  Follow the instructions to [upgrade your Codacy Self-hosted instance](../../chart/maintenance/upgrade.md).
 

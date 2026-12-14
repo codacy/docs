@@ -53,6 +53,7 @@ extra_css:
     - "stylesheets/navigation.css"
     - "stylesheets/content.css"
     - "stylesheets/home.css"
+    - "stylesheets/release-notes.css"
     - "stylesheets/footer.css"
     - "stylesheets/layout.css"
     - "stylesheets/responsive.css"
@@ -64,6 +65,8 @@ hooks:
     - "theme/hooks/image_metadata.py"
     # Rank Self-hosted pages (docs/chart/) below Cloud pages in search results.
     - "theme/hooks/search_boost.py"
+    # Give release notes pages their own left rail and newer/older links.
+    - "theme/hooks/release_notes.py"
 
 # Extra variables
 # https://github.com/rosscdh/mkdocs-markdownextradata-plugin
@@ -126,6 +129,8 @@ markdown_extensions:
     # Add attributes to the generated HTML elements, such as explicit ids for section titles
     # https://python-markdown.github.io/extensions/attr_list/
     - attr_list
+    # Allow Markdown inside HTML blocks, used by the release notes feed
+    - md_in_html
     # Allow collapsible sections without introducing custom JavaScript
     - pymdownx.details
     # Render [^id] / [^id]: as numbered, back-linkable footnotes instead of
@@ -167,6 +172,7 @@ plugins:
           exclude:
               - release-notes/cloud/*
               - release-notes/self-hosted/*
+              - release-notes/page/*
     # Include the last modified date at the bottom of each page
     # https://github.com/timvink/mkdocs-git-revision-date-localized-plugin
     - git-revision-date-localized
@@ -188,7 +194,8 @@ plugins:
     # https://github.com/Guts/mkdocs-rss-plugin
     - rss:
           image: "https://docs.codacy.com/assets/images/codacy-logo.png"
-          match_path: 'release-notes\/.*'
+          # Notes only: not the generated listing pages (release-notes/page/, <channel>/index, <channel>/page/)
+          match_path: 'release-notes\/(?!page\/|cloud\/index|cloud\/page\/|self-hosted\/index|self-hosted\/page\/).*'
     # Generate redirects for moved or deleted pages
     # https://github.com/datarobot/mkdocs-redirects
     - redirects:
