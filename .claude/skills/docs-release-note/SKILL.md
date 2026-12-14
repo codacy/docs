@@ -208,7 +208,7 @@ vale docs/release-notes/cloud/<file>.md
 -   Confirm the `nav:` entry is newest first and under the right year.
 -   Confirm the note is the first entry on `release-notes/` and `release-notes/cloud/` in the built site, and that the screenshot renders on the note and in its feed entry.
 -   Read every item once more against its go-live date and the window.
--   Vale flags the `github.com/codacy` URLs in the front matter on every note with tool versions, and the spaced en dash in the title, which is the convention for release-note titles. Leave those. In CI, Vale only comments on added lines and never fails the build, so read its comments on the PR.
+-   Vale accepts the codacy-tools URLs in the front matter (they're in the `Codacy` vocabulary) and the spaced en dash before the date in the title (`.vale.ini`), so a clean note has no Vale findings. In CI, Vale only comments on added lines and never fails the build, so read its comments on the PR.
 
 ## Unattended run
 
