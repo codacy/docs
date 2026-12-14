@@ -28,7 +28,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-14 09:53:11">
+    <meta http-equiv="last-modified" content="2026-12-14 14:58:31">
   
 
     
@@ -5472,6 +5472,27 @@
   
   
   
+    <li class="md-nav__item"><a href="../../cloud-2026-12-14/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ignore files from more places and ignore rules in auto-configuration
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
     <li class="md-nav__item"><a href="../../cloud-2026-11/" class="md-nav__link">
   
   
@@ -9905,6 +9926,22 @@
     
       <article class="rn-entry" data-channel="cloud">
         <div class="rn-entry__meta">
+          <time>June 2022</time>
+          <span class="rn-entry__channel rn-entry__channel--cloud">Cloud</span>
+          <span class="rn-entry__kind">Monthly release</span>
+        </div>
+        <div class="rn-entry__body">
+          <h2 class="rn-entry__title"><a href="../../cloud-2022-06/">Cloud June 2022</a></h2>
+          <ul>
+<li>Codacy now supports using <a href="https://docs.gitlab.com/ee/integration/oauth_provider.html#expiring-access-tokens">expiring access tokens</a> to integrate with GitLab. Users affected by issues connecting to GitLab should re-login on the Codacy UI <strong>using their GitLab accounts</strong>, or <a href="../../../../getting-started/which-permissions-does-codacy-need-from-my-account/#revoking-access-to-integrations">revoke the GitLab integration on Codacy</a> if the issues persist. (CY-6117)</li>
+<li><a href="../../../../account/emails/#managing-your-email-notifications">Pull request notification emails</a> now display the diff coverage metric. (CY-5700)</li>
+</ul>
+          <p class="rn-entry__more"><a href="../../cloud-2022-06/">6 more updates in Cloud June 2022 →</a></p>
+        </div>
+      </article>
+    
+      <article class="rn-entry" data-channel="cloud">
+        <div class="rn-entry__meta">
           <time>May 2022</time>
           <span class="rn-entry__channel rn-entry__channel--cloud">Cloud</span>
           <span class="rn-entry__kind">Monthly release</span>
@@ -10096,33 +10133,6 @@
 </li>
 </ul>
           <p class="rn-entry__more"><a href="../../cloud-2021-11/">5 more updates in Cloud November 2021 →</a></p>
-        </div>
-      </article>
-    
-      <article class="rn-entry" data-channel="cloud">
-        <div class="rn-entry__meta">
-          <time>November 2, 2021</time>
-          <span class="rn-entry__channel rn-entry__channel--cloud">Cloud</span>
-          <span class="rn-entry__kind">Announcement</span>
-        </div>
-        <div class="rn-entry__body">
-          <h2 class="rn-entry__title"><a href="../../cloud-2021-11-02-legacy-organizations/">End of support for legacy manual organizations November 2, 2021</a></h2>
-          <p>On November 2, 2021, as part of our efforts to improve Codacy Cloud and allow all our customers to benefit from a more seamless experience, we’re removing the support for legacy manual organizations. As part of this process, we'll automatically migrate your legacy organization to a new <a href="../../../../organizations/what-are-organizations/">synced organization</a>.</p>
-<p>To make sure that Codacy will continue to analyze your repositories <strong>please perform the following steps before November 2, 2021</strong>:</p>
-<ol>
-<li>
-<p><strong>If you're using GitHub</strong> you must <a href="https://github.com/apps/codacy-production/installations/new">install the Codacy GitHub App</a> on the GitHub organizations that contain your repositories so that Codacy has the <a href="../../../../getting-started/which-permissions-does-codacy-need-from-my-account/">necessary permissions</a> to analyze your code.</p>
-</li>
-<li>
-<p>Make sure that your Git provider organization owners belong to the <strong>Administrators</strong> team of your legacy organization on Codacy.</p>
-</li>
-</ol>
-<p>If you already have any synced organizations on Codacy, the migration process won't overwrite any data on those synced organizations, nor copy any repositories that you have in your legacy organization.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>After the migration process ends on December 2, 2021, we'll delete any existing legacy organizations that we couldn't migrate.</p>
-</div>
-          <p class="rn-entry__more"><a href="../../cloud-2021-11-02-legacy-organizations/">Read the full announcement →</a></p>
         </div>
       </article>
     
