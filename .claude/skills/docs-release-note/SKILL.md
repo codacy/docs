@@ -73,28 +73,17 @@ Teams don't close projects as soon as the work ships. Odin leaves finished proje
 ### Deciding whether it shipped in the window
 
 -   **It counts from when users could use it**, not from when it merged. In Linear, that's the move to **Done**, whichever came first once the code reached production. A CLI or extension counts from its publish date on npm or the marketplace.
--   **Behind a feature flag that's off for customers?** It hasn't shipped. It goes in the roundup in which the flag is turned on. See "Checking feature flags" below.
+-   **Behind a feature flag that's off for customers?** It hasn't shipped. It goes in the roundup in which the flag is turned on. See "Feature flags" below.
 -   **Went live after the window ends?** It belongs to the next roundup, even if the Linear issue closed inside the window. Check CLI and extension release dates especially: they're easy to pull forward by mistake.
 -   **Went live in an earlier window but isn't in any note?** Include it, and say so in the handoff. Check the previous roundup first, so it isn't there twice.
 -   **Not sure?** Look for a second source: a Slack announcement, a docs PR, a release tag. If you still can't tell, keep the item with `<!-- TODO: verify go-live date -->` and list it in the handoff. Don't guess.
 
-### Checking feature flags
+### Feature flags
 
-Check every feature and improvement for a flag before you include it. A Done issue and a merged pull request don't mean customers have it.
-
-**Web app flags live in LaunchDarkly** (project `default`, environment `production`). They're the only flags there: no backend service uses LaunchDarkly.
-
-1.  **Find the flag in the code.** Search `codacy-spa` for the component the change touched, or for `flags.` near it. Flag keys are camelCase in the code (`tempIgnoreRules`) and kebab-case in LaunchDarkly (`temp-ignore-rules`).
-2.  **Read the whole flag in production**, not the flag list. The list's `on: true` only means targeting is enabled. What customers get is the default rule (the fallthrough) plus any enabled rules. A flag that serves `true` only to named Codacy staff or to Codacy's own organizations is off for customers.
-3.  **Off for customers:** leave the change out, and give one line under "How the run decided" with the flag key and what it serves.
-4.  **On for everyone:** it counts from when the default rule changed to `true`, not from the issue's Done date. Read the change history if the dates differ.
-
-**Backend flags aren't in LaunchDarkly.** A service gates new work with a config value, an organization allowlist or a plan check, and you can't read those. Use Linear instead: look for an open issue to turn it on, enable it or roll it out, in the feature's project and in any project its work depends on. For example, "Check the stack setup on dev and turn it on in production".
+A Done issue and a merged pull request don't mean customers have it: some work ships behind a feature flag, and the run can't read flags. Use Linear instead. Look for an open issue to turn the change on, enable it or roll it out, in the feature's project and in any project its work depends on, for example "Check the stack setup on dev and turn it on in production".
 
 -   **An open rollout issue:** leave the change out, and say in the handoff: "Include <change> once <issue> is Done."
--   **A flag named in the issue or pull request but no rollout issue:** include the change, and add the "Confirm <change> is on in production" box.
-
-**No LaunchDarkly access?** Treat web app flags like backend ones, and say in the handoff that LaunchDarkly couldn't be read.
+-   **No rollout issue:** include the change. The reviewer checks flags for the whole note (see [The draft pull request](#the-draft-pull-request)).
 
 **Never make a change you're unsure of a main feature.** The title and the image stay with that version of the page.
 
@@ -227,8 +216,7 @@ The roundup can run with no one watching, for example as a scheduled cloud task 
 | Access | For |
 |---|---|
 | Linear connector, read only | Issues, projects, state history |
-| GitHub token that reads Codacy's private repositories | Go-live evidence: merged PRs, release tags, where feature flags are checked |
-| LaunchDarkly connector, read only | Whether a web app flag is on for customers. Without it, the checklist asks a person to confirm |
+| GitHub token that reads Codacy's private repositories | Go-live evidence: merged PRs, release tags |
 | GitHub write access to `codacy/docs` | Pushing a branch and opening the draft pull request |
 | npm and the public Codacy API, no auth | CLI releases and tool versions |
 | `mkdocs` (from `requirements.txt`) and Vale installed | Section 6 |
@@ -244,7 +232,7 @@ Name the branch `release-notes/cloud-YYYY-MM-DD` and title the pull request "Rel
 -   Work that hasn't shipped or that you held back: its project, issue titles or issue IDs.
 -   Feature flag keys and who they serve.
 -   Internal project names, codenames, team processes, services and private repositories.
--   Customers, people's names and email addresses, and links to Linear, Slack or LaunchDarkly.
+-   Customers, people's names and email addresses, and links to Linear or Slack.
 
 Keep the description under 25 lines:
 
@@ -254,7 +242,7 @@ Keep the description under 25 lines:
 ## Before merging
 
 - [ ] Required: image of <main feature>, replacing its TODO marker. Ask Claude Code to make it with `.claude/skills/docs-release-note/screenshot.md`: it rebuilds the screen from codacy-acme, Codacy's test organization, so it shows no customer data. Save it as `docs/release-notes/images/<YYYY-MM-DD>-<slug>.png`, with alt text that says what it shows.
-- [ ] Confirm <change> is on for customers in production.
+- [ ] Check that everything in this note is on for customers: some features ship behind feature flags.
 - [ ] Confirm go-live date of <change>: <what's unclear>.
 - [ ] Confirm `Codacy_tools_version_new` (<tag>) reached production by <window's last day>.
 - [ ] Review and merge.
@@ -269,7 +257,7 @@ Keep the description under 25 lines:
 Checks: <checks that ran>. Not run: <checks that couldn't run>.
 ```
 
-Leave out a box that doesn't apply. The screenshot box is always there, marked required. Issue IDs go in the Sources table only for items on the page.
+Leave out a box that doesn't apply. The screenshot and feature flag boxes are always there. Keep the flag box general: don't list which changes might be behind a flag. Issue IDs go in the Sources table only for items on the page.
 
 ## Handoff
 
@@ -277,7 +265,7 @@ The handoff is private. In an unattended run it's the run's final reply, which o
 
 -   The window, and the pull request link.
 -   The go-live date of each item on the page, with its source. Reviewers check dates more than prose.
--   **How the run decided**: every judgement call, one line each with its reason, so the reviewer can overturn it. That covers what you held back for an unfinished project or a feature flag (with the open issues or the flag), what you pulled in from an earlier window, what you left for the next one, what you merged into one bullet, the order of the features, and each item you weren't sure was user-visible. Group the internal items you dropped (refactors, infrastructure, dependency bumps) into one line per kind, not one per ticket.
+-   **How the run decided**: every judgement call, one line each with its reason, so the reviewer can overturn it. That covers what you held back for an unfinished project or a rollout (with the open issues), what you pulled in from an earlier window, what you left for the next one, what you merged into one bullet, the order of the features, and each item you weren't sure was user-visible. Group the internal items you dropped (refactors, infrastructure, dependency bumps) into one line per kind, not one per ticket.
 -   **In Linear**: projects to close because all their issues are Done, and changes to include once their rollout issue is Done.
 -   Every `TODO` marker, which sources and checks failed, and what they would have checked.
 
