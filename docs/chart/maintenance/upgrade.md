@@ -48,6 +48,14 @@ To upgrade Codacy Self-hosted to the latest stable version:
         -   The old broker's volume, `data-codacy-rabbitmq-ha-0`, stays. Delete it once Codacy works on the new version.
         -   If your values set `rabbitmq-ha.replicaCount` above 1 or set `rabbitmq-ha.image`, the upgrade stops with a message that names the value: remove it and run the upgrade again.
 
+    !!! note "Upgrading from v17: 64-bit ids"
+        Before the upgrade changes anything, it widens 12 id columns in the `analysis` database from 32-bit to 64-bit, so their ids can't run out. Later upgrades find nothing left to do.
+
+        -   PostgreSQL rewrites each table while it widens it, and Codacy can't read or write that table until it's done. On large databases, plan for a longer maintenance window, and add `--timeout 30m` to the `helm upgrade` command: the default of 5 minutes may not be enough. In our tests, 30 million rows took under a minute. <!-- TODO: verify: timing on a managed PostgreSQL (SH-43); the 33 s figure is from a laptop with a local SSD. -->
+        -   Rewriting a table needs free disk space on the database server about the size of the table and its indexes.
+        -   `kubectl logs job/codacy-bigint-ids --namespace codacy` lists each column and how long it took. If a table stays in use for too long, the upgrade stops: run it again, and the job carries on from where it stopped. To upgrade without widening the columns, set `upgrade.bigintIds` to `false`.
+        -   If you restore Codacy's databases from a dump after the upgrade, run the same `helm upgrade` command again once the restore is done: the restored tables come back with 32-bit ids.
+
 1.  Update your Codacy command-line tools to the versions that Codacy Self-hosted v{{ self_hosted_latest.version }} works with:
 
     <!-- The lowercase "codacy" and "github" below are inside URLs that Vale reads as prose because of the template variable. -->
