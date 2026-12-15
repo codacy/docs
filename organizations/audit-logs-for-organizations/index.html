@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-25 14:36:37">
+    <meta http-equiv="last-modified" content="2026-12-15 09:50:52">
   
 
     
@@ -10265,6 +10265,11 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 <td><code>organizations.codingstandards.tools.update</code></td>
 </tr>
 <tr>
+<td>Update code patterns of a tool in coding standard in bulk</td>
+<td>Code patterns of a coding standard's tool enabled or disabled in bulk. The details hold the request <code>body</code> and the <code>query</code> filters that selected the code patterns</td>
+<td><code>organizations.codingstandards.tools.bulk.update</code></td>
+</tr>
+<tr>
 <td>Apply coding standard to repositories</td>
 <td>Coding standard applied to a list of repositories</td>
 <td><code>organizations.codingstandards.repositories</code></td>
@@ -10327,6 +10332,16 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 </thead>
 <tbody>
 <tr>
+<td><a href="../managing-repositories/#adding-a-repository">Add repository</a></td>
+<td>Repository added to Codacy</td>
+<td><code>repositories.create</code></td>
+</tr>
+<tr>
+<td><a href="../../repositories-configure/removing-your-repository/">Remove repository</a></td>
+<td>Repository removed from Codacy</td>
+<td><code>repositories.delete</code></td>
+</tr>
+<tr>
 <td>Create new <a href="../../repositories-configure/integrations/post-commit-hooks/">post-commit hook</a></td>
 <td>New repository hook created</td>
 <td><code>repositories.integrations.postcommithook</code></td>
@@ -10367,6 +10382,16 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 <td><code>repositories.issues.update</code></td>
 </tr>
 <tr>
+<td>Ignore issues in bulk</td>
+<td>A list of issues ignored at once</td>
+<td><code>repositories.issues.bulk.ignore</code></td>
+</tr>
+<tr>
+<td><a href="../../repositories/issues/#managing-system-detected-false-positives">Ignore false positive</a></td>
+<td>Issue that Codacy detected as a false positive ignored</td>
+<td><code>repositories.issues.falsepositive.ignore</code></td>
+</tr>
+<tr>
 <td>Update tool</td>
 <td>Tool or code pattern settings updated, for example enabling a tool or a single code pattern</td>
 <td><code>repositories.tools.update</code></td>
@@ -10390,6 +10415,11 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 <td>Update branch</td>
 <td>Enable or Disable branch for analyse</td>
 <td><code>repositories.branches.update</code></td>
+</tr>
+<tr>
+<td><a href="../../repositories-configure/managing-branches/">Set default branch</a></td>
+<td>Default branch of the repository changed</td>
+<td><code>repositories.branches.setdefault</code></td>
 </tr>
 <tr>
 <td>Update analysis settings</td>
@@ -10437,7 +10467,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>GET<span class="w"> </span
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-25 14:36:37"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 25, 2026 14:36:37 UTC">November 25, 2026</span></time>
+    <time datetime="2026-12-15 09:50:52"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 15, 2026 09:50:52 UTC">December 15, 2026</span></time>
   </aside>
 
 
