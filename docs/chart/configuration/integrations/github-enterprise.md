@@ -23,6 +23,7 @@ Follow the instructions below to set up the Codacy Self-hosted integration with 
       isPrivateMode: "true" # Status of private mode on your GitHub Enterprise instance
       clientId: "" # GitHub App Client ID
       clientSecret: "" # GitHub App Client secret
+      webhookSecret: "" # Webhook secret, the same value as in the GitHub App
       app:
         name: "codacy" # GitHub App name
         id: "1234" # GitHub App ID

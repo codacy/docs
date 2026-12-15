@@ -18,6 +18,7 @@ Follow the instructions below to set up the Codacy Self-hosted integration with 
       login: "true" # Show login button for GitHub Cloud
       clientId: "" # Client ID
       clientSecret: "" # Client secret
+      webhookSecret: "" # Webhook secret, the same value as in the GitHub App
       app:
         name: "codacy" # GitHub App name
         id: "1234" # App ID
