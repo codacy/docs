@@ -4,6 +4,7 @@ Coding standards enable the analysis of multiple repositories with the same tool
 
 This page covers the following topics:
 
+-   [The Security standard of new organizations](#security-standard)
 -   [Creating a coding standard](#creating)
 -   [Configuring a coding standard (guided setup)](#guided-setup)
 -   [Configuring a coding standard (advanced setup)](#advanced-settings)
@@ -13,6 +14,17 @@ This page covers the following topics:
 -   [Using a coding standard alongside tool configuration files](#using-with-tool-configuration)
 -   [Using a coding standard alongside repository-level customizations](#using-with-repository-configuration)
 -   [Using multiple coding standards](#using-multiple)
+
+## The Security standard of new organizations {: id="security-standard"}
+
+When you add a new organization from the **Organizations** page, Codacy creates a coding standard called **Security standard** and makes it a [default coding standard](#set-default), so it applies to every repository that you add. It enables only the patterns that find security problems with few false positives:
+
+-   **Trivy:** critical and high-severity vulnerabilities in your dependencies, malicious packages, and secrets.
+-   **Opengrep:** secret detection rules, such as API keys, tokens, and passwords. Generic rules that report many false positives are left out.
+
+Every other tool and pattern comes from the [repository setup](../repositories-configure/configuring-code-patterns.md#repository-setup), which picks them for each repository's stack.
+
+The Security standard is a regular coding standard: you can [edit](#editing) it, stop applying it to new repositories, or [delete](#deleting) it.
 
 ## Creating a coding standard {: id="creating"}
 
@@ -99,7 +111,7 @@ If you selected **Advanced setup** when [creating a new coding standard](#creati
 
 ## Defining default coding standards {: id="set-default"}
 
-For ease of management, you can define multiple default coding standards that automatically apply to new repositories. In the absence of default coding standards, Codacy applies global defaults to all new repositories.
+For ease of management, you can define multiple default coding standards that automatically apply to new repositories. Default coding standards apply on top of the tools and code patterns that the [repository setup](../repositories-configure/configuring-code-patterns.md#repository-setup) picks for each new repository's stack. If the setup doesn't run for a repository, Codacy uses its global defaults: Codacy's default tools and code patterns.
 
 !!! note
     When Codacy introduces new tools, those are automatically added to the global Codacy defaults but need to be manually added to a default coding standard.

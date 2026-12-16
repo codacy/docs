@@ -27,6 +27,7 @@ To get started, head to [<span class="skip-vale">codacy.com</span>](https://www.
 1.  [Signing up](#signing-up)
 1.  [Choosing an organization](#choosing-organization)
 1.  [Adding repositories](#adding-repositories)
+1.  [Setting up pull request feedback](#pull-request-feedback)
 
 ## 1. Signing up {: id="signing-up"}
 
@@ -38,23 +39,51 @@ Codacy will request access to your Git provider during the authorization flow. [
 
 Now, you'll need to add or join the organizations that contain your repositories. The organization with the same name as your Git provider username contains your personal repositories. Read more about [organizations on Codacy](../organizations/what-are-organizations.md).
 
-To start adding your repositories, select one of the organizations.
+Click **Add** next to an organization to add it to Codacy. On GitHub, if you install the Codacy GitHub app on an organization, Codacy adds the organization when the installation finishes.
 
 !!! note
     If you can't see the organization you're looking for, [follow these troubleshooting instructions](../faq/troubleshooting/why-cant-i-see-my-organization.md).
 
 ![Choosing an organization](../organizations/images/organization-add.png)  
 
+When you add an organization, Codacy opens its onboarding, which has two steps: adding repositories and setting up pull request feedback. Only [organization admins](../organizations/roles-and-permissions-for-organizations.md#organization-admin) see the onboarding.
+
 ## 3. Adding repositories {: id="adding-repositories"}
 
-Next, add the repositories that you wish to analyze. Codacy begins an initial analysis as soon as you add a repository and sets everything up to ensure your next commits on that repository are analyzed.
+Select the repositories that you wish to analyze and click **Continue**. Codacy adds them when you finish the [next step](#pull-request-feedback).
+
+During onboarding, you can add up to 10 repositories: 5 private and 5 public. Private repositories that are already on Codacy count toward the private limit. When you reach a limit, you can't select more repositories of that type. After onboarding, you can [add more repositories](../organizations/managing-repositories.md#adding-a-repository).
+
+Codacy sets up each repository before its first analysis. The setup picks the [tools and code patterns for the repository's stack](../repositories-configure/configuring-code-patterns.md#repository-setup), so the first analysis already shows issues worth fixing. Organizations that you add with **Add** also start with the [Security standard](../organizations/using-coding-standards.md#security-standard).
+
+If a repository is missing from the list, check that Codacy can access it:
+
+-   **GitHub:** the Codacy GitHub app must have access to the repository. Click **Check access** to review the repositories that the app can access.
+-   **GitLab:** your GitLab account must have access to the repository. Click **Check access** to open the members of the group.
+-   **Bitbucket:** your Bitbucket account must have access to the repository in the workspace. Click **Check your workspace access**.
 
 !!! note
     You can only add repositories on Codacy if you have the [necessary permissions on your Git provider](../organizations/roles-and-permissions-for-organizations.md).
 
-![Adding repositories](../organizations/images/repositories-add.png)
+<!-- TODO: add a current screenshot of the Add repositories step, with the repository limit message -->
 
-Click the repository name to navigate to the repository dashboard and see the [code quality overview of your repository](../repositories/repository-dashboard.md) as soon as the initial analysis is complete:
+## 4. Setting up pull request feedback {: id="pull-request-feedback"}
+
+Choose how Codacy shows up on your pull requests, or merge requests on GitLab:
+
+-   **Status checks:** a Codacy check on every pull request, based on your [quality gates](../organizations/using-gate-policies.md). GitHub shows it under **Checks**, GitLab under **Pipeline**, and Bitbucket under **Builds**.
+-   **Issue annotations:** comments on the changed lines of the pull request, one per issue. Annotations need status checks on.
+
+On GitHub, you can also turn on:
+
+-   **Pull request summary:** one comment on each pull request with Codacy's results and an AI review.
+-   **AI reviewer:** reviews the first version of each pull request. The AI reviewer needs the pull request summary on. See the [plans that include the AI Reviewer](../codacy-ai/codacy-ai.md).
+
+The options start turned on, except the AI reviewer if your plan doesn't include it. Click **Finish setup**. Codacy adds your repositories, saves these options as your organization's [default Git provider integration settings](../organizations/integrations/default-git-provider-integration-settings.md), and opens your organization overview while the first analysis runs. You can change the options later on your organization **Integrations** page.
+
+<!-- TODO: add a current screenshot of the Pull request feedback step -->
+
+When the first analysis is complete, click a repository name to see the [code quality overview of your repository](../repositories/repository-dashboard.md):
 
 ![Repository dashboard](../repositories/images/repository-dashboard.png)
 
@@ -62,4 +91,4 @@ Click the repository name to navigate to the repository dashboard and see the [c
 
 ## Next steps
 
-The first analysis is based on default tool and pattern configurations. It's now important that you configure your repository to integrate code analysis seamlessly into your existing pipeline. See how to [configure your repository to match the use cases of your team](configuring-your-repository.md).
+The first analysis uses the tools and code patterns that the repository setup picked for your stack. To adapt the analysis to the use cases of your team, see how to [configure your repository](configuring-your-repository.md).

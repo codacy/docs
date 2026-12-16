@@ -6,14 +6,29 @@ description: Configure the static analysis tools and code patterns that Codacy u
 
 {% include-markdown "../assets/includes/admin-access-control-info.md" %}
 
-By default, Codacy analyzes your repositories using a subset of the supported analysis tools and code patterns. These defaults are based on current best practices and community feedback, and you can adapt them to your needs as follows:
+When you add a repository, Codacy [picks the tools and code patterns for its stack](#repository-setup) before the first analysis. You can adapt them to your needs as follows:
 
+-   [Tools and code patterns from the repository setup](#repository-setup)
 -   [Configuring tools and code patterns using the Codacy UI](#configuring-tools-and-code-patterns-using-the-codacy-ui)
 -   [Auto-configuring your repository](#auto-configuring-your-repository)
 -   [Discover code patterns across all tools](#discover-code-patterns-across-all-tools)
 -   [Customizing applied coding standards](#using-your-own-tool-configuration-files)
 -   [Customizing patterns when following coding standards](#customizing-patterns-following-standards)
 -   [Using tool configuration files](#using-your-own-tool-configuration-files)
+
+## Tools and code patterns from the repository setup {: id="repository-setup"}
+
+When you add a repository, Codacy sets it up before the first analysis. The setup detects the languages, frameworks, and libraries in the repository and configures the repository for them, so the first analysis already uses tools and code patterns that fit your stack:
+
+-   It enables the tools that analyze the languages it finds, with Codacy's default code patterns for those languages. Framework-specific patterns are enabled only when the repository depends on the framework. Minor patterns are left out, except Security and Error Prone ones, and so are Medium patterns in the Best Practice, Code Style, Complexity, Documentation, and Unused Code categories.
+-   It disables the other enabled tools that it didn't pick. If the setup can't detect the stack or a tool fails to apply, it doesn't disable any tools.
+-   If a tool has its own [configuration file](#using-your-own-tool-configuration-files) in the repository, the tool uses that file.
+-   It doesn't disable tools that follow a [coding standard](../organizations/using-coding-standards.md) or patterns that a coding standard enables.
+-   It adds [ignore rules](ignoring-files.md#repository-setup) for generated code, vendored code, and build output, unless the repository has a [Codacy configuration file](codacy-configuration-file.md).
+
+Codacy doesn't set up repositories that have **Run analysis on your build server** enabled to [run client-side tools](local-analysis/client-side-tools.md).
+
+The setup uses the same stack detection as [`init --auto`](../codacy-analysis-cli/index.md#if-your-repository-isnt-on-codacy) in the Codacy Analysis CLI. After the setup, you can change the tools and code patterns as described on this page.
 
 ## Configuring tools and code patterns using the Codacy UI
 
