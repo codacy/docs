@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-11 13:44:57">
+    <meta http-equiv="last-modified" content="2026-12-16 12:16:12">
   
 
     
@@ -912,6 +912,15 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools and code patterns from the repository setup
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#configuring-tools-and-code-patterns-using-the-codacy-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9989,6 +9998,15 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#repository-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools and code patterns from the repository setup
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#configuring-tools-and-code-patterns-using-the-codacy-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10111,8 +10129,9 @@
 <div class="admonition info">
 <p class="admonition-title">Organization admins can <a href="../../organizations/roles-and-permissions-for-organizations/#change-analysis-configuration">manage access to this feature</a></p>
 </div>
-<p>By default, Codacy analyzes your repositories using a subset of the supported analysis tools and code patterns. These defaults are based on current best practices and community feedback, and you can adapt them to your needs as follows:</p>
+<p>When you add a repository, Codacy <a href="#repository-setup">picks the tools and code patterns for its stack</a> before the first analysis. You can adapt them to your needs as follows:</p>
 <ul>
+<li><a href="#repository-setup">Tools and code patterns from the repository setup</a></li>
 <li><a href="#configuring-tools-and-code-patterns-using-the-codacy-ui">Configuring tools and code patterns using the Codacy UI</a></li>
 <li><a href="#auto-configuring-your-repository">Auto-configuring your repository</a></li>
 <li><a href="#discover-code-patterns-across-all-tools">Discover code patterns across all tools</a></li>
@@ -10120,6 +10139,17 @@
 <li><a href="#customizing-patterns-following-standards">Customizing patterns when following coding standards</a></li>
 <li><a href="#using-your-own-tool-configuration-files">Using tool configuration files</a></li>
 </ul>
+<h2 id="repository-setup">Tools and code patterns from the repository setup<a class="headerlink" href="#repository-setup" title="Permanent link">#</a></h2>
+<p>When you add a repository, Codacy sets it up before the first analysis. The setup detects the languages, frameworks, and libraries in the repository and configures the repository for them, so the first analysis already uses tools and code patterns that fit your stack:</p>
+<ul>
+<li>It enables the tools that analyze the languages it finds, with Codacy's default code patterns for those languages. Framework-specific patterns are enabled only when the repository depends on the framework. Minor patterns are left out, except Security and Error Prone ones, and so are Medium patterns in the Best Practice, Code Style, Complexity, Documentation, and Unused Code categories.</li>
+<li>It disables the other enabled tools that it didn't pick. If the setup can't detect the stack or a tool fails to apply, it doesn't disable any tools.</li>
+<li>If a tool has its own <a href="#using-your-own-tool-configuration-files">configuration file</a> in the repository, the tool uses that file.</li>
+<li>It doesn't disable tools that follow a <a href="../../organizations/using-coding-standards/">coding standard</a> or patterns that a coding standard enables.</li>
+<li>It adds <a href="../ignoring-files/#repository-setup">ignore rules</a> for generated code, vendored code, and build output, unless the repository has a <a href="../codacy-configuration-file/">Codacy configuration file</a>.</li>
+</ul>
+<p>Codacy doesn't set up repositories that have <strong>Run analysis on your build server</strong> enabled to <a href="../local-analysis/client-side-tools/">run client-side tools</a>.</p>
+<p>The setup uses the same stack detection as <a href="../../codacy-analysis-cli/#if-your-repository-isnt-on-codacy"><code>init --auto</code></a> in the Codacy Analysis CLI. After the setup, you can change the tools and code patterns as described on this page.</p>
 <h2 id="configuring-tools-and-code-patterns-using-the-codacy-ui">Configuring tools and code patterns using the Codacy UI<a class="headerlink" href="#configuring-tools-and-code-patterns-using-the-codacy-ui" title="Permanent link">#</a></h2>
 <p>To configure the tools and code patterns for a repository using the Codacy UI:</p>
 <ol>
@@ -10508,7 +10538,7 @@ You can add extra tools and patterns, if these are not enabled by any applied co
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-11 13:44:57"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 11, 2026 13:44:57 UTC">December 11, 2026</span></time>
+    <time datetime="2026-12-16 12:16:12"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 12:16:12 UTC">December 16, 2026</span></time>
   </aside>
 
 

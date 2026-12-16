@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-06-08 14:18:11">
+    <meta http-equiv="last-modified" content="2026-12-16 12:16:12">
   
 
     
@@ -1804,6 +1804,15 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#security-standard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Security standard of new organizations
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#creating" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10016,6 +10025,15 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#security-standard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Security standard of new organizations
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
   <a href="#creating" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10165,6 +10183,7 @@
 <p>Coding standards enable the analysis of multiple repositories with the same tool and code pattern configurations, ensuring consistent code quality across your organization. Multiple coding standards can be applied to the same repository. For example, you can use coding standards to ensure that a group of repositories follow the same security rules or coding conventions.</p>
 <p>This page covers the following topics:</p>
 <ul>
+<li><a href="#security-standard">The Security standard of new organizations</a></li>
 <li><a href="#creating">Creating a coding standard</a></li>
 <li><a href="#guided-setup">Configuring a coding standard (guided setup)</a></li>
 <li><a href="#advanced-settings">Configuring a coding standard (advanced setup)</a></li>
@@ -10175,6 +10194,14 @@
 <li><a href="#using-with-repository-configuration">Using a coding standard alongside repository-level customizations</a></li>
 <li><a href="#using-multiple">Using multiple coding standards</a></li>
 </ul>
+<h2 id="security-standard">The Security standard of new organizations<a class="headerlink" href="#security-standard" title="Permanent link">#</a></h2>
+<p>When you add a new organization from the <strong>Organizations</strong> page, Codacy creates a coding standard called <strong>Security standard</strong> and makes it a <a href="#set-default">default coding standard</a>, so it applies to every repository that you add. It enables only the patterns that find security problems with few false positives:</p>
+<ul>
+<li><strong>Trivy:</strong> critical and high-severity vulnerabilities in your dependencies, malicious packages, and secrets.</li>
+<li><strong>Opengrep:</strong> secret detection rules, such as API keys, tokens, and passwords. Generic rules that report many false positives are left out.</li>
+</ul>
+<p>Every other tool and pattern comes from the <a href="../../repositories-configure/configuring-code-patterns/#repository-setup">repository setup</a>, which picks them for each repository's stack.</p>
+<p>The Security standard is a regular coding standard: you can <a href="#editing">edit</a> it, stop applying it to new repositories, or <a href="#deleting">delete</a> it.</p>
 <h2 id="creating">Creating a coding standard<a class="headerlink" href="#creating" title="Permanent link">#</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -10278,7 +10305,7 @@
 </li>
 </ol>
 <h2 id="set-default">Defining default coding standards<a class="headerlink" href="#set-default" title="Permanent link">#</a></h2>
-<p>For ease of management, you can define multiple default coding standards that automatically apply to new repositories. In the absence of default coding standards, Codacy applies global defaults to all new repositories.</p>
+<p>For ease of management, you can define multiple default coding standards that automatically apply to new repositories. Default coding standards apply on top of the tools and code patterns that the <a href="../../repositories-configure/configuring-code-patterns/#repository-setup">repository setup</a> picks for each new repository's stack. If the setup doesn't run for a repository, Codacy uses its global defaults: Codacy's default tools and code patterns.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When Codacy introduces new tools, those are automatically added to the global Codacy defaults but need to be manually added to a default coding standard.</p>
@@ -10384,7 +10411,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-06-08 14:18:11"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="June 8, 2026 14:18:11 UTC">June 8, 2026</span></time>
+    <time datetime="2026-12-16 12:16:12"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 12:16:12 UTC">December 16, 2026</span></time>
   </aside>
 
 
