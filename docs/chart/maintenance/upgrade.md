@@ -41,6 +41,9 @@ To upgrade Codacy Self-hosted to the latest stable version:
                  --values codacy.yaml
     ```
 
+    !!! note "Changed settings restart only what uses them"
+        After the upgrade, Codacy restarts the components whose settings changed, and only those, so new values apply without restarting anything by hand. `kubectl logs job/codacy-settings-restart --namespace codacy` shows which components it restarted. To skip these restarts, set `upgrade.restartOnSettingsChange` to `false`.
+
     !!! note "Upgrading from v17: a new RabbitMQ"
         The upgrade replaces the bundled RabbitMQ 3.8 with RabbitMQ 4.2, which can't read the old broker's data, so the new broker starts empty on a volume of its own:
 
