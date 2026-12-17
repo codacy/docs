@@ -95,4 +95,4 @@ After these steps the k3s cluster is ready, with DNS, storage, and the NGINX Ing
 You can now follow the generic [Codacy installation instructions](../index.md#2-installing-codacy) but please note the following:
 
 -   You don't need an extra values file for k3s. k3s keeps the kubelet's files in the default folder and allows privileged pods.
--   If Codacy has the machine to itself with 12 to 16 GB of memory, you can also use the file `values-size-small.yaml`, which you'll find in the chart's folder. Add `--values chart/codacy/values-size-small.yaml` as the last line of the `helm upgrade` command. It sizes the components for one small node.
+-   Add the sizing profile for your team as the last line of the `helm upgrade` command, for example `--values chart/codacy/values-size-small.yaml` for 25 to 50 developers on a machine with 16 vCPUs and 48 GB. To evaluate Codacy on a machine with 12 to 16 GB, use `values-size-evaluation.yaml` instead. The profiles are in the chart's folder, and the [system requirements](../requirements.md#standard-cluster-provisioning) describe each one.
