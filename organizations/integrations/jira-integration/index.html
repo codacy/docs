@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-02 10:41:38">
+    <meta http-equiv="last-modified" content="2026-12-18 11:52:46">
   
 
     
@@ -10134,7 +10134,8 @@
 <li><strong>Create Jira ticket</strong> shows a tooltip that links to the Jira integration page.</li>
 </ul>
 <h3 id="reconnecting-jira">Reconnecting Jira<a class="headerlink" href="#reconnecting-jira" title="Permanent link">#</a></h3>
-<p>Reconnecting gives Codacy a new access token for the same Jira site. It keeps your settings, security items, and linked Jira tickets.</p>
+<p>Reconnecting gives Codacy a new access token for the same Jira site and makes you the connected Jira user. It keeps your settings, security items, and linked Jira tickets.</p>
+<p>You can also reconnect while Codacy still has access to Jira. For example, reconnect when the person who connected Jira leaves your organization.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p>Don't uninstall the Jira integration to fix lost access. Uninstalling deletes all associated open items. Installing again only imports open Jira issues labeled <strong>security</strong> and created up to 90 days before the new installation, as new items, so items from older Jira issues are lost.</p>
@@ -10142,7 +10143,7 @@
 <p>To reconnect Jira:</p>
 <ol>
 <li>
-<p>Open your organization <strong>Integrations</strong>, page <strong>Jira</strong>, and click <strong>Reconnect Jira</strong> to proceed to Atlassian's website. You can also click <strong>Reconnect Jira</strong> on the banner at the top of the organization pages.</p>
+<p>Open your organization <strong>Integrations</strong>, page <strong>Jira</strong>, and click <strong>Reconnect Jira</strong> to proceed to Atlassian's website. While Codacy has access to Jira, the button is in the <strong>Connection</strong> panel. After Codacy loses access, the button is in the banner at the top of the Jira page and of the other organization pages.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Only organization admins and managers can reconnect Jira. Other members see who to ask instead.</p>
@@ -10150,7 +10151,7 @@
 </li>
 <li>
 <p>On Atlassian's website, sign in with a Jira account that has admin permissions and access to the same Jira site, then authorize Codacy. To connect a different Jira site, uninstall the integration and install it again.</p>
-<p>If you authorize a different Jira site, Codacy shows the error <strong>We couldn't complete your request</strong> and doesn't reconnect Jira.</p>
+<p>If you authorize a different Jira site, Codacy shows the error <strong>Jira site does not match</strong> and doesn't reconnect Jira.</p>
 </li>
 <li>
 <p>Once successful, you're redirected back to Codacy and see the message <strong>Jira reconnected</strong>.</p>
@@ -10212,7 +10213,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-02 10:41:38"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 10:41:38 UTC">December 2, 2026</span></time>
+    <time datetime="2026-12-18 11:52:46"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 11:52:46 UTC">December 18, 2026</span></time>
   </aside>
 
 
