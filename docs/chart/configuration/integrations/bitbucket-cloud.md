@@ -69,16 +69,14 @@ After creating the OAuth consumer on Bitbucket Cloud, you must configure it on C
 3.  Apply the new configuration by performing a Helm upgrade. To do so execute the command [used to install Codacy](../../index.md#helm-upgrade):
 
     !!! important
-        **If you're using MicroK8s** you must use the file `values-microk8s.yaml` together with the file `values-production.yaml`.
-        
-        To do this, uncomment the last line before running the `helm upgrade` command below.
+        Use the same `--values` files that you installed Codacy with, in the same order. If the command for your version ends with a sizing profile, use the profile you installed with: without it, the upgrade goes back to the chart's default sizes. If it ends with a commented line for `values-microk8s.yaml`, uncomment that line only if you use MicroK8s.
 
     {% set command %}
     ```bash
     helm upgrade (...options used to install Codacy...) \
                  --version {version} \
                  --values values-production.yaml \
-                 # --values values-microk8s.yaml
+                 {sizing_values}
     ```
     {% endset %}
     {{ self_hosted_tabs(command, indent=4) }}

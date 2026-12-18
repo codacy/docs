@@ -70,9 +70,6 @@ If your Grafana has no dashboard sidecar, for example because it runs outside th
 
 If you don't run Prometheus and Grafana yet, install them with the [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) chart and the values file that Codacy provides. The values file already meets the [requirements for using your own Prometheus and Grafana](#using-your-own-prometheus-and-grafana).
 
-!!! important
-    **If you're using MicroK8s** run `alias kubectl=microk8s.kubectl`.
-
 <!-- TODO: verify: kube-prometheus-stack 39.9.0 (Grafana 9.0.5) and the Prometheus Operator 0.58.0 resources are the versions this page has always used, and the ones the vNext preview was tested with on the DigitalOcean development cluster. Decide whether to move to current versions before the release, and test the install again if so. -->
 
 1.  <span id="1-install-custom-resources">Add the custom resources that the monitoring bundle needs to your cluster:</span>
@@ -131,7 +128,7 @@ If you don't run Prometheus and Grafana yet, install them with the [kube-prometh
 
     `kamon` makes Codacy's services serve their metrics, `serviceMonitor` adds the ServiceMonitors for Prometheus, and `grafana` adds the dashboards.
 
-1.  Apply it with a Helm upgrade: run the command [used to install Codacy](../index.md#helm-upgrade) with `--values values-monitoring.yaml` added.
+1.  Apply it with a Helm upgrade: run the command [used to install Codacy](../index.md#helm-upgrade) with `--values values-monitoring.yaml` added, and your sizing profile still last.
 
     ```bash
     helm upgrade --install codacy chart/codacy \
@@ -139,7 +136,7 @@ If you don't run Prometheus and Grafana yet, install them with the [kube-prometh
                  --timeout 15m \
                  --values values-production.yaml \
                  --values values-monitoring.yaml \
-                 # --values chart/codacy/values-microk8s.yaml
+                 --values chart/codacy/values-size-<your installation type>.yaml
     ```
 
     Codacy's services restart once to start serving their metrics. RabbitMQ doesn't restart.
@@ -211,7 +208,7 @@ Codacy's dashboards don't need logs. To also collect the logs of Codacy's pods i
 
 ### Installing Loki {: id="2-installing-loki"}
 
-Copy the configuration file for Loki out of the chart you downloaded to install Codacy, and install it by running the commands below. While the default storage class setting for Loki persistence should suit most use cases, you may need to adjust it to your specific Kubernetes installation. For instance, for MicroK8s use `storageClassName: microk8s-hostpath`.
+Copy the configuration file for Loki out of the chart you downloaded to install Codacy, and install it by running the commands below. While the default storage class setting for Loki persistence should suit most use cases, you may need to adjust it to your specific Kubernetes installation. On k3s, its default storage class `local-path` works as it is.
 
 ```bash
 cp chart/values-files/values-loki.yaml .

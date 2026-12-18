@@ -119,9 +119,6 @@ If you need to access the RabbitMQ dashboard:
     kubectl port-forward service/codacy-rabbitmq-ha 15672:15672 --namespace=<namespace>
     ```
 
-    !!! important
-        **If you're using MicroK8s** use `microk8s.kubectl` instead of `kubectl`.
-
 2.  Access the RabbitMQ dashboard on the address `localhost:15672`, and log in with the RabbitMQ username and password that Codacy uses: `global.rabbitmq.rabbitmqUsername` and `global.rabbitmq.rabbitmqPassword` in your values file. If your file doesn't set them, check the values that Helm used:
 
     ```bash

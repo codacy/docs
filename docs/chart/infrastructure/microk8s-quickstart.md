@@ -8,7 +8,10 @@ Follow the instructions below to set up a MicroK8s instance from scratch, includ
 
 [MicroK8s](https://microk8s.io/) is a lightweight, fully conformant, single-package Kubernetes developed by Canonical. The project is [publicly available on GitHub](https://github.com/ubuntu/microk8s).
 
-<!-- TODO: verify: the vNext preview hasn't run on MicroK8s yet. Confirm the Ubuntu release, the MicroK8s channel, the addon names, and the command outputs below on a fresh machine. -->
+!!! important
+    This guide is for Codacy Self-hosted 17.x and earlier. Later versions don't run on MicroK8s: to run Codacy on a single machine, follow [creating a k3s cluster](k3s-quickstart.md) instead.
+
+<!-- TODO: verify: the version number of the first release without MicroK8s (the vNext release); name it here and in the requirements once it's known (decided 2026-12-17, Linear SH-29). -->
 
 ## 1. Prepare your environment
 

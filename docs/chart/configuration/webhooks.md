@@ -34,7 +34,7 @@ Codacy Self-hosted sends [webhooks](../../organizations/integrations/webhooks.md
                  --namespace codacy \
                  --timeout 15m \
                  --values values-production.yaml \
-                 # --values chart/codacy/values-microk8s.yaml
+                 --values chart/codacy/values-size-<your installation type>.yaml
     ```
 
 1.  Restart the webhooks service, which reads its settings when it starts:

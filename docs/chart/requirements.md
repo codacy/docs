@@ -26,7 +26,7 @@ The cluster running Codacy must satisfy the following requirements:
 -   The cluster must allow privileged pods, and every node must have an NFS client installed, such as the package `nfs-common` on Ubuntu. Each analysis worker pod runs an NFS server that the pods of the analysis tools mount.
 -   The chart installs a security (seccomp) profile for the analysis tools on every node, using a DaemonSet that runs as root and writes to the kubelet's folder on the node. If your cluster's policies forbid that, read the `toolSeccompProfile` section of the chart's [`values.yaml`](https://github.com/codacy/chart/blob/sh-vnext/codacy/values.yaml) to install the profile yourself.
 
-<!-- TODO: verify: add the vNext row to data/self-hosted-versions.yml at release. The preview runs on Kubernetes 1.34 (DigitalOcean) and k3s. vNext drops MicroK8s for k3s (decided 2026-12-17, Linear SH-29): give the vNext row's microk8s field "Not supported", and replace the MicroK8s notes on the configuration pages and the chart CI's MicroK8s install jobs. -->
+<!-- TODO: verify: add the vNext row to data/self-hosted-versions.yml at release. The preview runs on Kubernetes 1.34 (DigitalOcean) and k3s. vNext drops MicroK8s for k3s (decided 2026-12-17, Linear SH-29): give the vNext row's microk8s field "Not supported" and its sizing_values field "--values values-size-<your installation type>.yaml", and replace the MicroK8s notes on the configuration pages and the chart CI's MicroK8s install jobs. -->
 
 {{ self_hosted_table("kubernetes", "microk8s") }}
 

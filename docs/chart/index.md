@@ -1,15 +1,15 @@
 ---
-description: Install and configure Codacy Self-hosted on Kubernetes or MicroK8s.
+description: Install and configure Codacy Self-hosted on Kubernetes, including a single machine with k3s.
 ---
 
 # Installing Codacy Self-hosted
 
-This documentation guides you on how to install Codacy Self-hosted on Kubernetes or MicroK8s. Codacy supports Codacy Self-hosted v{{ self_hosted_oldest.version }} and later: see [supported versions](#supported-versions).
+This documentation guides you on how to install Codacy Self-hosted on Kubernetes, including a single machine with k3s. Codacy supports Codacy Self-hosted v{{ self_hosted_oldest.version }} and later: see [supported versions](#supported-versions).
 
 <!-- TODO: verify: this page describes the vNext preview, installed from the sh-vnext branch of codacy/chart. At release, add the version's row to data/self-hosted-versions.yml, replace the Git download in step 4 with the chart repository, and decide how the pages show the 17.x procedure while 17.x is supported. -->
 
 !!! important
-    **If you're running the legacy Codacy Self-hosted solution running on Docker** please contact <mailto:support@codacy.com> so that we can assist you with the migration to Codacy Self-hosted running on Kubernetes or MicroK8s.
+    **If you're running the legacy Codacy Self-hosted solution running on Docker** please contact <mailto:support@codacy.com> so that we can assist you with the migration to Codacy Self-hosted running on Kubernetes.
 
 To install Codacy you must complete these main steps:
 
@@ -29,16 +29,16 @@ The next sections include detailed instructions on how to complete each step of 
 
 ## 1. Setting up the system requirements
 
-Before you start, you must prepare and provision the database server and Kubernetes or MicroK8s cluster that will host Codacy.
+Before you start, you must prepare and provision the database server and Kubernetes cluster that will host Codacy.
 
 Review and set up the system requirements to run Codacy by following the instructions on the page below:
 
 -   [System requirements](requirements.md)
 
-Optionally, you can follow one of the guides below to create a new Kubernetes or MicroK8s cluster that satisfies the characteristics described in the system requirements:
+Optionally, you can follow one of the guides below to create a new Kubernetes cluster that satisfies the characteristics described in the system requirements:
 
 -   [Creating an Amazon EKS cluster](infrastructure/eks-quickstart.md)
--   [Creating a MicroK8s cluster](infrastructure/microk8s-quickstart.md)
+-   [Creating a MicroK8s cluster](infrastructure/microk8s-quickstart.md), for Codacy Self-hosted 17.x and earlier
 -   [Creating a k3s cluster](infrastructure/k3s-quickstart.md)
 
 ## 2. Installing Codacy
@@ -49,8 +49,8 @@ Install Codacy on an existing cluster using our Helm chart:
 
     -   [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/) within one minor version difference of your cluster
 
-        !!! important
-            **If you're using MicroK8s** you don't need to install kubectl because you will execute all `kubectl` commands as `microk8s.kubectl` commands instead. To simplify this, [check how to create an alias](infrastructure/microk8s-quickstart.md#notes-on-installing-codacy) for `kubectl`.
+        !!! note
+            **If you're using k3s** you don't need to install kubectl: the k3s installer adds it, as described in [creating a k3s cluster](infrastructure/k3s-quickstart.md).
 
     -   [Helm](https://helm.sh/docs/intro/install/) version 3.19 or later <!-- TODO: verify the oldest Helm version whose `helm dependency update` downloads from the repository URLs in the chart without `helm repo add`; 3.19.0 does -->
 
@@ -115,19 +115,19 @@ Install Codacy on an existing cluster using our Helm chart:
 6.  Create an address record on your DNS provider mapping the hostname you used in the previous step to the IP address of your Ingress controller.
 
     !!! important
-        **If you're using MicroK8s** you must map the hostname to the public IP address of the machine running MicroK8s.
+        **If you're using k3s on a single machine** you must map the hostname to the public IP address of the machine running k3s.
 
 7.  <span id="helm-upgrade">Install the Codacy chart using the file `values-production.yaml` created previously.</span>
 
     !!! important
-        **If you're using MicroK8s** you must also use the file `values-microk8s.yaml` by uncommenting the last line in the `helm upgrade` command below. It downsizes some component limits, and tells Codacy where MicroK8s keeps the kubelet's files.
+        Replace the last line's `<your installation type>` with `small`, `medium`, `large`, or `evaluation`, to use the chart's sizing profile for your [installation type](requirements.md#standard-cluster-provisioning). The profile sets how many analyses and nightly scans run at once, and the replicas of the main components. Use the same profile, as the last `--values` file, every time you upgrade Codacy.
 
     ```bash
     helm upgrade --install codacy chart/codacy \
                  --namespace codacy \
                  --timeout 15m \
                  --values values-production.yaml \
-                 # --values chart/codacy/values-microk8s.yaml
+                 --values chart/codacy/values-size-<your installation type>.yaml
     ```
 
     Before the services start, Helm runs a job that creates the databases of the new services that don't exist yet. If it fails, the command stops with an error: check the job's output with `kubectl logs -n codacy job/codacy-databases`.
@@ -206,4 +206,4 @@ If you run into any issues while configuring Codacy, be sure to [check our troub
 
 Every supported version of Codacy Self-hosted has the same features: see [what's available on Codacy Self-hosted](whats-available-on-codacy-self-hosted.md). The versions differ in the platforms they run on and in the tool versions they work with:
 
-{{ self_hosted_table() }}
+{{ self_hosted_table("analysis_cli", "coverage_reporter", "kubernetes", "microk8s", "postgresql") }}
