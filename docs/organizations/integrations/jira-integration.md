@@ -60,7 +60,7 @@ You can also reconnect while Codacy still has access to Jira. For example, recon
 
 To reconnect Jira:
 
-1.  Open your organization **Integrations**, page **Jira**, and click **Reconnect Jira** to proceed to Atlassian's website. While Codacy has access to Jira, the button is in the **Connection** panel. After Codacy loses access, you can also click **Reconnect Jira** on the banner at the top of the organization pages.
+1.  Open your organization **Integrations**, page **Jira**, and click **Reconnect Jira** to proceed to Atlassian's website. While Codacy has access to Jira, the button is in the **Connection** panel. After Codacy loses access, the button is in the banner at the top of the Jira page and of the other organization pages.
 
     !!! note
         Only organization admins and managers can reconnect Jira. Other members see who to ask instead.
