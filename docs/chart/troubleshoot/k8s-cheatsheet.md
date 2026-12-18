@@ -129,6 +129,8 @@ kubectl exec -it deployment/<deployment-name> sh
 
 ## MicroK8s
 
+These tips are for Codacy Self-hosted 17.x and earlier, which also ran on MicroK8s.
+
 ### Session Manager SSH
 
 When using AWS Session Manager, to connect to the instance where you installed microk8s,
