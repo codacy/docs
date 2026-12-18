@@ -103,7 +103,7 @@ To move to ignore rules, delete the configuration file from your default branch 
 
 Each repository can have up to:
 
--   **5,000 file and folder rules.**
+-   **5,000 rules.** Every rule counts toward this limit, whatever its type.
 -   **A limited number of globs.** Plain folders, such as `docs/**`, and lists of file extensions, such as `**/*.{ts,tsx}`, don't count toward this limit. A glob with several alternatives can count more than once.
 
 When a repository reaches a limit, Codacy doesn't add the new rule and shows a message that names the limit. To add more rules, delete the rules that you no longer need, starting with the ones with 0 matching files, or replace several rules with one folder rule. For example, one rule `src/generated/**` replaces a rule for each file in that folder.

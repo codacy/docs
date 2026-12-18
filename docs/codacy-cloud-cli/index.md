@@ -307,6 +307,30 @@ codacy pattern gh my-org my-repo eslint max-len --enable --parameter max=120
 !!! note
     Tool and pattern changes take effect after the next analysis. Use `--reanalyze` on the repository or pull request command to trigger one immediately.
 
+### Manage ignore rules {: id="manage-ignore-rules"}
+
+List, add, and delete the [ignore rules](../repositories-configure/ignoring-files.md) of a repository. Codacy skips the files that match these rules during analysis.
+
+!!! note
+    Available from Codacy Cloud CLI 1.18.0.
+
+```bash
+# List the rules added by users and by auto-configuration, for paths that contain docs/
+codacy ignore-rules gh my-org my-repo --sources user,autoconfig --search docs/
+
+# Add a rule for a folder and a rule for a file. Add --dry-run to preview the changes.
+codacy ignore-rules gh my-org my-repo --add "docs/**" --add generated/schema.ts
+
+# Delete the rules that auto-configuration added
+codacy ignore-rules gh my-org my-repo --sources autoconfig --delete
+
+# Apply one rule to some tools only, or delete it
+codacy ignore-rule gh my-org my-repo 4521 --tools eslint,pmd
+codacy ignore-rule gh my-org my-repo 4521 --delete
+```
+
+Find a rule's ID in the **ID** column of `codacy ignore-rules`.
+
 ## Example workflows
 
 ### Terminal-first PR review
