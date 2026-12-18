@@ -8,6 +8,8 @@ description: What Codacy Self-hosted needs so that proactive SCA, the nightly re
 
 Proactive SCA (software composition analysis) re-scans the dependencies of your repositories every night, so that Codacy reports vulnerabilities published after your last commit. It uses the Trivy tool, as the [Dependencies](../../security/dependencies.md) page describes. This page covers what your Codacy Self-hosted instance needs for those re-scans to keep finding new vulnerabilities.
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 ## How do the nightly re-scans work? {: id="how-it-works"}
 
 -   **When:** every night at 00:00 UTC, Codacy re-scans the latest commit on the default branch of each repository where proactive SCA applies. You can [change the time](#changing-the-schedule).

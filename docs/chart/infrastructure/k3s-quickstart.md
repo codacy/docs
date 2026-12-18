@@ -6,6 +6,8 @@ description: Set up a single-node k3s cluster to run Codacy Self-hosted, includi
 
 Follow the instructions below to set up a single-node k3s cluster from scratch, including the NGINX Ingress Controller that Codacy needs.
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 [k3s](https://k3s.io/) is a lightweight, certified Kubernetes distribution packaged as a single binary. The project is [publicly available on GitHub](https://github.com/k3s-io/k3s).
 
 <!-- TODO: verify: Codacy's development rig runs the vNext preview on k3s, installed with the same options as below, but behind a NodePort instead of ports 80 and 443. Confirm the k3s channel, the ingress-nginx chart version, and the outputs below on a fresh machine. -->

@@ -8,6 +8,8 @@ description: Monitor Codacy Self-hosted with Prometheus and Grafana, and read th
 
 Codacy Self-hosted reports its metrics to [Prometheus](https://prometheus.io) and ships [Grafana](https://grafana.com) dashboards built on them. The dashboards show which repositories are waiting for analysis, the analyses running, the ones that failed, and whether your cluster has room for more.
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 You can use the Prometheus and Grafana you already run, or install them alongside Codacy. Either way, one values file switches on Codacy's side.
 
 ## What does Codacy provide?

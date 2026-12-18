@@ -6,6 +6,8 @@ description: Configure which endpoints Codacy Self-hosted webhooks can reach, su
 
 Codacy Self-hosted sends [webhooks](../../organizations/integrations/webhooks.md): a signed POST request to your endpoints each time Codacy finishes analyzing a branch or a pull request. Adding endpoints, the payload, verifying a delivery, and delivery behavior work as the Codacy Cloud page describes. This page covers what's different on Codacy Self-hosted, and the settings that change it.
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 ## What's different on Codacy Self-hosted {: id="differences"}
 
 -   **Every organization has webhooks.** The chart installs the webhooks service by default, and each organization has the **Webhooks** page under **Integrations**, with no upgrade prompt.

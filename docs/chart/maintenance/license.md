@@ -6,6 +6,8 @@ description: Some changes to your Codacy plan require that you update your Codac
 
 Some changes to your Codacy plan require that you update your Codacy Self-hosted license with a new one provided by a Codacy representative:
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 1.  Edit the value of `global.codacy.license` in the `values-production.yaml` file that you used to install Codacy:
 
     ```yaml

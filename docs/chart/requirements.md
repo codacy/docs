@@ -12,6 +12,8 @@ Before installing Codacy Self-hosted you must ensure that you have the following
 
 The next sections describe in detail how to set up these prerequisites.
 
+{% include-markdown "../assets/includes/self-hosted-next-version.md" %}
+
 ## Git provider
 
 To use Codacy Self-hosted, you must use one or more of our [supported Git providers](../faq/general/which-platforms-and-technologies-does-codacy-support.md#supported-version-control-systems-and-git-providers). In particular, if you're using a self-hosted Git provider, make sure that your version is supported by Codacy.

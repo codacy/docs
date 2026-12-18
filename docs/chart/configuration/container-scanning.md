@@ -8,6 +8,8 @@ description: How to turn on container scanning on Codacy Self-hosted, and what y
 
 Container scanning finds vulnerabilities in your Docker images. You upload an image's SBOM (Software Bill of Materials, the list of packages in the image), and Codacy scans every SBOM you uploaded each night, so that newly published vulnerabilities show up without a new upload. The [Container scanning](../../security/container-scanning.md) page describes the feature and how to choose image tags. This page covers what's different on Codacy Self-hosted.
 
+{% include-markdown "../../assets/includes/self-hosted-next-version.md" %}
+
 Container scanning is off by default.
 
 ## How do the nightly scans work? {: id="how-it-works"}

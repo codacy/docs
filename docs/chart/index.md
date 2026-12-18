@@ -6,6 +6,8 @@ description: Install and configure Codacy Self-hosted on Kubernetes, including a
 
 This documentation guides you on how to install Codacy Self-hosted on Kubernetes, including a single machine with k3s. Codacy supports Codacy Self-hosted v{{ self_hosted_oldest.version }} and later: see [supported versions](#supported-versions).
 
+{% include-markdown "../assets/includes/self-hosted-next-version.md" %}
+
 <!-- TODO: verify: this page describes the vNext preview, installed from the sh-vnext branch of codacy/chart. At release, add the version's row to data/self-hosted-versions.yml, replace the Git download in step 4 with the chart repository, and decide how the pages show the 17.x procedure while 17.x is supported. -->
 
 !!! important

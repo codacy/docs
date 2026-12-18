@@ -2,6 +2,8 @@
 
 You must create and correctly set up a [GitHub App](https://docs.github.com/en/developers/apps/getting-started-with-apps/about-apps) to allow Codacy Self-hosted to integrate with GitHub.
 
+{% include-markdown "../../../assets/includes/self-hosted-next-version.md" %}
+
 To create the GitHub App:
 
 1.  **If you're using GitHub Cloud**, open <https://github.com/settings/apps/new>.
