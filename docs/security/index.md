@@ -48,7 +48,7 @@ In addition, on these pages, you can [share filtered views of findings](findings
 
 The **Reports** tab shows the security posture of your organization and how fast your team fixes findings. It has two reports, documented on the [Reports](reports.md) page:
 
--   [Overview](reports.md#overview): open findings by severity, scan type distribution, resolution history, and your highest-risk repositories.
+-   [Overview](reports.md#overview): open findings by severity, scan type, and repository, and how they change over time.
 -   [Remediation](reports.md#remediation-report): mean time to remediate against your SLAs, the share of findings closed on time, and the overdue backlog, by severity.
 
 ## Supported security categories
