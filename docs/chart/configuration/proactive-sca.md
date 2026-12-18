@@ -58,7 +58,7 @@ kubectl run trivy-data-age --namespace codacy --rm -i --restart=Never \
 
 ## Changing the time of the re-scans {: id="changing-the-schedule"}
 
-The re-scans of all repositories start at the same time, so pick a time when your cluster is quiet.
+The re-scans of all repositories are queued at that time and run a few at once, as many as the concurrent nightly scans that your [sizing profile](../requirements.md#scale-as-you-grow) sets. Pick a time when your cluster is quiet.
 
 1.  Edit the file `values-production.yaml` that you [used to install Codacy](../index.md#helm-upgrade), and set the schedule as a cron expression in UTC. For example, for 02:00 UTC:
 
