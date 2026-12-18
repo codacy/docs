@@ -19,7 +19,7 @@
         <link rel="prev" href="../monitoring/">
       
       
-        <link rel="next" href="../../maintenance/license/">
+        <link rel="next" href="../webhooks/">
       
       
         
@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-03 09:48:15">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3292,6 +3313,69 @@
   
 </nav>
     </li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
+  
+
+    
+  </span>
+  
+  
+</a></li>
   
 
           </ul>
@@ -10085,8 +10169,7 @@
 <p>Apply the new configuration by performing a Helm upgrade. To do so execute the command <a href="../../#helm-upgrade">used to install Codacy</a>:</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> you must use the file <code>values-microk8s.yaml</code> together with the file <code>values-production.yaml</code>.</p>
-<p>To do this, uncomment the last line before running the <code>helm upgrade</code> command below.</p>
+<p>Use the same <code>--values</code> files that you installed Codacy with, in the same order. If the command for your version ends with a sizing profile, use the profile you installed with: without it, the upgrade goes back to the chart's default sizes. If it ends with a commented line for <code>values-microk8s.yaml</code>, uncomment that line only if you use MicroK8s.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:9"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><input id="__tabbed_1_8" name="__tabbed_1" type="radio" /><input id="__tabbed_1_9" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Codacy Self-hosted v17.0.0</label><label for="__tabbed_1_2">Codacy Self-hosted v16.0.0</label><label for="__tabbed_1_3">Codacy Self-hosted v15.0.0</label><label for="__tabbed_1_4">Codacy Self-hosted v14.1.1</label><label for="__tabbed_1_5">Codacy Self-hosted v14.0.0</label><label for="__tabbed_1_6">Codacy Self-hosted v13.0.0</label><label for="__tabbed_1_7">Codacy Self-hosted v12.0.0</label><label for="__tabbed_1_8">Codacy Self-hosted v11.0.0</label><label for="__tabbed_1_9">Codacy Self-hosted v10.0.0</label></div>
 <div class="tabbed-content">
@@ -10174,8 +10257,7 @@
 <p>Apply the new configuration by performing a Helm upgrade. To do so execute the command <a href="../../#helm-upgrade">used to install Codacy</a>:</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> you must use the file <code>values-microk8s.yaml</code> together with the file <code>values-production.yaml</code>.</p>
-<p>To do this, uncomment the last line before running the <code>helm upgrade</code> command below.</p>
+<p>Use the same <code>--values</code> files that you installed Codacy with, in the same order. If the command for your version ends with a sizing profile, use the profile you installed with: without it, the upgrade goes back to the chart's default sizes. If it ends with a commented line for <code>values-microk8s.yaml</code>, uncomment that line only if you use MicroK8s.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:9"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Codacy Self-hosted v17.0.0</label><label for="__tabbed_2_2">Codacy Self-hosted v16.0.0</label><label for="__tabbed_2_3">Codacy Self-hosted v15.0.0</label><label for="__tabbed_2_4">Codacy Self-hosted v14.1.1</label><label for="__tabbed_2_5">Codacy Self-hosted v14.0.0</label><label for="__tabbed_2_6">Codacy Self-hosted v13.0.0</label><label for="__tabbed_2_7">Codacy Self-hosted v12.0.0</label><label for="__tabbed_2_8">Codacy Self-hosted v11.0.0</label><label for="__tabbed_2_9">Codacy Self-hosted v10.0.0</label></div>
 <div class="tabbed-content">
@@ -10254,7 +10336,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-03 09:48:15"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:48:15 UTC">November 3, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 
@@ -10321,7 +10403,7 @@
   
     <nav class="docs-page-nav" aria-label="Page navigation">
       <a href="../monitoring/"><span>Previous</span><strong>Monitoring</strong></a>
-      <a href="../../maintenance/license/" class="docs-page-nav__next"><span>Next</span><strong>Updating your Codacy license</strong></a>
+      <a href="../webhooks/" class="docs-page-nav__next"><span>Next</span><strong>Webhooks</strong></a>
     </nav>
   
 

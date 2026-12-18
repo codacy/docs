@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://docs.codacy.com/chart/maintenance/license/">
       
       
-        <link rel="prev" href="../../configuration/logging/">
+        <link rel="prev" href="../../configuration/container-scanning/">
       
       
         <link rel="next" href="../upgrade/">
@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-03 09:48:15">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3244,6 +3265,69 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3348,6 +3432,15 @@
     <span class="md-ellipsis">
       
         Checking the expiration date of your Codacy license
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#without-a-valid-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens without a valid license
       
     </span>
   </a>
@@ -9943,6 +10036,15 @@
     </span>
   </a>
   
+</li><li class="md-nav__item">
+  <a href="#without-a-valid-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens without a valid license
+      
+    </span>
+  </a>
+  
 </li></ul>
   
 </nav>
@@ -10013,11 +10115,15 @@
 
 <h1 id="updating-your-codacy-license">Updating your Codacy license<a class="headerlink" href="#updating-your-codacy-license" title="Permanent link">#</a></h1>
 <p>Some changes to your Codacy plan require that you update your Codacy Self-hosted license with a new one provided by a Codacy representative:</p>
+<div class="admonition important">
+<p class="admonition-title">This page describes the next version of Codacy Self-hosted, planned for January 2027</p>
+<p>If you run Codacy Self-hosted 17.x or earlier, contact <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;">&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;</a> before you install, upgrade, or change your configuration following this page.</p>
+</div>
 <ol>
 <li>
-<p>Edit the value of <code>codacy-api.config.license</code> in the <code>values-production.yaml</code> file that you used to install Codacy:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">codacy-api</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">config</span><span class="p">:</span>
+<p>Edit the value of <code>global.codacy.license</code> in the <code>values-production.yaml</code> file that you used to install Codacy:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">global</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">codacy</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">license</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;--- insert your Codacy license here ---&gt;</span>
 </code></pre></div>
 </li>
@@ -10025,8 +10131,7 @@
 <p>Apply the new configuration by performing a Helm upgrade. To do so execute the command <a href="../../#helm-upgrade">used to install Codacy</a>:</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> you must use the file <code>values-microk8s.yaml</code> together with the file <code>values-production.yaml</code>.</p>
-<p>To do this, uncomment the last line before running the <code>helm upgrade</code> command below.</p>
+<p>Use the same <code>--values</code> files that you installed Codacy with, in the same order. If the command for your version ends with a sizing profile, use the profile you installed with: without it, the upgrade goes back to the chart's default sizes. If it ends with a commented line for <code>values-microk8s.yaml</code>, uncomment that line only if you use MicroK8s.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:9"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><input id="__tabbed_1_8" name="__tabbed_1" type="radio" /><input id="__tabbed_1_9" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Codacy Self-hosted v17.0.0</label><label for="__tabbed_1_2">Codacy Self-hosted v16.0.0</label><label for="__tabbed_1_3">Codacy Self-hosted v15.0.0</label><label for="__tabbed_1_4">Codacy Self-hosted v14.1.1</label><label for="__tabbed_1_5">Codacy Self-hosted v14.0.0</label><label for="__tabbed_1_6">Codacy Self-hosted v13.0.0</label><label for="__tabbed_1_7">Codacy Self-hosted v12.0.0</label><label for="__tabbed_1_8">Codacy Self-hosted v11.0.0</label><label for="__tabbed_1_9">Codacy Self-hosted v10.0.0</label></div>
 <div class="tabbed-content">
@@ -10104,12 +10209,17 @@
 <p>Click the <strong>Admin</strong> link in the top right-hand corner.</p>
 </li>
 <li>
-<p>On the <strong>Dashboard</strong> page, search for your organization and click the organization identifier to navigate to its details.</p>
-</li>
-<li>
-<p>On the <strong>Organization details</strong>, check your <strong>Plan expiry date</strong>.</p>
+<p>Open the <strong>License</strong> page, and check the status of your license and the date when analysis stops.</p>
 </li>
 </ol>
+<h2 id="without-a-valid-license">What happens without a valid license<a class="headerlink" href="#without-a-valid-license" title="Permanent link">#</a></h2>
+<p>Codacy analyzes commits and pull requests only while your license is valid, and during the grace days after it expires. Without a valid license, because it's missing, it's invalid, or its grace days are over:</p>
+<ul>
+<li>Users can still log in and see their existing results.</li>
+<li>Codacy doesn't analyze new commits or pull requests, and doesn't run the nightly dependency and container scans. Analyses wait in the queue and run once you add a valid license.</li>
+<li>Coverage reports are still accepted.</li>
+<li>Every user sees a message that analysis is paused, and the <strong>License</strong> page on the <strong>Admin</strong> area says why.</li>
+</ul>
 
   
     
@@ -10118,7 +10228,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-03 09:48:15"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:48:15 UTC">November 3, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 
@@ -10184,7 +10294,7 @@
 
   
     <nav class="docs-page-nav" aria-label="Page navigation">
-      <a href="../../configuration/logging/"><span>Previous</span><strong>Logging</strong></a>
+      <a href="../../configuration/container-scanning/"><span>Previous</span><strong>Container scanning</strong></a>
       <a href="../upgrade/" class="docs-page-nav__next"><span>Next</span><strong>Upgrading Codacy</strong></a>
     </nav>
   

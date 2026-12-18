@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-03 09:48:15">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2839,7 +2839,7 @@
   <a href="#kubernetes-or-microk8s-cluster-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kubernetes or MicroK8s cluster setup
+        Kubernetes cluster setup
       
     </span>
   </a>
@@ -2938,6 +2938,27 @@
     
   
     Creating a MicroK8s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
   
 
     
@@ -3294,6 +3315,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../configuration/webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../configuration/proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../configuration/container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -9965,7 +10049,7 @@
   <a href="#kubernetes-or-microk8s-cluster-setup" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Kubernetes or MicroK8s cluster setup
+        Kubernetes cluster setup
       
     </span>
   </a>
@@ -10039,18 +10123,24 @@
 <p>Before installing Codacy Self-hosted you must ensure that you have the following infrastructure correctly provisioned and configured:</p>
 <ul>
 <li><a href="#git-provider">Git provider</a></li>
-<li><a href="#kubernetes-or-microk8s-cluster-setup">Kubernetes or MicroK8s cluster</a></li>
+<li><a href="#kubernetes-or-microk8s-cluster-setup">Kubernetes cluster</a></li>
 <li><a href="#postgresql-server-setup">PostgreSQL server</a></li>
 </ul>
 <p>The next sections describe in detail how to set up these prerequisites.</p>
+<div class="admonition important">
+<p class="admonition-title">This page describes the next version of Codacy Self-hosted, planned for January 2027</p>
+<p>If you run Codacy Self-hosted 17.x or earlier, contact <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;">&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;</a> before you install, upgrade, or change your configuration following this page.</p>
+</div>
 <h2 id="git-provider">Git provider<a class="headerlink" href="#git-provider" title="Permanent link">#</a></h2>
 <p>To use Codacy Self-hosted, you must use one or more of our <a href="../../faq/general/which-platforms-and-technologies-does-codacy-support/#supported-version-control-systems-and-git-providers">supported Git providers</a>. In particular, if you're using a self-hosted Git provider, make sure that your version is supported by Codacy.</p>
-<h2 id="kubernetes-or-microk8s-cluster-setup">Kubernetes or MicroK8s cluster setup<a class="headerlink" href="#kubernetes-or-microk8s-cluster-setup" title="Permanent link">#</a></h2>
+<h2 id="kubernetes-or-microk8s-cluster-setup">Kubernetes cluster setup<a class="headerlink" href="#kubernetes-or-microk8s-cluster-setup" title="Permanent link">#</a></h2>
 <p>The cluster running Codacy must satisfy the following requirements:</p>
 <ul>
 <li>The infrastructure hosting the cluster must be provisioned with the hardware and networking requirements described below</li>
-<li>The orchestration platform managing the cluster must be <a href="https://kubernetes.io/">Kubernetes</a> or <a href="https://microk8s.io/">MicroK8s</a>, at a version that your Codacy Self-hosted version supports</li>
+<li>The orchestration platform managing the cluster must be <a href="https://kubernetes.io/">Kubernetes</a>, at a version that your Codacy Self-hosted version supports. To run Codacy on one machine, use <a href="https://k3s.io/">k3s</a>, as described in <a href="../infrastructure/k3s-quickstart/">creating a k3s cluster</a>. Codacy Self-hosted 17.x and earlier also run on <a href="https://microk8s.io/">MicroK8s</a>.</li>
 <li>The <a href="https://github.com/kubernetes/ingress-nginx">NGINX Ingress controller</a> must be installed and correctly set up in the cluster</li>
+<li>The cluster must allow privileged pods, and every node must have an NFS client installed, such as the package <code>nfs-common</code> on Ubuntu. Each analysis worker pod runs an NFS server that the pods of the analysis tools mount.</li>
+<li>The chart installs a security (seccomp) profile for the analysis tools on every node, using a DaemonSet that runs as root and writes to the kubelet's folder on the node. If your cluster's policies forbid that, read the <code>toolSeccompProfile</code> section of the chart's <a href="https://github.com/codacy/chart/blob/sh-vnext/codacy/values.yaml"><code>values.yaml</code></a> to install the profile yourself.</li>
 </ul>
 <table>
 <thead>
@@ -10124,7 +10214,7 @@
 <td>Inbound</td>
 <td>SSH</td>
 <td>TCP/22</td>
-<td><strong>MicroK8s only</strong>, to access the infrastructure remotely.</td>
+<td><strong>Single node only</strong> (k3s), to access the machine remotely.</td>
 </tr>
 <tr>
 <td>Inbound</td>
@@ -10160,13 +10250,19 @@
 <td>Outbound</td>
 <td>Docker Hub</td>
 <td>*</td>
-<td>Connection to Docker Hub to download the required container images</td>
+<td>Connection to Docker Hub to download the required container images, also during analyses: <a href="../configuration/proactive-sca/">proactive SCA</a> downloads the Trivy image before every scan</td>
 </tr>
 <tr>
 <td>Outbound</td>
 <td>Git provider</td>
 <td>*</td>
 <td>Connection to the ports required by your remote Git provider</td>
+</tr>
+<tr>
+<td>Outbound</td>
+<td>Helm charts</td>
+<td>TCP/443</td>
+<td><strong>Machine running Helm only</strong>, to download the Codacy chart from <code>github.com</code>, <code>charts.codacy.com</code>, <code>charts.rustfs.com</code>, and <code>raw.githubusercontent.com</code></td>
 </tr>
 </tbody>
 </table>
@@ -10181,7 +10277,7 @@
 </ul>
 <p><img width="960" height="720" decoding="async" alt="High-level Codacy architecture" src="../images/codacy-architecture.svg" /></p>
 <p>Since all components are running on a cluster, you can increase the number of pod replicas in every deployment to give you more resilience and throughput, at a cost of increased resource usage.</p>
-<p>The following is a simplified overview of how to calculate resource allocation for the group of components "Platform" and "Analysis":</p>
+<p>The following is a simplified overview of how to calculate resource allocation for the group of components "Platform" and "Analysis", and for the nightly scans of your repositories' dependencies:</p>
 <table>
 <thead>
 <tr>
@@ -10194,27 +10290,29 @@
 <tr>
 <td>Platform<br/>(1 pod replica per component)</td>
 <td>4</td>
-<td>8 GB</td>
+<td>14 GB</td>
 </tr>
 <tr>
-<td>Analysis<br/>(1 Analysis Worker pod with <strong>up to</strong> 4 linters)</td>
-<td>5<br/>(per Analysis Worker)</td>
-<td>10 GB<br/>(per Analysis Worker)</td>
+<td>Analysis<br/>(per concurrent analysis: 1 Analysis Worker pod with <strong>up to</strong> 4 linters)</td>
+<td>5<br/>(3 for Python, Go, or Java only)</td>
+<td>12 GB<br/>(6 GB for Python, Go, or Java only)</td>
+</tr>
+<tr>
+<td>Nightly dependency scans<br/>(per concurrent scan: 1 Analysis Worker pod with Trivy)</td>
+<td>1.2</td>
+<td>1.8 GB</td>
 </tr>
 </tbody>
 </table>
 <h4 id="standard-cluster-provisioning">Standard cluster provisioning<a class="headerlink" href="#standard-cluster-provisioning" title="Permanent link">#</a></h4>
-<p>As described in the section above, Codacy's architecture allows scaling the "Analysis" group of components, meaning that the resources needed for Codacy <strong>depend mainly on the rate of commits</strong> done by your team that Codacy will be analyzing.</p>
-<p>The resources recommended on the following table are based on our experience and are also the defaults in the <a href="https://raw.githubusercontent.com/codacy/chart/17.0.0/codacy/values-production.yaml"><code>values-production.yaml</code></a> file. You might need to adapt these defaults taking into account your use case. In particular, you should set the value of <code>global.workerManager.workers.config.dedicatedMax</code> to the maximum number of concurrent analysis depending on the available resources and number of replicas per component.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For MicroK8s clusters we added an extra 1.5 vCPU and 1.5 GB memory to the "Platform" to account for the MicroK8s platform itself running on the same machine.</p>
-</div>
+<p>As described in the section above, Codacy's architecture allows scaling the "Analysis" group of components, meaning that the resources needed for Codacy <strong>depend mainly on the number of developers</strong> whose commits and pull requests Codacy analyzes.</p>
+<p>The chart includes a sizing profile for each installation type in the following table. A profile sets the maximum number of concurrent analyses, the nightly scans, and the pod replicas. Add the profile for your team's size after <code>values-production.yaml</code> when you install or upgrade Codacy, for example <code>--values chart/codacy/values-size-medium.yaml</code> as the last line of the <code>helm upgrade</code> command. You might need to adapt these numbers to your use case, as described in <a href="#scale-as-you-grow">scale as you grow</a>.</p>
 <table>
 <thead>
 <tr>
 <th>Installation type</th>
-<th>Pod replicas per component</th>
+<th>Developers</th>
+<th>Sizing profile</th>
 <th>Max. concurrent analysis</th>
 <th>Platform resources</th>
 <th>Analysis resources</th>
@@ -10224,46 +10322,67 @@
 <tbody>
 <tr>
 <td>Kubernetes<br/>Small Installation</td>
-<td>1</td>
+<td>25 to 50</td>
+<td><code>values-size-small.yaml</code></td>
 <td>2</td>
-<td>4 vCPUs<br/>8 GB RAM</td>
-<td>10 vCPUs<br/>20 GB RAM</td>
-<td><strong>16 vCPUs<br/>32 GB RAM</strong></td>
+<td>4 vCPUs<br/>14 GB RAM</td>
+<td>10 vCPUs<br/>24 GB RAM</td>
+<td><strong>14 vCPUs<br/>38 GB RAM</strong></td>
 </tr>
 <tr>
-<td>Kubernetes<br/>Medium Installation (default)</td>
-<td>2</td>
-<td>4</td>
-<td>8 vCPUs<br/>16 GB RAM</td>
-<td>20 vCPUs<br/>40 GB RAM</td>
-<td><strong>32 vCPUs<br/>64 GB RAM</strong></td>
+<td>Kubernetes<br/>Medium Installation</td>
+<td>100 to 500</td>
+<td><code>values-size-medium.yaml</code></td>
+<td>4 to 20<br/>(8 in the profile)</td>
+<td>6 vCPUs<br/>20 GB RAM</td>
+<td>20 to 100 vCPUs<br/>48 to 240 GB RAM</td>
+<td><strong>26 to 106 vCPUs<br/>68 to 260 GB RAM</strong></td>
 </tr>
 <tr>
 <td>Kubernetes<br/>Big Installation</td>
-<td>2+</td>
-<td>10+</td>
-<td>8+ vCPUs<br/>16+ GB RAM</td>
-<td>50+ vCPUs<br/>100+ GB RAM</td>
-<td><strong>60+ vCPUs<br/>110+ GB RAM</strong></td>
+<td>More than 500</td>
+<td><code>values-size-large.yaml</code></td>
+<td>20+<br/>(4 more per 100 developers)</td>
+<td>8 vCPUs<br/>26 GB RAM</td>
+<td>100+ vCPUs<br/>240+ GB RAM</td>
+<td><strong>108+ vCPUs<br/>266+ GB RAM</strong></td>
 </tr>
 <tr>
-<td>MicroK8s<br/>Minimum</td>
-<td>1</td>
+<td>Single node (k3s)<br/>Trial</td>
+<td>Evaluation only</td>
+<td><code>values-size-evaluation.yaml</code></td>
 <td>2</td>
-<td>5.5 vCPUs<br/>9.5 GB RAM</td>
-<td>10 vCPUs<br/>20 GB RAM</td>
-<td><strong>16 vCPUs<br/>32 GB RAM</strong></td>
-</tr>
-<tr>
-<td>MicroK8s<br/>Recommended (default)</td>
-<td>1+</td>
-<td>2</td>
-<td>9.5+ vCPUs<br/>17.5+ GB RAM</td>
-<td>10 vCPUs<br/>20 GB RAM</td>
-<td><strong>21+ vCPUs<br/>40+ GB RAM</strong></td>
+<td>2 vCPUs<br/>6 GB RAM</td>
+<td>4 vCPUs<br/>8 GB RAM</td>
+<td><strong>8 vCPUs<br/>16 GB RAM</strong></td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>Small Installation:</strong> fits one machine running <a href="../infrastructure/k3s-quickstart/">k3s</a> with 16 vCPUs and 48 GB, which leaves room for k3s itself (about 0.5 vCPU and 0.7 GB) and for spikes.</li>
+<li><strong>Medium and Big Installations:</strong> use a cluster whose nodes scale up and down with the load, such as a managed Kubernetes service with a cluster autoscaler. Kubernetes reserves the analysis resources only while analyses run, mostly during working hours.</li>
+<li><strong>Trial:</strong> sizes the components for one machine with 12 to 16 GB, to evaluate Codacy. It isn't meant for a team's daily use: with 2 concurrent analyses, the analysis tools take turns for memory.</li>
+</ul>
+<p>The analysis resources are what Kubernetes reserves, not what the analyses typically use:</p>
+<ul>
+<li><strong>Per concurrent analysis:</strong> one Analysis Worker pod, with an NFS server alongside it, and up to 4 analysis tool pods at once.</li>
+<li><strong>Per analysis tool:</strong> Kubernetes reserves the memory that Codacy's tools catalog sets for each tool, from 0.05 GB to 6 GB. For example, ESLint, PMD, and Biome reserve 4 GB each, and Opengrep 2 GB. A tool pod waits until a node has that much free, so a node with less memory free runs the tools one or two at a time, and the analysis takes longer.</li>
+<li><strong>Per organization:</strong> one organization can use every concurrent analysis, and one repository half of them, so that a busy repository doesn't hold up the others.</li>
+</ul>
+<h4 id="scale-as-you-grow">Scale as you grow<a class="headerlink" href="#scale-as-you-grow" title="Permanent link">#</a></h4>
+<p>The numbers in the table above follow these rules. Use them to size an installation between two profiles, or to grow one as your team grows. Set each value in a copy of the sizing profile, or in a values file that you add after the profile in the <code>helm upgrade</code> command: the last file wins.</p>
+<ul>
+<li><strong>Concurrent analyses, for more developers:</strong> one per 25 developers, and at least 2. Set both <code>global.workerManager.workers.config.genericMax</code> and <code>global.workerManager.workers.config.dedicatedMax</code> to that number. Each concurrent analysis adds the analysis resources in the <a href="#codacy-architecture">overview</a>, and up to 26 <a href="#postgresql-hardware-requirements">PostgreSQL connections</a>.</li>
+<li><strong>Concurrent nightly scans, for more repositories:</strong> one per 120 repositories, and at least 2. Set <code>global.workerManager.workers.config.scaMax</code> to that number. Codacy scans the dependencies of every repository each night, by default at 00:00 UTC (<a href="../configuration/proactive-sca/#changing-the-schedule">you can change the time</a>), and runs this many scans at once. Each scan takes up to about 3 minutes, less for small repositories, so this finishes the scans within 6 hours. The scans run on the nodes that your analyses use during the day, so they need no extra nodes while <code>scaMax</code> is at most three times <code>genericMax</code>. Each concurrent scan also opens up to 26 PostgreSQL connections.</li>
+<li><strong>Pod replicas, for more people using Codacy:</strong> the profiles run 1, 2, or 3 replicas of <code>codacy-api</code>, <code>codacy-spa</code>, <code>portal</code>, <code>remote-provider-service</code>, <code>engine</code>, and <code>codacy-tools</code>. One more replica of each adds about 1 vCPU and 3.5 GB.</li>
+<li><strong>Storage, for more repositories and history:</strong> PostgreSQL and RustFS grow with your repositories and analyses, as described in the storage table below.</li>
+</ul>
+<p>Three signs tell you that it's time to grow:</p>
+<ul>
+<li><strong>Analyses wait in the queue during working hours:</strong> the <a href="../configuration/monitoring/#reading-the-codacy-analysis-dashboard">Codacy / Analysis dashboard</a> shows the analysis queue. Raise the concurrent analyses and add nodes for them.</li>
+<li><strong>Nightly scans are still running when the working day starts:</strong> the analysis queue isn't empty in the morning. Raise the concurrent nightly scans.</li>
+<li><strong>Analysis tool pods stay <code>Pending</code> for minutes:</strong> the nodes don't have the free memory that the tools reserve. Add nodes, or larger ones.</li>
+</ul>
 <p>The storage requirements recommended on the following table <strong>depend mainly on the number of repositories</strong> that Codacy will be analyzing and should be used as a guideline to determine your installation requirements.</p>
 <table>
 <thead>
@@ -10275,9 +10394,9 @@
 </thead>
 <tbody>
 <tr>
-<td>NFS</td>
-<td>Yes</td>
-<td><strong>200 GB</strong></td>
+<td>Node disk, on each node</td>
+<td>No</td>
+<td><strong>100 GB</strong></td>
 </tr>
 <tr>
 <td>RabbitMQ</td>
@@ -10285,9 +10404,9 @@
 <td><strong>8 GB</strong></td>
 </tr>
 <tr>
-<td>MinIO</td>
+<td>RustFS</td>
 <td>Yes</td>
-<td><strong>20 GB</strong></td>
+<td><strong>40 GB</strong></td>
 </tr>
 <tr>
 <td>PostgreSQL</td>
@@ -10296,6 +10415,11 @@
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>Node disk:</strong> each node keeps the images of the analysis tools, which it downloads the first time an analysis on that node needs each tool, and the files of the analyses running on it. Each analysis worker serves its repository's files to the analysis tools from the node's own disk, so Codacy no longer needs a shared NFS volume.</li>
+<li><strong>RustFS:</strong> the chart bundles <a href="https://rustfs.com/">RustFS</a>, an S3-compatible object storage, where Codacy keeps analysis data, logs, and support bundles. Logs expire after 7 days and support bundles after 14 days, but analysis data doesn't expire yet, so the volume grows with the number of repositories and analyses.</li>
+<li><strong>RabbitMQ:</strong> the chart bundles <a href="https://www.rabbitmq.com/">RabbitMQ</a> 4.2, the message broker that Codacy's services use to hand work to each other, as one node with a volume of its own. To use your own broker instead, set <code>global.rabbitmq.create</code> to <code>false</code>, and <code>global.rabbitmq.host</code>, <code>port</code>, <code>rabbitmqUsername</code>, and <code>rabbitmqPassword</code> to your broker. Your broker needs the <a href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange">delayed message exchange plugin</a> release for its version, because Codacy's services schedule their retries with it. On RabbitMQ 4.2, keep the <code>khepri_db</code> feature flag off: with it on, the plugin drops every delayed message that Codacy's services send.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Please note that due to the way Codacy works, a small number of pods will run in privileged mode with the <code>CAP_SYS_ADMIN</code> capability. This is required to allow the Worker pods to serve NFS shares to be mounted by the pods running the static code analysis tools.</p>
@@ -10307,6 +10431,7 @@
 <li>The DBMS server must be <a href="https://www.postgresql.org/">PostgreSQL</a>, at a version that your Codacy Self-hosted version supports</li>
 <li>The PostgreSQL server must be configured to accept connections from the cluster</li>
 <li>The Codacy databases and a dedicated user must be created using the instructions below</li>
+<li>coverage-service needs a second PostgreSQL server for its own database, as described in <a href="#preparing-postgresql-for-codacy">step 6</a> below</li>
 </ul>
 <table>
 <thead>
@@ -10366,10 +10491,11 @@
 </ul>
 </div>
 <h3 id="postgresql-hardware-requirements">PostgreSQL hardware requirements<a class="headerlink" href="#postgresql-hardware-requirements" title="Permanent link">#</a></h3>
-<p>The following are the minimum specifications recommended for provisioning the PostgreSQL server:</p>
+<p>The following are the minimum specifications recommended for provisioning the PostgreSQL server, for each <a href="#standard-cluster-provisioning">installation type</a>:</p>
 <table>
 <thead>
 <tr>
+<th>Installation type</th>
 <th>vCPUs</th>
 <th>Memory</th>
 <th>Storage</th>
@@ -10378,13 +10504,29 @@
 </thead>
 <tbody>
 <tr>
+<td>Small Installation</td>
 <td>4</td>
 <td>8 GB</td>
 <td>500 GB+</td>
-<td>300</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Medium Installation</td>
+<td>8</td>
+<td>32 GB</td>
+<td>500 GB+</td>
+<td>500 to 1,000</td>
+</tr>
+<tr>
+<td>Big Installation</td>
+<td>16</td>
+<td>64 GB</td>
+<td>500 GB+</td>
+<td>1,000+, through a connection pooler</td>
 </tr>
 </tbody>
 </table>
+<p>Codacy's services keep about 170 connections open with one replica each, and each concurrent analysis or nightly scan opens up to 26 more. Set the server's <code>max_connections</code> to at least 170, plus 26 for every analysis and nightly scan that can run at once.</p>
 <h3 id="preparing-postgresql-for-codacy">Preparing PostgreSQL for Codacy<a class="headerlink" href="#preparing-postgresql-for-codacy" title="Permanent link">#</a></h3>
 <p>Before installing Codacy you must create a set of databases that will be used by Codacy to persist data. We also recommend that you create a dedicated user for Codacy, with access permissions only to the databases that are specific to Codacy:</p>
 <ol>
@@ -10399,11 +10541,13 @@
 <span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">codacy</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">CREATEDB</span><span class="p">;</span>
 </code></pre></div>
 <p>Take note of the username and password you define, as you will require them later to configure the connection from Codacy to the PostgreSQL server.</p>
+<p><code>CREATEDB</code> lets Codacy create the databases of services added in later versions when you upgrade. Some managed services, such as DigitalOcean, don't give it to regular users: there, an admin user creates every database in step 4.</p>
 </li>
 <li>
 <p>Make sure that you can connect to the PostgreSQL database using the newly created user. For example, using the <code>psql</code> command line client:</p>
 <div class="highlight"><pre><span></span><code>psql<span class="w"> </span>-U<span class="w"> </span>codacy<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-h<span class="w"> </span>&lt;PostgreSQL<span class="w"> </span>server<span class="w"> </span>hostname&gt;
 </code></pre></div>
+<p>If your server has no <code>postgres</code> database, connect to one that exists instead, such as <code>defaultdb</code> on DigitalOcean.</p>
 </li>
 <li>
 <p>Create the databases required by Codacy:</p>
@@ -10414,8 +10558,73 @@
 <span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">filestore</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">jobs</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
 <span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">listener</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">crow</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">seat</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">metricsaggregation</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">itemsdb</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">dependenciesdb</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">activeanalysisconfigdb</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">aiinventory</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">outboundhooks</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">codacytoolsdb</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
 </code></pre></div>
+<p>If the <code>codacy</code> user has <code>CREATEDB</code>, you only need to create the first seven databases. When you install or upgrade, Codacy creates the others that are missing.</p>
+<p>The <code>codacy</code> user must own every database: on PostgreSQL 15 and later, the database migrations otherwise fail with <code>permission denied for schema public</code>. To fix a database that another user created, run <code>ALTER DATABASE &lt;database name&gt; OWNER TO codacy;</code>.</p>
+<p>The last eight databases belong to the services added in this version:</p>
+<ul>
+<li><strong><code>seat</code>:</strong> seat-service, which counts the users that your license covers.</li>
+<li><strong><code>metricsaggregation</code>:</strong> metrics-aggregation-service, which computes the metrics of the organization dashboards.</li>
+<li><strong><code>itemsdb</code>, <code>dependenciesdb</code>, and <code>activeanalysisconfigdb</code>:</strong> srm-service, which keeps the security findings and dependencies.</li>
+<li><strong><code>aiinventory</code>:</strong> ai-inventory-service, which keeps the AI usage that Codacy detects in your repositories.</li>
+<li><strong><code>outboundhooks</code>:</strong> outbound-hooks-service, which sends your <a href="../configuration/webhooks/">webhooks</a>.</li>
+<li><strong><code>codacytoolsdb</code>:</strong> codacy-tools, which keeps the catalog of analysis tools and their patterns.</li>
+</ul>
+<p>These services connect to the server and with the credentials of <code>global.defaultdb</code> in your <code>values-production.yaml</code>. To put one of their databases on another server, set <code>host</code>, <code>service.port</code>, <code>postgresqlUsername</code>, <code>postgresqlPassword</code>, or <code>postgresqlDatabase</code> under its key in <code>global</code>: <code>seatdb</code>, <code>metricsaggregationdb</code>, <code>itemsdb</code>, <code>dependenciesdb</code>, <code>activeanalysisconfigdb</code>, <code>aiinventorydb</code>, <code>outboundhooksdb</code>, or <code>codacytoolsdb</code>.</p>
+</li>
+<li>
+<p>Prepare the server for metrics-aggregation-service, which partitions its tables with the <a href="https://github.com/pgpartman/pg_partman"><code>pg_partman</code></a> extension and runs their maintenance with <a href="https://github.com/citusdata/pg_cron"><code>pg_cron</code></a>:</p>
+<ol>
+<li>
+<p>Install both extensions on the PostgreSQL server. Managed services such as Amazon RDS include them.</p>
+</li>
+<li>
+<p>Load <code>pg_cron</code> when PostgreSQL starts, set it to run its jobs in the <code>metricsaggregation</code> database, and run the jobs in background workers. Add these settings to <code>postgresql.conf</code>, or to your managed service's parameters, and restart PostgreSQL:</p>
+<div class="highlight"><pre><span></span><code>shared_preload_libraries = 'pg_cron'
+cron.database_name = 'metricsaggregation'
+cron.use_background_workers = on
+max_worker_processes = 20
+</code></pre></div>
+<p>Without background workers, <code>pg_cron</code> logs in to <code>localhost</code> as the <code>codacy</code> user for each job. If your server requires a password there, every job fails and partitions stop being maintained, with no error outside the <code>cron.job_run_details</code> table.</p>
+</li>
+<li>
+<p>The service's database migrations create both extensions as the <code>codacy</code> user, so that user must be allowed to create them. <code>pg_partman</code> only needs <code>codacy</code> to own the database, but only a superuser can create <code>pg_cron</code>. On a server that you manage yourself, make <code>codacy</code> a superuser with <code>ALTER ROLE codacy SUPERUSER;</code>. On Amazon RDS, grant it the <code>rds_superuser</code> role.</p>
+</li>
+</ol>
+<p>The day after you install Codacy, check that the jobs ran. In the <code>metricsaggregation</code> database, every row of this query should say <code>succeeded</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">jobid</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">cron</span><span class="p">.</span><span class="n">job_run_details</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">start_time</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">interval</span><span class="w"> </span><span class="s1">'1 day'</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</code></pre></div>
+<p>pg_cron runs its jobs in one database per server. If you already use it for another database on the same server, put <code>metricsaggregation</code> on a server of its own by setting <code>global.metricsaggregationdb</code>.</p>
+</li>
+<li>
+<p>Prepare a second PostgreSQL server for coverage-service, which stores your coverage reports. Its database migrations also create <code>pg_cron</code> and schedule jobs with it, so its database can't share the server above, where <code>pg_cron</code> belongs to <code>metricsaggregation</code>:</p>
+<ol>
+<li>
+<p>Set up the second server as in steps 1 to 3, with the <code>pg_partman</code> and <code>pg_cron</code> extensions as in step 5, but with <code>pg_cron</code> running its jobs in the <code>coveragedb</code> database:</p>
+<div class="highlight"><pre><span></span><code>shared_preload_libraries = 'pg_cron'
+cron.database_name = 'coveragedb'
+cron.use_background_workers = on
+max_worker_processes = 20
+</code></pre></div>
+</li>
+<li>
+<p>If the <code>codacy</code> user has <code>CREATEDB</code> on the second server, Codacy creates the database when you install. Otherwise, create it:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">coveragedb</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="k">OWNER</span><span class="o">=</span><span class="n">codacy</span><span class="p">;</span>
+</code></pre></div>
+</li>
+<li>
+<p>Set the second server's address and the <code>codacy</code> user's credentials under <code>global.coveragedb</code> in your <code>values-production.yaml</code>. Without them, the installation stops with a message that asks for them.</p>
+</li>
+</ol>
 </li>
 </ol>
 
@@ -10426,7 +10635,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-03 09:48:15"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:48:15 UTC">November 3, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 

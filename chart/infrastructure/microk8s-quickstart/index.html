@@ -19,7 +19,7 @@
         <link rel="prev" href="../eks-quickstart/">
       
       
-        <link rel="next" href="../../configuration/integrations/github-cloud/">
+        <link rel="next" href="../k3s-quickstart/">
       
       
         
@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-03 09:48:15">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2956,6 +2956,27 @@
     </li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3303,6 +3324,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -10068,18 +10152,22 @@
 <h1 id="creating-a-microk8s-cluster">Creating a MicroK8s cluster<a class="headerlink" href="#creating-a-microk8s-cluster" title="Permanent link">#</a></h1>
 <p>Follow the instructions below to set up a MicroK8s instance from scratch, including all the necessary dependencies and configurations.</p>
 <p><a href="https://microk8s.io/">MicroK8s</a> is a lightweight, fully conformant, single-package Kubernetes developed by Canonical. The project is <a href="https://github.com/ubuntu/microk8s">publicly available on GitHub</a>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This guide is for Codacy Self-hosted 17.x and earlier. Later versions don't run on MicroK8s: to run Codacy on a single machine, follow <a href="../k3s-quickstart/">creating a k3s cluster</a> instead.</p>
+</div>
 <h2 id="1-prepare-your-environment">1. Prepare your environment<a class="headerlink" href="#1-prepare-your-environment" title="Permanent link">#</a></h2>
 <p>Prepare your environment to set up the MicroK8s instance.</p>
 <ul>
 <li>
-<p>You will need a machine running <a href="https://ubuntu.com/download/server">Ubuntu Server 20.04 LTS</a> that:</p>
+<p>You will need a machine running <a href="https://ubuntu.com/download/server">Ubuntu Server 24.04 LTS</a> that:</p>
 <ul>
 <li>Is correctly provisioned with the resources described for MicroK8s in the <a href="../../requirements/#kubernetes-or-microk8s-cluster-setup">system requirements</a></li>
 <li>Is able to establish a connection to the PostgreSQL instance described in the <a href="../../requirements/#postgresql-server-setup">system requirements</a></li>
 </ul>
 </li>
 <li>
-<p>Make sure that you have <a href="https://helm.sh/docs/intro/install/">Helm</a> version 3.8.1 installed.</p>
+<p>Make sure that you have <a href="https://helm.sh/docs/intro/install/">Helm</a> version 3.19 or later installed.</p>
 </li>
 </ul>
 <p>The next steps assume that you're starting from a clean install of Ubuntu Server and require that you run commands on a local or remote command line session on the machine.</p>
@@ -10087,13 +10175,13 @@
 <p>Install MicroK8s on the machine:</p>
 <ol>
 <li>
-<p>Make sure that the package <code>nfs-common</code> is installed:</p>
+<p>Make sure that the package <code>nfs-common</code> is installed. The pods of the analysis tools mount the files to analyze over NFS:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nfs-common<span class="w"> </span>-y
 </code></pre></div>
 </li>
 <li>
-<p>Install MicroK8s from the <code>1.19/stable</code> channel:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>microk8s<span class="w"> </span>--classic<span class="w"> </span>--channel<span class="o">=</span><span class="m">1</span>.19/stable
+<p>Install MicroK8s from the <code>1.33/stable</code> channel:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>snap<span class="w"> </span>install<span class="w"> </span>microk8s<span class="w"> </span>--classic<span class="w"> </span>--channel<span class="o">=</span><span class="m">1</span>.33/stable
 sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>microk8s<span class="w"> </span><span class="nv">$USER</span>
 sudo<span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span><span class="nv">$USER</span>
 </code></pre></div>
@@ -10105,7 +10193,7 @@ sudo<span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span><
 </li>
 <li>
 <p>If you're running MicroK8s using a single node, disable high-availability clustering for improved performance:</p>
-<div class="highlight"><pre><span></span><code>microk8s.disable<span class="w"> </span>ha-cluster
+<div class="highlight"><pre><span></span><code>microk8s.disable<span class="w"> </span>ha-cluster<span class="w"> </span>--force
 </code></pre></div>
 </li>
 </ol>
@@ -10123,7 +10211,7 @@ microk8s.status<span class="w"> </span>--wait-ready
 <p>Enable the following MicroK8s addons:</p>
 <div class="highlight"><pre><span></span><code>microk8s.enable<span class="w"> </span>dns
 microk8s.status<span class="w"> </span>--wait-ready
-microk8s.enable<span class="w"> </span>storage
+microk8s.enable<span class="w"> </span>hostpath-storage
 microk8s.status<span class="w"> </span>--wait-ready
 microk8s.enable<span class="w"> </span>ingress
 microk8s.status<span class="w"> </span>--wait-ready
@@ -10143,7 +10231,9 @@ microk8s.status<span class="w"> </span>--wait-ready
 </li>
 <li>
 <p>Export your kubeconfig so that Helm knows on which cluster to install the charts:</p>
-<div class="highlight"><pre><span></span><code>microk8s.config<span class="w"> </span>&gt;<span class="w"> </span>~/.kube/config
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.kube
+microk8s.config<span class="w"> </span>&gt;<span class="w"> </span>~/.kube/config
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~/.kube/config
 </code></pre></div>
 </li>
 <li>
@@ -10158,25 +10248,7 @@ microk8s.kubectl<span class="w"> </span><span class="nb">wait</span><span class=
 <p>Verify that the MicroK8s configuration was successful:</p>
 <div class="highlight"><pre><span></span><code>microk8s.status<span class="w"> </span>--wait-ready
 </code></pre></div>
-<p>The output of the command should be the following:</p>
-<div class="highlight"><pre><span></span><code>microk8s is running
-addons:
-knative: disabled
-jaeger: disabled
-fluentd: disabled
-gpu: disabled
-cilium: disabled
-storage: enabled
-registry: disabled
-rbac: disabled
-ingress: enabled
-dns: enabled
-metrics-server: disabled
-linkerd: disabled
-prometheus: disabled
-istio: disabled
-dashboard: disabled
-</code></pre></div>
+<p>The output must start with <code>microk8s is running</code>, and list <code>dns</code>, <code>hostpath-storage</code>, and <code>ingress</code> under <code>enabled</code>.</p>
 </li>
 </ol>
 <p>After these steps you have ensured that DNS, HTTP, and NGINX Ingress are enabled and working inside the MicroK8s instance.</p>
@@ -10190,7 +10262,7 @@ dashboard: disabled
 </code></pre></div>
 </li>
 <li>
-<p>When running the <code>helm upgrade</code> command that installs the Codacy chart, you will be instructed to also use the file <a href="https://raw.githubusercontent.com/codacy/chart/17.0.0/codacy/values-microk8s.yaml"><code>values-microk8s.yaml</code></a> that downsizes some component limits, making it easier to fit Codacy in the lightweight MicroK8s solution.</p>
+<p>When running the <code>helm upgrade</code> command that installs the Codacy chart, you will be instructed to also use the file <code>values-microk8s.yaml</code>, which you'll find in the chart's folder. It downsizes some component limits, making it easier to fit Codacy in the lightweight MicroK8s solution. It also points the installer of the analysis tools' security profile at the folder where MicroK8s keeps the kubelet's files, <code>/var/snap/microk8s/common/var/lib/kubelet</code>.</p>
 </li>
 </ul>
 
@@ -10201,7 +10273,7 @@ dashboard: disabled
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-03 09:48:15"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:48:15 UTC">November 3, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 
@@ -10268,7 +10340,7 @@ dashboard: disabled
   
     <nav class="docs-page-nav" aria-label="Page navigation">
       <a href="../eks-quickstart/"><span>Previous</span><strong>Creating an Amazon EKS cluster</strong></a>
-      <a href="../../configuration/integrations/github-cloud/" class="docs-page-nav__next"><span>Next</span><strong>GitHub Cloud</strong></a>
+      <a href="../k3s-quickstart/" class="docs-page-nav__next"><span>Next</span><strong>Creating a k3s cluster</strong></a>
     </nav>
   
 

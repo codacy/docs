@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-10-30 11:25:48">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3235,6 +3256,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -10149,21 +10233,14 @@
 <p>If you need to access the RabbitMQ dashboard:</p>
 <ol>
 <li>
-<p>Create a <code>port-forward</code> from the <code>rabbitmq</code> pod to your local machine, replacing <code>&lt;namespace&gt;</code> with the namespace in which Codacy was installed:</p>
-<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>codacy-rabbitmq-ha-0<span class="w"> </span><span class="m">15672</span>:15672<span class="w"> </span>--namespace<span class="o">=</span>&lt;namespace&gt;
+<p>Create a <code>port-forward</code> from the RabbitMQ service to your local machine, replacing <code>&lt;namespace&gt;</code> with the namespace in which Codacy was installed:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>service/codacy-rabbitmq-ha<span class="w"> </span><span class="m">15672</span>:15672<span class="w"> </span>--namespace<span class="o">=</span>&lt;namespace&gt;
 </code></pre></div>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> use <code>microk8s.kubectl</code> instead of <code>kubectl</code>.</p>
-</div>
 </li>
 <li>
-<p>Access the RabbitMQ dashboard on the address <code>localhost:15672</code>, and log in with the configured RabbitMQ credentials.</p>
-<p>The default RabbitMQ credentials are the following:</p>
-<ul>
-<li><strong>Username:</strong> <code>rabbitmq-codacy</code></li>
-<li><strong>Password:</strong> <code>rabbitmq-codacy</code></li>
-</ul>
+<p>Access the RabbitMQ dashboard on the address <code>localhost:15672</code>, and log in with the RabbitMQ username and password that Codacy uses: <code>global.rabbitmq.rabbitmqUsername</code> and <code>global.rabbitmq.rabbitmqPassword</code> in your values file. If your file doesn't set them, check the values that Helm used:</p>
+<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>get<span class="w"> </span>values<span class="w"> </span>codacy<span class="w"> </span>--all<span class="w"> </span>--namespace<span class="o">=</span>&lt;namespace&gt;<span class="w"> </span>--output<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.global.rabbitmq
+</code></pre></div>
 </li>
 </ol>
 <h2 id="missing-new-tools">Missing new tools<a class="headerlink" href="#missing-new-tools" title="Permanent link">#</a></h2>
@@ -10196,7 +10273,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-10-30 11:25:48"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 30, 2026 11:25:48 UTC">October 30, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 

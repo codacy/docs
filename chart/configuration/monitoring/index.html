@@ -7,7 +7,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Instructions on how to set up monitoring for your Codacy Self-hosted instance.">
+        <meta name="description" content="Monitor Codacy Self-hosted with Prometheus and Grafana, and read the dashboards that show the analysis queue, running analyses, failures, and cluster capacity.">
       
       
         <meta name="author" content="support@codacy.com (Codacy Support)">
@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-11-03 09:48:15">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3250,10 +3271,19 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
-  <a href="#setting-up-monitoring-using-crow" class="md-nav__link">
+  <a href="#what-does-codacy-provide" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up monitoring using Crow
+        What does Codacy provide?
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#using-your-own-prometheus-and-grafana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using your own Prometheus and Grafana
       
     </span>
   </a>
@@ -3262,7 +3292,52 @@
   <a href="#setting-up-monitoring-using-grafana-prometheus-and-loki" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up monitoring using Grafana, Prometheus, and Loki
+        Installing Prometheus and Grafana
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#5-enable-service-dashboards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching on Codacy's metrics and dashboards
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#opening-grafana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening Grafana
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#reading-the-codacy-analysis-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the Codacy / Analysis dashboard
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#collecting-logs-with-loki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collecting logs with Loki
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#setting-up-monitoring-using-crow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crow
       
     </span>
   </a>
@@ -3285,6 +3360,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -9944,10 +10082,19 @@
   
     <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
-  <a href="#setting-up-monitoring-using-crow" class="md-nav__link">
+  <a href="#what-does-codacy-provide" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up monitoring using Crow
+        What does Codacy provide?
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#using-your-own-prometheus-and-grafana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using your own Prometheus and Grafana
       
     </span>
   </a>
@@ -9956,7 +10103,52 @@
   <a href="#setting-up-monitoring-using-grafana-prometheus-and-loki" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up monitoring using Grafana, Prometheus, and Loki
+        Installing Prometheus and Grafana
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#5-enable-service-dashboards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching on Codacy's metrics and dashboards
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#opening-grafana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opening Grafana
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#reading-the-codacy-analysis-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the Codacy / Analysis dashboard
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#collecting-logs-with-loki" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collecting logs with Loki
+      
+    </span>
+  </a>
+  
+</li><li class="md-nav__item">
+  <a href="#setting-up-monitoring-using-crow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crow
       
     </span>
   </a>
@@ -10038,117 +10230,69 @@
 
 
 <h1 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">#</a></h1>
-<p>Currently, Codacy Self-hosted supports two monitoring solutions:</p>
+<p>Codacy Self-hosted reports its metrics to <a href="https://prometheus.io">Prometheus</a> and ships <a href="https://grafana.com">Grafana</a> dashboards built on them. The dashboards show which repositories are waiting for analysis, the analyses running, the ones that failed, and whether your cluster has room for more.</p>
+<div class="admonition important">
+<p class="admonition-title">This page describes the next version of Codacy Self-hosted, planned for January 2027</p>
+<p>If you run Codacy Self-hosted 17.x or earlier, contact <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;">&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;</a> before you install, upgrade, or change your configuration following this page.</p>
+</div>
+<p>You can use the Prometheus and Grafana you already run, or install them alongside Codacy. Either way, one values file switches on Codacy's side.</p>
+<h2 id="what-does-codacy-provide">What does Codacy provide?<a class="headerlink" href="#what-does-codacy-provide" title="Permanent link">#</a></h2>
+<p>Monitoring is off by default. When you switch it on, the Codacy chart adds:</p>
 <ul>
-<li><strong><a href="#setting-up-monitoring-using-crow">Crow</a>:</strong> A lightweight, built-in monitoring solution, enabled by default when you install Codacy.</li>
-<li><strong><a href="#setting-up-monitoring-using-grafana-prometheus-and-loki">Prometheus + Grafana + Loki</a>:</strong> A comprehensive third-party monitoring solution, recommended for more advanced usage.</li>
+<li><strong>Metrics:</strong> Codacy's services serve their metrics for Prometheus, and so does RabbitMQ, the message broker that Codacy's services use to hand work to each other.</li>
+<li><strong>ServiceMonitors:</strong> a resource of the <a href="https://prometheus-operator.dev/">Prometheus Operator</a> that tells Prometheus where to collect each service's metrics, so you don't write any scrape configuration.</li>
+<li><strong>Grafana dashboards:</strong> stored as ConfigMaps with the label <code>grafana_dashboard: "1"</code>, which Grafana's dashboard sidecar loads without an import step:<ul>
+<li><strong>Codacy / Analysis:</strong> the analysis queue, running analyses, failures, cluster capacity, and the health of Codacy's services. See <a href="#reading-the-codacy-analysis-dashboard">reading the Codacy / Analysis dashboard</a>.</li>
+<li><strong>RabbitMQ:</strong> the broker's queued messages, message rates, connections, and the resources left before it stops accepting messages.</li>
+<li><strong>Tools / Overview:</strong> the memory, CPU, requests, and queue of the service that manages Codacy's analysis tools.</li>
 </ul>
-<p>The sections below provide instructions on how to set up each monitoring solution.</p>
-<h2 id="setting-up-monitoring-using-crow">Setting up monitoring using Crow<a class="headerlink" href="#setting-up-monitoring-using-crow" title="Permanent link">#</a></h2>
-<p>Crow displays information about the projects that are pending analysis and the jobs currently running on Codacy.</p>
-<p>Crow is installed alongside Codacy when the Helm chart is deployed to the cluster. By default, you can access Crow as follows:</p>
-<ul>
-<li><strong>URL:</strong> <code>http://&lt;codacy hostname&gt;/monitoring</code>, where <code>&lt;codacy hostname&gt;</code> is the hostname of your Codacy instance</li>
-<li><strong>Username:</strong> <code>codacy</code></li>
-<li><strong>Password:</strong> <code>C0dacy123</code></li>
+</li>
 </ul>
-<p>We highly recommend that you define a custom password for Crow, if you haven't already done it when installing Codacy:</p>
+<p>To set it up:</p>
+<ol>
+<li>Make Prometheus and Grafana ready for Codacy: <a href="#using-your-own-prometheus-and-grafana">use the ones you already run</a>, or <a href="#setting-up-monitoring-using-grafana-prometheus-and-loki">install them</a>.</li>
+<li><a href="#5-enable-service-dashboards">Switch on Codacy's metrics and dashboards</a>.</li>
+<li><a href="#opening-grafana">Open Grafana</a> and <a href="#reading-the-codacy-analysis-dashboard">read the dashboard</a>.</li>
+</ol>
+<h2 id="using-your-own-prometheus-and-grafana">Using your own Prometheus and Grafana<a class="headerlink" href="#using-your-own-prometheus-and-grafana" title="Permanent link">#</a></h2>
+<p>Codacy works with any Prometheus and Grafana that meet the requirements below. The examples show the values to set if you installed them with the <a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack">kube-prometheus-stack</a> chart.</p>
 <ol>
 <li>
-<p>Edit the value of <code>global.crow.config.passwordAuth.password</code> in the <code>values-production.yaml</code> file that you used to install Codacy:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">global</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">crow</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">config</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">passwordAuth</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">C0dacy123</span>
+<p><strong>The ServiceMonitor resource exists in your cluster.</strong> Check that it does:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>crd<span class="w"> </span>servicemonitors.monitoring.coreos.com
+</code></pre></div>
+<p>Without it, the Helm upgrade that switches on Codacy's monitoring fails, because Kubernetes doesn't know the resource. The kube-prometheus-stack chart installs it.</p>
+</li>
+<li>
+<p><strong>Prometheus selects Codacy's ServiceMonitors.</strong> Codacy's ServiceMonitors are in Codacy's namespace and carry no label for a specific Prometheus. By default, kube-prometheus-stack's Prometheus only selects ServiceMonitors labeled with its own Helm release, so it ignores Codacy's. To make it select every ServiceMonitor in every namespace, set:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">prometheus</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">prometheusSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">serviceMonitorSelectorNilUsesHelmValues</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
 </li>
 <li>
-<p>Apply the new configuration by performing a Helm upgrade. To do so execute the command <a href="../../#helm-upgrade">used to install Codacy</a>:</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> you must use the file <code>values-microk8s.yaml</code> together with the file <code>values-production.yaml</code>.</p>
-<p>To do this, uncomment the last line before running the <code>helm upgrade</code> command below.</p>
-</div>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:9"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><input id="__tabbed_1_7" name="__tabbed_1" type="radio" /><input id="__tabbed_1_8" name="__tabbed_1" type="radio" /><input id="__tabbed_1_9" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Codacy Self-hosted v17.0.0</label><label for="__tabbed_1_2">Codacy Self-hosted v16.0.0</label><label for="__tabbed_1_3">Codacy Self-hosted v15.0.0</label><label for="__tabbed_1_4">Codacy Self-hosted v14.1.1</label><label for="__tabbed_1_5">Codacy Self-hosted v14.0.0</label><label for="__tabbed_1_6">Codacy Self-hosted v13.0.0</label><label for="__tabbed_1_7">Codacy Self-hosted v12.0.0</label><label for="__tabbed_1_8">Codacy Self-hosted v11.0.0</label><label for="__tabbed_1_9">Codacy Self-hosted v10.0.0</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">17</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
+<p><strong>Grafana loads dashboards from Codacy's namespace.</strong> By default, Grafana's dashboard sidecar only looks for dashboards in Grafana's own namespace. Make it search every namespace, or set <code>searchNamespace</code> to the namespace where Codacy is installed:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">grafana</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">sidecar</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">dashboards</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">grafana_dashboard</span>
+<span class="w">      </span><span class="nt">labelValue</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="w">      </span><span class="nt">searchNamespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ALL</span>
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">16</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">15</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">14</span>.1.1<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">14</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">13</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">12</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">11</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">10</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span><span class="c1"># --values values-microk8s.yaml</span>
-</code></pre></div>
-</div>
-</div>
-</div>
+<p>If your sidecar watches a label with a different name, set that name in <code>global.metrics.grafana.label</code> in Codacy's values. The label's value is always <code>"1"</code>.</p>
 </li>
 </ol>
-<h2 id="setting-up-monitoring-using-grafana-prometheus-and-loki">Setting up monitoring using Grafana, Prometheus, and Loki<a class="headerlink" href="#setting-up-monitoring-using-grafana-prometheus-and-loki" title="Permanent link">#</a></h2>
-<p><a href="https://prometheus.io">Prometheus</a> is an open-source systems monitoring and alerting toolkit. Logs can be collected using <a href="https://grafana.com/oss/loki/">Loki</a>, which is a horizontally scalable, highly available, multi-tenant log aggregation system. Its data can be visualized with <a href="https://grafana.com">Grafana</a>, a widely used open source analytics and monitoring solution.</p>
-<p>This solution is considerably more resource demanding than Crow, and is recommended only for more advanced usage. Furthermore, its installation, configuration, and management require a deeper knowledge of Kubernetes as each component must be tweaked to match your specific use case, using as starting point the <code>.yaml</code> values files provided by us.</p>
-<p>The instructions below cover the basic installation of these monitoring services using the <a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack">Kube Prometheus Stack</a>.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p><strong>If you're using MicroK8s</strong> run <code>alias kubectl=microk8s.kubectl</code>.</p>
-</div>
-<h3 id="1-install-custom-resources">1. Install custom resources<a class="headerlink" href="#1-install-custom-resources" title="Permanent link">#</a></h3>
-<p>Add the custom resources required for installing the monitoring bundle in your cluster:</p>
+<p>If your Grafana has no dashboard sidecar, for example because it runs outside the cluster, import the dashboards instead. They're in the folder <code>chart/codacy/dashboards</code> of the chart you downloaded to install Codacy. Follow <a href="https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/import-dashboards/">Grafana's instructions to import a dashboard</a>, and note that:</p>
+<ul>
+<li><code>codacy-analysis.json</code> has a data source selector at the top, so it works with any Prometheus data source.</li>
+<li><code>rabbitmq-dashboard.json</code> reads from the Prometheus data source named <code>Prometheus</code>.</li>
+</ul>
+<h2 id="setting-up-monitoring-using-grafana-prometheus-and-loki">Installing Prometheus and Grafana<a class="headerlink" href="#setting-up-monitoring-using-grafana-prometheus-and-loki" title="Permanent link">#</a></h2>
+<p>If you don't run Prometheus and Grafana yet, install them with the <a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack">kube-prometheus-stack</a> chart and the values file that Codacy provides. The values file already meets the <a href="#using-your-own-prometheus-and-grafana">requirements for using your own Prometheus and Grafana</a>.</p>
+<ol>
+<li>
+<p><span id="1-install-custom-resources">Add the custom resources that the monitoring bundle needs to your cluster:</span></p>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.58.0/example/prometheus-operator-crd/monitoring.coreos.com_alertmanagerconfigs.yaml
 kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.58.0/example/prometheus-operator-crd/monitoring.coreos.com_alertmanagers.yaml
 kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.58.0/example/prometheus-operator-crd/monitoring.coreos.com_podmonitors.yaml
@@ -10158,40 +10302,32 @@ kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span c
 kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.58.0/example/prometheus-operator-crd/monitoring.coreos.com_servicemonitors.yaml
 kubectl<span class="w"> </span>apply<span class="w"> </span>--server-side<span class="w"> </span>-f<span class="w"> </span>https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.58.0/example/prometheus-operator-crd/monitoring.coreos.com_thanosrulers.yaml
 </code></pre></div>
-<h3 id="2-installing-loki">2. Installing Loki<a class="headerlink" href="#2-installing-loki" title="Permanent link">#</a></h3>
-<p>Obtain the configuration file for Loki, <a href="https://raw.githubusercontent.com/codacy/chart/master/values-files/values-loki.yaml"><code>values-loki.yaml</code></a>, and install it by running the command below. While the default storage class setting for Loki persistence should suit most use cases, you may need to adjust it to your specific Kubernetes installation. For instance, for MicroK8s use <code>storageClassName: microk8s-hostpath</code>.</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>grafana<span class="w"> </span>https://grafana.github.io/helm-charts
-
-kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>monitoring
-
-helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>loki<span class="w"> </span>grafana/loki<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.16.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--values<span class="w"> </span>values-loki.yaml
-</code></pre></div>
-<h3 id="3-installing-promtail">3. Installing Promtail<a class="headerlink" href="#3-installing-promtail" title="Permanent link">#</a></h3>
-<p>Promtail is an agent that ships the contents of local logs to a Loki instance.</p>
-<p>Obtain the configuration file for Promtail, <a href="https://raw.githubusercontent.com/codacy/chart/master/values-files/values-promtail.yaml"><code>values-promtail.yaml</code></a>, and install it by running the command below.</p>
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>promtail<span class="w"> </span>grafana/promtail<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.2.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--values<span class="w"> </span>values-promtail.yaml
-</code></pre></div>
-<h3 id="4-installing-prometheus-and-grafana">4. Installing Prometheus and Grafana<a class="headerlink" href="#4-installing-prometheus-and-grafana" title="Permanent link">#</a></h3>
-<p>Obtain the configuration file for the <a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack">Kube Prometheus Stack</a>, <a href="https://raw.githubusercontent.com/codacy/chart/master/values-files/values-prometheus-operator.yaml"><code>values-prometheus-operator.yaml</code></a>. Then:</p>
-<ol>
-<li>
-<p>Edit the Grafana password for the <code>admin</code> user and the hostname for Grafana in the <code>values-prometheus-operator.yaml</code> file.</p>
 </li>
 <li>
-<p>Install the bundle on your cluster by running the command below.</p>
+<p><span id="4-installing-prometheus-and-grafana">Copy the values file for the bundle out of the chart you downloaded to install Codacy, so that downloading a newer chart doesn't overwrite your settings:</span></p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>chart/values-files/values-prometheus-operator.yaml<span class="w"> </span>.
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>values-prometheus-operator.yaml
+</code></pre></div>
 </li>
-</ol>
+<li>
+<p>Edit the following values in <code>values-prometheus-operator.yaml</code>:</p>
+<ul>
+<li><strong><code>grafana.adminPassword</code>:</strong> the password of Grafana's <code>admin</code> user.</li>
+<li><strong><code>grafana.ingress.hosts</code>:</strong> the hostname for Grafana, if you'll open it through your Ingress controller. To open it only with <code>kubectl port-forward</code> instead, set <code>grafana.ingress.enabled</code> to <code>false</code>. See <a href="#opening-grafana">opening Grafana</a>.</li>
+</ul>
+<p>The file holds Grafana's password, so keep it readable only by you and out of version control.</p>
+</li>
+<li>
+<p>Install the bundle in the namespace <code>monitoring</code>. Keep the release name <code>monitoring</code>: the values file uses it to point Grafana at Prometheus.</p>
 <div class="highlight"><pre><span></span><code>helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>prometheus-community<span class="w"> </span>https://prometheus-community.github.io/helm-charts
 helm<span class="w"> </span>repo<span class="w"> </span>update
 
-helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>monitoring<span class="w">  </span>prometheus-community/kube-prometheus-stack<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--version<span class="w"> </span><span class="m">39</span>.9.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--values<span class="w"> </span>values-prometheus-operator.yaml
+helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>monitoring<span class="w"> </span>prometheus-community/kube-prometheus-stack<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--version<span class="w"> </span><span class="m">39</span>.9.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--create-namespace<span class="w"> </span>--values<span class="w"> </span>values-prometheus-operator.yaml
 </code></pre></div>
-<p>Grafana will be available on the domain you configured in your <code>values-prometheus-operator.yaml</code> file, with Prometheus and Loki configured as data sources. Follow the <a href="https://kubernetes.io/docs/tasks/administer-cluster/access-cluster-services/#accessing-services-running-on-the-cluster">Kubernetes documentation</a> if you need to access other monitoring services that are now running on your cluster, using the method that best suits your use case.</p>
-<h3 id="5-enable-service-dashboards">5. Enable service dashboards<a class="headerlink" href="#5-enable-service-dashboards" title="Permanent link">#</a></h3>
-<p>Now that you have Prometheus and Grafana installed you can enable metrics reporting for Codacy components.</p>
+</li>
+</ol>
+<h2 id="5-enable-service-dashboards">Switching on Codacy's metrics and dashboards<a class="headerlink" href="#5-enable-service-dashboards" title="Permanent link">#</a></h2>
 <ol>
 <li>
 <p>Create a file named <code>values-monitoring.yaml</code> with the following content:</p>
@@ -10206,67 +10342,115 @@ helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class=
 <span class="w">    </span><span class="nt">grafana</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
+<p><code>kamon</code> makes Codacy's services serve their metrics, <code>serviceMonitor</code> adds the ServiceMonitors for Prometheus, and <code>grafana</code> adds the dashboards.</p>
 </li>
 <li>
-<p>Apply this configuration by performing a Helm upgrade. To do so append <code>--values values-monitoring.yaml</code> to the command <a href="../../#helm-upgrade">used to install Codacy</a>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:9"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Codacy Self-hosted v17.0.0</label><label for="__tabbed_2_2">Codacy Self-hosted v16.0.0</label><label for="__tabbed_2_3">Codacy Self-hosted v15.0.0</label><label for="__tabbed_2_4">Codacy Self-hosted v14.1.1</label><label for="__tabbed_2_5">Codacy Self-hosted v14.0.0</label><label for="__tabbed_2_6">Codacy Self-hosted v13.0.0</label><label for="__tabbed_2_7">Codacy Self-hosted v12.0.0</label><label for="__tabbed_2_8">Codacy Self-hosted v11.0.0</label><label for="__tabbed_2_9">Codacy Self-hosted v10.0.0</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">17</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
+<p>Apply it with a Helm upgrade: run the command <a href="../../#helm-upgrade">used to install Codacy</a> with <code>--values values-monitoring.yaml</code> added, and your sizing profile still last.</p>
+<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>codacy<span class="w"> </span>chart/codacy<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--namespace<span class="w"> </span>codacy<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--timeout<span class="w"> </span>15m<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--values<span class="w"> </span>values-production.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--values<span class="w"> </span>chart/codacy/values-size-&lt;your<span class="w"> </span>installation<span class="w"> </span>type&gt;.yaml
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">16</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
+<p>Codacy's services restart once to start serving their metrics. RabbitMQ doesn't restart.</p>
+</li>
+<li>
+<p>Keep <code>values-monitoring.yaml</code> next to <code>values-production.yaml</code>, and add it to every future Helm upgrade of Codacy. Without it, an upgrade switches monitoring off again.</p>
+</li>
+</ol>
+<p>Prometheus starts collecting Codacy's metrics within a few minutes, and the dashboards appear in Grafana's list of dashboards.</p>
+<h2 id="opening-grafana">Opening Grafana<a class="headerlink" href="#opening-grafana" title="Permanent link">#</a></h2>
+<p>How you open Grafana depends on how you set up its access:</p>
+<ul>
+<li><strong>Through your Ingress controller:</strong> create an address record on your DNS provider mapping Grafana's hostname to the IP address of your Ingress controller. Then open <code>https://&lt;grafana hostname&gt;</code>. Grafana's login page is then reachable by anyone who can reach your Ingress controller, so use TLS: uncomment the <code>tls</code> section of <code>values-prometheus-operator.yaml</code> and create the secret as its comments describe.</li>
+<li>
+<p><strong>From your computer, with <code>kubectl</code>:</strong> forward a local port to Grafana's service, and keep the command running while you use Grafana:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>port-forward<span class="w"> </span>-n<span class="w"> </span>monitoring<span class="w"> </span>svc/monitoring-grafana<span class="w"> </span><span class="m">3000</span>:80
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">15</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
+<p>Then open <code>http://localhost:3000</code>. The service name <code>monitoring-grafana</code> comes from the release name <code>monitoring</code>. If you use your own Grafana, forward to its service instead.</p>
+</li>
+</ul>
+<p>If you installed Grafana with Codacy's values file, log in as <code>admin</code> with the password you set in <code>grafana.adminPassword</code>.</p>
+<h2 id="reading-the-codacy-analysis-dashboard">Reading the Codacy / Analysis dashboard<a class="headerlink" href="#reading-the-codacy-analysis-dashboard" title="Permanent link">#</a></h2>
+<p>Open <strong>Codacy / Analysis</strong> in Grafana and select the namespace where Codacy is installed in <strong>Namespace</strong>, at the top of the dashboard. Each panel also describes itself: hover the information icon next to its title.</p>
+<p>The dashboard has five sections.</p>
+<h3 id="analysis-queue">Analysis queue<a class="headerlink" href="#analysis-queue" title="Permanent link">#</a></h3>
+<p>This section shows what's waiting for analysis and what's running now.</p>
+<ul>
+<li><strong>Repositories waiting:</strong> repositories that Codacy queued for an update, after new commits, branches, or pull requests, and hasn't picked up yet. It's normally zero, or a short burst after pushes. A number that keeps growing means Codacy can't keep up: check that the listener pods are running and read their logs.</li>
+<li><strong>Repositories being updated:</strong> repositories that Codacy is fetching commits for and creating analyses for, right now.</li>
+<li><strong>Analyses running:</strong> one per commit or pull request being analyzed. It can't exceed worker-manager's limits in <code>global.workerManager.workers.config</code>, such as <code>dedicatedMax</code>.</li>
+<li><strong>Tool pods running:</strong> the analysis tools running now. Each analysis runs up to four tools at a time.</li>
+<li><strong>Repositories in the queue, by provider:</strong> the queue over time, one line per Git provider. Waiting repositories should fall back to zero after each burst.</li>
+<li><strong>Analyses and tool pods running:</strong> analyses and tool pods over time. Analyses flat at their maximum while repositories keep waiting means analysis capacity is the limit: raise the limits in <code>global.workerManager.workers.config</code>, and add nodes if the cluster has no room for more.</li>
+</ul>
+<h3 id="failures">Failures<a class="headerlink" href="#failures" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Failed analyses (per hour):</strong> analyses that failed in each hour. Occasional failures happen. If they're steady, open the commit's analysis logs in Codacy.</li>
+<li><strong>Tool pods killed for memory (per hour):</strong> tool pods that Kubernetes stopped because they used more memory than their limit. The issues of those tools are missing from that analysis. If this happens often, give the tools more memory, or check how much memory your nodes have free.</li>
+<li><strong>Queue retries, by provider:</strong> repository updates that Codacy had to retry after an error or timeout from the Git provider. Retries that keep growing usually mean a problem with the Git provider or with Codacy's access to it.</li>
+</ul>
+<h3 id="capacity">Capacity<a class="headerlink" href="#capacity" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Pods waiting for room on a node:</strong> Codacy pods that can't start yet, usually tool pods waiting for free CPU or memory. Short waits while an analysis starts are normal. Pods waiting for minutes mean the cluster is too small for the analysis load.</li>
+<li><strong>Nodes: CPU and memory used:</strong> CPU and memory used across your cluster's nodes. When either stays close to the nodes' capacity, analyses slow down.</li>
+<li><strong>Memory requested by Codacy:</strong> the memory that Codacy's pods reserve, as a share of what your nodes can allocate. It rises while analyses run, because each tool pod reserves its memory.</li>
+</ul>
+<h3 id="services">Services<a class="headerlink" href="#services" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Services answering metrics:</strong> whether Prometheus can read each service's metrics. A service shown as down is stopped or restarting. </li>
+<li><strong>Restarts in the last hour:</strong> containers that restarted. A service that restarts again and again, for example after running out of memory, needs its logs read.</li>
+<li><strong>Database connection timeouts:</strong> how often a service waited too long for a database connection, per 15 minutes. A steady number points at the database: too few connections allowed, or a slow server.</li>
+</ul>
+<h3 id="message-backlog-rabbitmq">Message backlog (RabbitMQ)<a class="headerlink" href="#message-backlog-rabbitmq" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Messages waiting, by queue:</strong> messages waiting in each RabbitMQ queue for the service that reads it. Short peaks are normal. A queue that keeps growing means the service that reads it is down, restarting, or too slow, and the queue's name says which service that is.</li>
+<li><strong>Messages in queues nobody reads:</strong> messages in queues that no service reads. Either the service that reads the queue is down, or a component that no longer runs left the queue behind. Such a queue only grows: check the service, or delete the queue if nothing should read it.</li>
+</ul>
+<h2 id="collecting-logs-with-loki">Collecting logs with Loki<a class="headerlink" href="#collecting-logs-with-loki" title="Permanent link">#</a></h2>
+<p>Codacy's dashboards don't need logs. To also collect the logs of Codacy's pods in Grafana, install <a href="https://grafana.com/oss/loki/">Loki</a>, a log aggregation system, and Promtail, an agent that ships the logs of each node to Loki. Codacy's values file for the Prometheus bundle already adds Loki as a data source in Grafana.</p>
+<h3 id="2-installing-loki">Installing Loki<a class="headerlink" href="#2-installing-loki" title="Permanent link">#</a></h3>
+<p>Copy the configuration file for Loki out of the chart you downloaded to install Codacy, and install it by running the commands below. While the default storage class setting for Loki persistence should suit most use cases, you may need to adjust it to your specific Kubernetes installation. On k3s, its default storage class <code>local-path</code> works as it is.</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>chart/values-files/values-loki.yaml<span class="w"> </span>.
+
+helm<span class="w"> </span>repo<span class="w"> </span>add<span class="w"> </span>grafana<span class="w"> </span>https://grafana.github.io/helm-charts
+
+helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>loki<span class="w"> </span>grafana/loki<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.16.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--create-namespace<span class="w"> </span>--values<span class="w"> </span>values-loki.yaml
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">14</span>.1.1<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
+<h3 id="3-installing-promtail">Installing Promtail<a class="headerlink" href="#3-installing-promtail" title="Permanent link">#</a></h3>
+<p>Copy the configuration file for Promtail out of the chart you downloaded to install Codacy, and install it by running the commands below.</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>chart/values-files/values-promtail.yaml<span class="w"> </span>.
+
+helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class="w"> </span>--atomic<span class="w"> </span>--timeout<span class="w"> </span>600s<span class="w"> </span>promtail<span class="w"> </span>grafana/promtail<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--version<span class="w"> </span><span class="m">2</span>.2.0<span class="w"> </span>--namespace<span class="w"> </span>monitoring<span class="w"> </span>--values<span class="w"> </span>values-promtail.yaml
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">14</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
+<h2 id="setting-up-monitoring-using-crow">Crow<a class="headerlink" href="#setting-up-monitoring-using-crow" title="Permanent link">#</a></h2>
+<p>Codacy Self-hosted no longer installs Crow, the earlier built-in monitoring page at <code>/monitoring</code>. The <a href="#reading-the-codacy-analysis-dashboard">Codacy / Analysis dashboard</a> shows the same information: the repositories waiting for analysis and the analyses running.</p>
+<p>When you upgrade from an earlier version, the upgrade removes Crow and deletes its RabbitMQ queue. Crow's database, <code>crow</code>, stays on your PostgreSQL server: delete it once you no longer need its data.</p>
+<p>To keep Crow running while you move to the dashboards:</p>
+<ol>
+<li>
+<p>Keep the <code>crow</code> database.</p>
+</li>
+<li>
+<p>Add the following to your <code>values-production.yaml</code>. If you already set <code>codacy-ingress.ingress.extraPaths</code>, add the entry to your list instead:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">crow</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">create</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">codacy-ingress</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ingress</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">extraPaths</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/monitoring</span>
+<span class="w">        </span><span class="nt">pathType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ImplementationSpecific</span>
+<span class="w">        </span><span class="nt">backend</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> service</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">codacy-crow</span><span class="p p-Indicator">,</span><span class="nt"> port</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">http</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">13</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">12</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">11</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
-</code></pre></div>
-</div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>helm<span class="w"> </span>upgrade<span class="w"> </span><span class="o">(</span>...options<span class="w"> </span>used<span class="w"> </span>to<span class="w"> </span>install<span class="w"> </span>Codacy...<span class="o">)</span><span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--version<span class="w"> </span><span class="m">10</span>.0.0<span class="w"> </span><span class="se">\</span>
-<span class="w">             </span>--values<span class="w"> </span>values-monitoring.yaml
-</code></pre></div>
-</div>
-</div>
-</div>
+</li>
+<li>
+<p>Set your own password for Crow in <code>global.crow.config.passwordAuth.password</code>. Crow's default user is <code>codacy</code> with the password <code>C0dacy123</code>, so anyone who can reach Codacy could otherwise log in.</p>
+</li>
+<li>
+<p>Apply it with a Helm upgrade, running the command <a href="../../#helm-upgrade">used to install Codacy</a>.</p>
 </li>
 </ol>
 
@@ -10277,7 +10461,7 @@ helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class=
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-11-03 09:48:15"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 3, 2026 09:48:15 UTC">November 3, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 

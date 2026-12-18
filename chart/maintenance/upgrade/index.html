@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-12-14 09:51:33">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3235,6 +3256,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../configuration/container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -10004,6 +10088,29 @@ helm<span class="w"> </span>upgrade<span class="w"> </span>codacy<span class="w"
 <span class="w">             </span>--namespace<span class="w"> </span>codacy<span class="w"> </span><span class="se">\</span>
 <span class="w">             </span>--values<span class="w"> </span>codacy.yaml
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Changed settings restart only what uses them</p>
+<p>After the upgrade, Codacy restarts the components whose settings changed, and only those, so new values apply without restarting anything by hand. <code>kubectl logs job/codacy-settings-restart --namespace codacy</code> shows which components it restarted. To skip these restarts, set <code>upgrade.restartOnSettingsChange</code> to <code>false</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Upgrading from v17: a new RabbitMQ</p>
+<p>The upgrade replaces the bundled RabbitMQ 3.8 with RabbitMQ 4.2, which can't read the old broker's data, so the new broker starts empty on a volume of its own:</p>
+<ul>
+<li>Before the upgrade changes anything, it waits up to 5 minutes for Codacy's services to finish the messages already waiting in the old broker. Any it couldn't wait for are listed in the output of <code>kubectl logs job/codacy-rabbitmq-drain --namespace codacy</code>. Set <code>upgrade.rabbitmqDrainMinutes</code> to change the wait.</li>
+<li>The old broker's volume, <code>data-codacy-rabbitmq-ha-0</code>, stays. Delete it once Codacy works on the new version.</li>
+<li>If your values set <code>rabbitmq-ha.replicaCount</code> above 1 or set <code>rabbitmq-ha.image</code>, the upgrade stops with a message that names the value: remove it and run the upgrade again.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Upgrading from v17: 64-bit ids</p>
+<p>Before the upgrade changes anything, it widens 12 id columns in the <code>analysis</code> database from 32-bit to 64-bit, so their ids can't run out. Later upgrades find nothing left to do.</p>
+<ul>
+<li>PostgreSQL rewrites each table while it widens it, and Codacy can't read or write that table until it's done. On large databases, plan for a longer maintenance window, and add <code>--timeout 30m</code> to the <code>helm upgrade</code> command: the default of 5 minutes may not be enough. In our tests, 30 million rows took under a minute. </li>
+<li>Rewriting a table needs free disk space on the database server about the size of the table and its indexes.</li>
+<li><code>kubectl logs job/codacy-bigint-ids --namespace codacy</code> lists each column and how long it took. If a table stays in use for too long, the upgrade stops: run it again, and the job carries on from where it stopped. To upgrade without widening the columns, set <code>upgrade.bigintIds</code> to <code>false</code>.</li>
+<li>If you restore Codacy's databases from a dump after the upgrade, run the same <code>helm upgrade</code> command again once the restore is done: the restored tables come back with 32-bit ids.</li>
+</ul>
+</div>
 </li>
 <li>
 <p>Update your Codacy command-line tools to the versions that Codacy Self-hosted v17.0.0 works with:</p>
@@ -10021,7 +10128,7 @@ helm<span class="w"> </span>upgrade<span class="w"> </span>codacy<span class="w"
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-12-14 09:51:33"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 14, 2026 09:51:33 UTC">December 14, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 

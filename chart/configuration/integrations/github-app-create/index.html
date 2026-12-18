@@ -32,7 +32,7 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
   
-    <meta http-equiv="last-modified" content="2026-10-30 11:25:48">
+    <meta http-equiv="last-modified" content="2026-12-18 15:55:08">
   
 
     
@@ -2888,6 +2888,27 @@
 </a></li>
   
 
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../../infrastructure/k3s-quickstart/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a k3s cluster
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
           </ul>
         </nav>
       
@@ -3037,7 +3058,21 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-      
+      <label class="md-nav__link md-nav__link--active" for="__toc">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating a GitHub App
+  
+
+    
+  </span>
+  
+  
+<span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M184 112l144 144-144 144"/></svg></span></label>
       <a href="./" class="md-nav__link md-nav__link--active">
   
   
@@ -3054,6 +3089,25 @@
   
 </a>
       
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#updating-the-permissions-of-an-existing-github-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the permissions of an existing GitHub App
+      
+    </span>
+  </a>
+  
+</li></ul>
+  
+</nav>
     </li>
   
 
@@ -3243,6 +3297,69 @@
     
   
     Logging
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../webhooks/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webhooks
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../proactive-sca/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive SCA
+  
+
+    
+  </span>
+  
+  
+</a></li>
+  
+
+  
+  
+  
+  
+    <li class="md-nav__item"><a href="../../container-scanning/" class="md-nav__link">
+  
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Container scanning
   
 
     
@@ -9900,6 +10017,18 @@
   
   
   
+    <label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"><svg class="docs-icon docs-ionicon docs-ionicon--nav" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="48" d="M244 400L100 256l144-144M120 256h292"/></svg></span>On this page</label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item">
+  <a href="#updating-the-permissions-of-an-existing-github-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the permissions of an existing GitHub App
+      
+    </span>
+  </a>
+  
+</li></ul>
+  
 </nav>
                   </div>
                 </div>
@@ -9988,6 +10117,10 @@
 
 <h1 id="creating-a-github-app">Creating a GitHub App<a class="headerlink" href="#creating-a-github-app" title="Permanent link">#</a></h1>
 <p>You must create and correctly set up a <a href="https://docs.github.com/en/developers/apps/getting-started-with-apps/about-apps">GitHub App</a> to allow Codacy Self-hosted to integrate with GitHub.</p>
+<div class="admonition important">
+<p class="admonition-title">This page describes the next version of Codacy Self-hosted, planned for January 2027</p>
+<p>If you run Codacy Self-hosted 17.x or earlier, contact <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;">&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#100;&#97;&#99;&#121;&#46;&#99;&#111;&#109;</a> before you install, upgrade, or change your configuration following this page.</p>
+</div>
 <p>To create the GitHub App:</p>
 <ol>
 <li>
@@ -10014,7 +10147,7 @@
 </tr>
 <tr>
 <td>User authorization callback URL</td>
-<td><code>https://codacy.example.com</code></td>
+<td>Add each URL with <strong>Add Callback URL</strong>.<br/><br/>For GitHub Cloud:<br/><code>https://codacy.example.com</code><br/><code>https://codacy.example.com/login/GithubReadOnly</code><br/><code>https://codacy.example.com/login/Github</code><br/><br/>For GitHub Enterprise:<br/><code>https://codacy.example.com</code><br/><code>https://codacy.example.com/login/GitHubEnterprise</code><br/><br/>GitHub rejects the login with "The redirect_uri is not associated with this application" if the URL that Codacy returns to isn't in the list.</td>
 </tr>
 <tr>
 <td>Request user authorization (OAuth) during installation</td>
@@ -10022,23 +10155,35 @@
 </tr>
 <tr>
 <td>Webhook URL</td>
-<td>For GitHub Cloud:<br/><code>https://codacy.example.com/2.0/events/gh/organization</code><br/><br/>For GitHub Enterprise:<br/><code>https://codacy.example.com/2.0/events/ghe/organization</code></td>
+<td>For GitHub Cloud:<br/><code>https://codacy.example.com/api/v3/events/gh/app</code><br/><br/>For GitHub Enterprise:<br/><code>https://codacy.example.com/api/v3/events/ghe/app</code></td>
+</tr>
+<tr>
+<td>Webhook secret</td>
+<td>A random value, for example the output of <code>openssl rand -hex 32</code>. Set the same value in Codacy's <code>webhookSecret</code> setting, as described for <a href="../github-cloud/">GitHub Cloud</a> or <a href="../github-enterprise/">GitHub Enterprise</a>.</td>
 </tr>
 <tr>
 <td><strong>Repository permissions</strong></td>
 <td></td>
 </tr>
 <tr>
-<td>Administration</td>
-<td>Read &amp; write</td>
-</tr>
-<tr>
 <td>Checks</td>
 <td>Read &amp; write</td>
 </tr>
 <tr>
+<td>Contents</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>Custom properties</td>
+<td>Read only</td>
+</tr>
+<tr>
 <td>Issues</td>
 <td>Read &amp; write</td>
+</tr>
+<tr>
+<td>Merge queues</td>
+<td>Read only</td>
 </tr>
 <tr>
 <td>Metadata</td>
@@ -10061,6 +10206,10 @@
 <td></td>
 </tr>
 <tr>
+<td>Custom properties</td>
+<td>Read only</td>
+</tr>
+<tr>
 <td>Members</td>
 <td>Read only</td>
 </tr>
@@ -10077,8 +10226,8 @@
 <td>Read only</td>
 </tr>
 <tr>
-<td>Git SSH keys</td>
-<td>Read &amp; write</td>
+<td><strong>Subscribe to events</strong></td>
+<td>Custom property<br/>Custom property values<br/>Merge group<br/>Organization<br/>Repository</td>
 </tr>
 <tr>
 <td>Where can this GitHub App be installed?</td>
@@ -10086,6 +10235,11 @@
 </tr>
 </tbody>
 </table>
+<p>
+</p>
+<p>Codacy clones your repositories using the GitHub App, which needs the <strong>Contents</strong> permission for that. Without it, Codacy can't analyze private repositories.</p>
+<p>With <strong>Merge queues</strong> and the <strong>Merge group</strong> event, Codacy reports its status on the commits that a GitHub merge queue tests, so a merge queue that requires Codacy's status can merge.</p>
+<p>Codacy accepts the GitHub App's events only when they're signed with the webhook secret, so set the same secret in the GitHub App and in Codacy.</p>
 </li>
 <li>
 <p>Scroll to the bottom of the page, click <strong>Generate a private key</strong>, and save the <code>.pem</code> file containing the private key.</p>
@@ -10101,6 +10255,23 @@
 </ul>
 </li>
 </ol>
+<h2 id="updating-the-permissions-of-an-existing-github-app">Updating the permissions of an existing GitHub App<a class="headerlink" href="#updating-the-permissions-of-an-existing-github-app" title="Permanent link">#</a></h2>
+<p>If you already have a GitHub App for Codacy, for example from an earlier version of Codacy Self-hosted, compare it with the table above. GitHub Apps created for earlier versions send their events to a URL that Codacy no longer uses, without a webhook secret, and don't have the <strong>Contents</strong>, <strong>Custom properties</strong> and <strong>Merge queues</strong> permissions:</p>
+<ol>
+<li>
+<p>Open the settings of the GitHub App. Set the <strong>Webhook URL</strong> and the <strong>Webhook secret</strong> as in the table above, and click <strong>Save changes</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Permissions &amp; events</strong>. Set the repository permissions <strong>Contents</strong>, <strong>Custom properties</strong> and <strong>Merge queues</strong>, and the organization permission <strong>Custom properties</strong>, to <strong>Read-only</strong>. Under <strong>Subscribe to events</strong>, select the events in the table above. Then click <strong>Save changes</strong>.</p>
+</li>
+<li>
+<p>Set the same webhook secret in Codacy's <code>webhookSecret</code> setting, as described for <a href="../github-cloud/">GitHub Cloud</a> or <a href="../github-enterprise/">GitHub Enterprise</a>, and upgrade Codacy with the new value.</p>
+</li>
+<li>
+<p>An owner of each organization where the GitHub App is installed must accept the new permissions. On GitHub, open the organization's <strong>Settings</strong>, click <strong>GitHub Apps</strong>, click <strong>Review request</strong> next to the Codacy GitHub App, and click <strong>Accept new permissions</strong>.</p>
+</li>
+</ol>
+<p>Until an owner accepts it, Codacy shows a banner asking to update the permissions of the GitHub App, and doesn't analyze the private repositories of that organization.</p>
 
   
     
@@ -10109,7 +10280,7 @@
 
   <aside class="md-source-file docs-revision" aria-label="Page information">
     <span>Last updated</span>
-    <time datetime="2026-10-30 11:25:48"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 30, 2026 11:25:48 UTC">October 30, 2026</span></time>
+    <time datetime="2026-12-18 15:55:08"><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 18, 2026 15:55:08 UTC">December 18, 2026</span></time>
   </aside>
 
 
