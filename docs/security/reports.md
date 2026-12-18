@@ -23,13 +23,13 @@ The report reads from top to bottom:
 
 ### Filter and select what the report shows {: id="overview-filters"}
 
-To limit the whole report to part of your organization, use the filters above it: **Segments**, **Repositories**, and **Scan types**.
+To limit the whole report to part of your organization, use the filters above it: **Segments** and **Repositories**.
 !!! info "Check out how to [enable and configure **Segments**](../organizations/segments.md#enabling-segments)"
 
 To look closer at one part of the data, click it in a panel. A selection filters only the panels that come after it, so you can narrow the report step by step:
 
 1.  Click one or more severities in **Open findings by severity**. The scan type panel, the trend charts, and the repositories list show only findings of those severities.
-1.  Click one or more scan types in **Open findings by scan type**. This sets the same scan types as the **Scan types** filter, so it applies to the whole report.
+1.  Click one or more scan types in **Open findings by scan type**. The trend charts and the repositories list show only findings of those scan types.
 1.  Click a week in **New vs fixed** or **Unignored vs ignored**. The repositories list ranks repositories by that count for that week.
 
 Each selection appears as a label in the titles of the panels it filters. To remove a selection, click **Clear selection** next to the title of the panel where you made it. Selecting every value of a panel is the same as selecting none.
