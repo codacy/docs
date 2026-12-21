@@ -26,6 +26,10 @@ fields:
     kubernetes: Kubernetes
     microk8s: MicroK8s
     postgresql: PostgreSQL
+    # The last line of the helm upgrade commands on the configuration pages: versions up to
+    # 17.x end with the MicroK8s values file, commented out; later versions with the sizing
+    # profile, "--values values-size-<your installation type>.yaml". Not shown in tables.
+    sizing_values: Sizing values file
 
 versions:
     # v17.0.0 has no product or component changes: requirements.lock matches 16.0.0, and
@@ -38,6 +42,7 @@ versions:
       kubernetes: "1.30 to 1.33"
       microk8s: "1.30 to 1.33"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     # kubernetes follows the v16.0.0 release note. docs/requirements.md at the chart tag
     # was never updated; the chart CI install jobs at 16.0.0 run on MicroK8s 1.30 to 1.33
     # only (chart 0a1a1cd removed the 1.19 to 1.27 jobs), so microk8s follows the same range.
@@ -47,6 +52,7 @@ versions:
       kubernetes: "1.30 to 1.33"
       microk8s: "1.30 to 1.33"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     # kubernetes follows the v15.0.0 release note, which adds 1.30. docs/requirements.md at
     # the chart tag was never updated; the chart CI at 15.0.0 installs on 1.19 to 1.27 and 1.30.
     - version: "15.0.0"
@@ -55,24 +61,28 @@ versions:
       kubernetes: "1.22 to 1.27, and 1.30"
       microk8s: "1.19"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     - version: "14.1.1"
       analysis_cli: "7.9.5"
       coverage_reporter: "13.10.15"
       kubernetes: "1.22 to 1.27 (1.26 recommended)"
       microk8s: "1.19"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     - version: "14.0.0"
       analysis_cli: "7.9.5"
       coverage_reporter: "13.10.15"
       kubernetes: "1.22 to 1.27 (1.26 recommended)"
       microk8s: "1.19"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     - version: "13.0.0"
       analysis_cli: "7.9.5"
       coverage_reporter: "13.10.15"
       kubernetes: "1.22 to 1.26 (1.23 recommended)"
       microk8s: "1.19"
       postgresql: "11.20 or 12 (12 recommended)"
+      sizing_values: "# --values values-microk8s.yaml"
     # TODO: verify coverage_reporter. The release notes list 13.10.15 for v12.0.0 and
     # later, which is older than the 13.13.1 listed for v11.0.0.
     - version: "12.0.0"
@@ -81,15 +91,18 @@ versions:
       kubernetes: "1.22 to 1.25 (1.23 recommended)"
       microk8s: "1.19"
       postgresql: "11.20"
+      sizing_values: "# --values values-microk8s.yaml"
     - version: "11.0.0"
       analysis_cli: "7.8.3"
       coverage_reporter: "13.13.1"
       kubernetes: "1.22 to 1.23 (1.23 recommended)"
       microk8s: "1.19"
       postgresql: "11.20"
+      sizing_values: "# --values values-microk8s.yaml"
     - version: "10.0.0"
       analysis_cli: "7.7.4"
       coverage_reporter: "13.12.3"
       kubernetes: "1.19 to 1.22 (1.22 recommended)"
       microk8s: "1.19 to 1.22 (1.19 recommended)"
       postgresql: "11.18"
+      sizing_values: "# --values values-microk8s.yaml"

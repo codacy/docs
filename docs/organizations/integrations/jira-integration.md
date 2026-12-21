@@ -51,21 +51,23 @@ Jira doesn't tell Codacy why it rejected the token. The usual causes are:
 
 ### Reconnecting Jira
 
-Reconnecting gives Codacy a new access token for the same Jira site. It keeps your settings, security items, and linked Jira tickets.
+Reconnecting gives Codacy a new access token for the same Jira site and makes you the connected Jira user. It keeps your settings, security items, and linked Jira tickets.
+
+You can also reconnect while Codacy still has access to Jira. For example, reconnect when the person who connected Jira leaves your organization.
 
 !!! important
     Don't uninstall the Jira integration to fix lost access. Uninstalling deletes all associated open items. Installing again only imports open Jira issues labeled **security** and created up to 90 days before the new installation, as new items, so items from older Jira issues are lost.
 
 To reconnect Jira:
 
-1.  Open your organization **Integrations**, page **Jira**, and click **Reconnect Jira** to proceed to Atlassian's website. You can also click **Reconnect Jira** on the banner at the top of the organization pages.
+1.  Open your organization **Integrations**, page **Jira**, and click **Reconnect Jira** to proceed to Atlassian's website. While Codacy has access to Jira, the button is in the **Connection** panel. After Codacy loses access, the button is in the banner at the top of the Jira page and of the other organization pages.
 
     !!! note
         Only organization admins and managers can reconnect Jira. Other members see who to ask instead.
 
 1.  On Atlassian's website, sign in with a Jira account that has admin permissions and access to the same Jira site, then authorize Codacy. To connect a different Jira site, uninstall the integration and install it again.
 
-    If you authorize a different Jira site, Codacy shows the error **We couldn't complete your request** and doesn't reconnect Jira.
+    If you authorize a different Jira site, Codacy shows the error **Jira site does not match** and doesn't reconnect Jira.
 
 1.  Once successful, you're redirected back to Codacy and see the message **Jira reconnected**.
 
