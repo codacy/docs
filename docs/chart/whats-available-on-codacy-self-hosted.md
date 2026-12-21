@@ -8,6 +8,8 @@ Codacy Self-hosted has the same features in every supported version, from v{{ se
 
 The rest of the documentation describes Codacy Cloud. Use this page to find out which of those pages apply to your Codacy Self-hosted instance.
 
+The next version of Codacy Self-hosted, planned for January 2027, adds features. See [Next version of Codacy Self-hosted](#next-version).
+
 ## Available on Codacy Self-hosted {: id="available"}
 
 These pages apply to Codacy Self-hosted. Where a page needs your instance URL or a tool version, [Using Codacy tools with Codacy Self-hosted](using-codacy/using-codacy-tools-with-codacy-self-hosted.md) lists the changes:
@@ -42,6 +44,18 @@ These features aren't available on Codacy Self-hosted:
 -   **Your account:** [user session management](../account/user-session-management.md)
 -   **Enterprise Cloud:** [GitHub Enterprise Cloud](../enterprise-cloud/github-enterprise-cloud.md)
 -   **Tools:** Trivy, Opengrep, Lizard, Ruff, Biome, SQLFluff, and jscpd. The [supported languages and tools](../getting-started/supported-languages-and-tools.md) page lists every tool on Codacy Cloud. To check the tools and tool versions your Codacy Self-hosted version ships, see its [release note](../release-notes/self-hosted/index.md).
+
+## Next version of Codacy Self-hosted {: id="next-version"}
+
+<!-- TODO: verify: at release, add the version's row to data/self-hosted-versions.yml, move these lines into the sections above for that version, and update the Trivy and container scanning entries under "Only on Codacy Cloud". -->
+
+The next version of Codacy Self-hosted, planned for January 2027, adds these features. If you run Codacy Self-hosted v{{ self_hosted_latest.version }} or earlier, the sections above still apply to you.
+
+-   **Webhooks:** every organization can send [webhooks](configuration/webhooks.md) when Codacy finishes analyzing a branch or a pull request.
+-   **Proactive SCA:** in organizations that have SCA, Codacy re-scans the dependencies of your repositories every night with Trivy. See [Proactive SCA](configuration/proactive-sca.md).
+-   **Container scanning:** Codacy scans the SBOMs of your Docker images every night. It's off by default. See [Container scanning](configuration/container-scanning.md).
+-   **Monitoring:** Prometheus metrics and Grafana dashboards for the analysis queue, running analyses, failures, and cluster capacity. See [Monitoring](configuration/monitoring.md).
+-   **A single machine:** you can install Codacy on one machine with [k3s](infrastructure/k3s-quickstart.md), and size the cluster for your team with [sizing profiles](requirements.md#standard-cluster-provisioning).
 
 ## See also
 
