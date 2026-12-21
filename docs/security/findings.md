@@ -57,7 +57,7 @@ You can ignore a finding using the context menu both in the findings list page a
 
 From an organization standpoint, ignoring a finding means that you accept the risk it poses and you're not planning on addressing the issue.
 
-From Codacy's standpoint, ignoring a finding means it will be removed from the metrics featured in the [Overview report](reports.md#overview). Note that the [Open Findings history](reports.md#open-findings-history) chart will only be changed at the start of next week.
+From Codacy's standpoint, ignoring a finding means it will be removed from the metrics featured in the [Overview report](reports.md#overview), including the [Open findings over time by severity](reports.md#open-findings-history) chart.
 
 !!! info "[Jira](../organizations/integrations/jira-integration.md) findings can't be ignored in Codacy. You should closed the issue directly in Jira."
 

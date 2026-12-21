@@ -30,7 +30,7 @@ To look closer at one part of the data, click it in a panel. A selection filters
 
 1.  Click one or more severities in **Open findings by severity**. The scan type panel, the trend charts, and the repositories list show only findings of those severities.
 1.  Click one or more scan types in **Open findings by scan type**. The trend charts and the repositories list show only findings of those scan types.
-1.  Click a week in **New vs fixed** or **Unignored vs ignored**. The repositories list ranks repositories by that count for that week.
+1.  Click a bar in **New vs fixed** or **Unignored vs ignored**. The repositories list ranks repositories by that count for that week or month.
 
 Each selection appears as a label in the titles of the panels it filters. To remove a selection, click **Clear selection** next to the title of the panel where you made it. Selecting every value of a panel is the same as selecting none.
 
@@ -38,7 +38,7 @@ To copy the data behind a panel, open the options menu in its top right-hand cor
 
 ### Open findings {: id="open-findings-overview"}
 
-The **Open findings** panel shows how many security findings are open in your organization right now, and how much that number changed in the last three months.
+The **Open findings** panel shows how many security findings are open in your organization right now, and how much that number changed since the previous week.
 
 To see these findings, hover over the number and click **Check findings**. The **Findings** page opens with the same repositories selected.
 
@@ -60,35 +60,38 @@ The **Open findings by severity** panel shows how many open findings you have of
 
 The **Open findings by scan type** panel shows how many open findings each scan type detected, such as **Code security**, **Dependencies**, or **Exposed secrets**, and how each count changed since the previous week. When you select severities, the panel counts only findings of those severities.
 
+The panel can also show these rows:
+
+-   **Not attributed:** open findings that have no scan type. You can't select this row.
+-   **Not in your plan:** a scan type your organization doesn't have. Click **Upgrade** to see how to add it.
+
 ### Open findings over time by severity {: id="open-findings-history"}
 
-The **Open findings over time by severity** chart shows how many findings were open each week, split by severity.
+The **Open findings over time by severity** chart shows the average number of open findings in each week, split by severity. For **Last 3 years** and **Max**, each point is the average for a month.
 
 ![Open findings over time by severity chart](images/security-risk-management-overview-over-time.png)
 
-<!-- TODO: verify — OD-1130 says each point is the weekly average of open findings, not the count at the end of the week; confirm with engineering, then say so here -->
-
 To change the period, use the drop-down in the top right-hand corner of the chart: **Last 30 days**, **Last 90 days**, **Last 6 months**, **Last 12 months**, **Last 3 years**, or **Max**. The period applies to all three trend charts. Periods longer than the data Codacy has collected for your organization aren't available.
 
-To see the values for one week in all three trend charts, hover over that week.
+To see the values for one week or month in all three trend charts, hover over it.
 
 ### New vs fixed {: id="activity-history"}
 
 The **New vs fixed** chart shows how many findings Codacy detected and how many were fixed each week. New findings sit above the line and fixed findings below it, so a week where more findings were fixed than detected shows a longer bar below the line. The totals for the period are under the chart title.
 
-To see which repositories had the most new or fixed findings in a week, click that week's bar.
+To see which repositories had the most new or fixed findings in a week or month, click its bar.
 
 ### Unignored vs ignored {: id="unignored-vs-ignored"}
 
 The **Unignored vs ignored** chart shows how many findings were [ignored](findings.md#ignoring-findings) and unignored each week, with the totals for the period under the chart title. Ignored findings don't count as open, so a week with many ignored findings can explain a drop in the other charts.
 
-To see which repositories had the most ignored or unignored findings in a week, click that week's bar.
+To see which repositories had the most ignored or unignored findings in a week or month, click its bar.
 
 ### Repositories with the most open findings {: id="top-10-high-risk-repositories"}
 
-The **Repositories with the most open findings** list shows the 14 repositories with the most open findings, and how each count changed since the previous week. It follows every selection you make on the report. When you select a week in a trend chart, the list ranks repositories by that week's count instead.
+The **Repositories with the most open findings** list shows the 14 repositories with the most open findings, and how each count changed since the previous week. It follows every selection you make on the report. When you select a bar in a trend chart, the list ranks repositories by that count instead.
 
-To open a repository's dashboard, click the repository.
+To see a repository's findings, click the repository. The **Findings** page opens with that repository and your severity and scan type selections.
 
 !!! note
     The list may show fewer repositories if fewer have open findings, or if some repositories are hidden because you don't have permission to see them.
