@@ -13,7 +13,7 @@ To open the Reports tab, select an organization from the top navigation bar and 
 
 The **Overview** report shows how many security findings are open in your organization, where they are, and whether that number is going up or down. Use it to decide which severities, scan types, and repositories to work on first, and to show stakeholders how your security posture changes over time.
 
-<!-- TODO: verify — add a screenshot of the new Overview report (images/security-risk-management-overview.png) once it's on for every organization (OD-1129) -->
+![Security and risk management Overview report](images/security-risk-management-overview.png)
 
 The report reads from top to bottom:
 
@@ -63,6 +63,8 @@ The **Open findings by scan type** panel shows how many open findings each scan 
 ### Open findings over time by severity {: id="open-findings-history"}
 
 The **Open findings over time by severity** chart shows how many findings were open each week, split by severity.
+
+![Open findings over time by severity chart](images/security-risk-management-overview-over-time.png)
 
 <!-- TODO: verify — OD-1130 says each point is the weekly average of open findings, not the count at the end of the week; confirm with engineering, then say so here -->
 
