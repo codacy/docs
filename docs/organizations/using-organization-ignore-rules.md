@@ -33,29 +33,11 @@ To add ignore rules to your organization:
 
 Each repository applies the new rules on its next analysis, on every branch. Issues and security findings in the ignored files then close as fixed.
 
-## Editing an organization ignore rule {: id="editing"}
+## Managing organization ignore rules {: id="managing"}
 
-To edit an organization ignore rule:
+To edit or delete a rule, open your organization **Policies** page, tab **Ignore rules**, and click the **⋯** menu on the rule's row. Each repository applies the change on its next analysis.
 
-1.  Open your organization **Policies** page, tab **Ignore rules**.
-
-1.  Click the **⋯** menu on the rule's row and select **Edit**.
-
-1.  Change the path, the tools, or the reason, and click **Save changes**.
-
-    If you change the path, Codacy replaces the rule with a new one, with you as the author.
-
-Each repository applies the change on its next analysis.
-
-## Deleting an organization ignore rule {: id="deleting"}
-
-To delete an organization ignore rule:
-
-1.  Open your organization **Policies** page, tab **Ignore rules**.
-
-1.  Click the **⋯** menu on the rule's row, select **Delete**, and confirm.
-
-Every repository in your organization analyzes the files again from its next analysis and reports their issues, unless something else still ignores them, such as a rule of the repository.
+If you change a rule's path, Codacy replaces the rule with a new one, with you as the author. When you delete a rule, every repository in your organization analyzes its files again and reports their issues, unless something else still ignores them, such as a rule of the repository.
 
 ## How organization rules combine with each repository's settings {: id="combining"}
 
