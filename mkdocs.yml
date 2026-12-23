@@ -701,6 +701,7 @@ nav:
                       - organizations/reporting/codacy-usage.md
                 - organizations/using-gate-policies.md
                 - organizations/using-coding-standards.md
+                - organizations/using-organization-ignore-rules.md
                 - organizations/ai-risk-hub.md
                 - Managing integrations:
                       - organizations/integrations/default-git-provider-integration-settings.md

@@ -10,6 +10,8 @@ Ignore generated code, third-party libraries, and other files that aren't releva
 
 Ignore rules apply to every branch of the repository, starting from the next analysis. Issues and security findings in the ignored files close as fixed.
 
+To ignore the same paths in every repository of your organization, use [organization ignore rules](../organizations/using-organization-ignore-rules.md).
+
 ## Adding ignore rules
 
 To add ignore rules to a repository:
@@ -81,19 +83,35 @@ To delete several rules at once, select the checkboxes next to them and click **
 
 The list also shows the [paths that Codacy ignores by default](#default-ignored-files) that match files in your repository. You can't select, edit, or delete them.
 
+## Organization rules on the list {: id="organization-rules"}
+
+Your organization can have [ignore rules that apply to every repository](../organizations/using-organization-ignore-rules.md). The **Ignore rules** tab lists them after the repository's own rules, with **Organization** in the **Source and scope** column. To list only these rules and the Codacy defaults, click **Source and scope** and select **Organization**.
+
+![Repository and organization rules on the Ignore rules tab of the Files page](images/ignore-rules-organization.png)
+
+You can't select, edit, or delete organization rules from a repository. To see them all, click the link icon on the rule's row, which opens your organization's ignore rules. Organization admins and organization managers can change them there.
+
+-   **You don't see an organization rule:** The list hides organization rules that match no files in the repository. A new organization rule shows **Not analyzed yet** until the next analysis.
+-   **Codacy doesn't add your rule:** If an organization rule already ignores the path for the same tools, Codacy doesn't add the repository rule and shows a message with the path.
+-   **A file is still ignored after you delete its rule:** An organization rule can ignore the same file. Codacy shows a message with the path of that organization rule.
+
+To analyze a file that an organization rule ignores, ask an organization admin or organization manager to edit or delete the rule, which affects every repository. If the rule applies to all tools, you can instead bring the file back in one repository with [`include_paths`](codacy-configuration-file.md#include-files) in a Codacy configuration file. The [repository's own ignore rules then stop applying](#ignore-rules-or-configuration-file).
+
 ## Ignore rules from the repository setup {: id="repository-setup"}
 
-When you add a repository, Codacy sets it up before the first analysis. The setup adds ignore rules for files that Codacy doesn't already [ignore by default](#default-ignored-files), such as generated code, vendored code, and build output. These rules show **Auto-configuration** in the **Source** column, with the reason `Repository setup`.
+When you add a repository, Codacy sets it up before the first analysis. The setup adds ignore rules for files that Codacy doesn't already [ignore by default](#default-ignored-files), such as generated code, vendored code, and build output. These rules show **Auto-configuration** in the **Source and scope** column, with the reason `Repository setup`.
 
 -   Rules for test folders apply only to the tools that skip tests by default, such as Lizard. The other tools still analyze your tests. See [ignoring files for specific tools](#specific-tools).
 -   The setup doesn't add rules for test fixtures.
 -   If your repository has a [Codacy configuration file](#ignore-rules-or-configuration-file), the setup doesn't add any rules.
 
-To list these rules, on the **Ignore rules** tab, click **Source** and select **Auto-configuration**. You can [edit or delete them](#managing-ignore-rules) like any other rule.
+To list these rules, on the **Ignore rules** tab, click **Source and scope** and select **Auto-configuration**. You can [edit or delete them](#managing-ignore-rules) like any other rule.
 
 ## Choosing between ignore rules and a Codacy configuration file {: id="ignore-rules-or-configuration-file"}
 
-You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). **If your repository has a `.codacy.yml` or `.codacy.yaml` file on its default branch, none of its ignore rules apply,** even if the file doesn't use `exclude_paths`. The **Ignore rules** tab becomes read-only, and you ignore files by committing changes to the configuration file.
+You can also ignore files with `exclude_paths` in a [Codacy configuration file](codacy-configuration-file.md#ignore-files). **If your repository has a `.codacy.yml` or `.codacy.yaml` file on its default branch, none of the repository's own ignore rules apply,** even if the file doesn't use `exclude_paths`. The **Ignore rules** tab becomes read-only, and you ignore files by committing changes to the configuration file.
+
+[Organization ignore rules](../organizations/using-organization-ignore-rules.md) and the [Codacy defaults](#default-ignored-files) still apply to repositories with a configuration file.
 
 Use a configuration file if you need to analyze files that a Codacy default ignores, with [`include_paths`](codacy-configuration-file.md#include-files), if you use it for other settings, or if you want changes to what Codacy ignores reviewed in pull requests. Otherwise, use ignore rules: you manage them on the Codacy UI, without a commit, and they apply to every branch.
 
@@ -101,7 +119,7 @@ To move to ignore rules, delete the configuration file from your default branch 
 
 ## Limits
 
-Each repository can have up to:
+Each repository can have up to the following, not counting [organization rules](../organizations/using-organization-ignore-rules.md#limits), which have their own limits:
 
 -   **5,000 rules.** Every rule counts toward this limit, whatever its type.
 -   **A limited number of globs.** Plain folders, such as `docs/**`, and lists of file extensions, such as `**/*.{ts,tsx}`, don't count toward this limit. A glob with several alternatives can count more than once.
