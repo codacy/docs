@@ -29,7 +29,7 @@ To add ignore rules to your organization:
 
 1.  Click **Add ignore rule**.
 
-<!-- TODO: screenshot of the Ignore rules tab on the organization Policies page, with a few rules, as an admin. Save as images/organization-ignore-rules.png. Alt text: "The Ignore rules tab on the organization Policies page" -->
+![The Ignore rules tab on the organization Policies page](images/organization-ignore-rules.png)
 
 Each repository applies the new rules on its next analysis, on every branch. Issues and security findings in the ignored files then close as fixed.
 

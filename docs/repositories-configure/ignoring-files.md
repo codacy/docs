@@ -87,7 +87,7 @@ The list also shows the [paths that Codacy ignores by default](#default-ignored-
 
 Your organization can have [ignore rules that apply to every repository](../organizations/using-organization-ignore-rules.md). The **Ignore rules** tab lists them after the repository's own rules, with **Organization** in the **Source and scope** column. To list only these rules and the Codacy defaults, click **Source and scope** and select **Organization**.
 
-<!-- TODO: screenshot of the Ignore rules tab on the repository Files page, with repository and organization rules. Save as images/ignore-rules-organization.png. Alt text: "Repository and organization rules on the Ignore rules tab of the Files page" -->
+![Repository and organization rules on the Ignore rules tab of the Files page](images/ignore-rules-organization.png)
 
 You can't select, edit, or delete organization rules from a repository. To see them all, click the link icon on the rule's row, which opens your organization's ignore rules. Organization admins and organization managers can change them there.
 
