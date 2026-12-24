@@ -6,7 +6,7 @@ defusedxml==0.7.1
 
 # Markdown extensions
 Pygments==2.21.0
-pymdown-extensions==13.1.2
+pymdown-extensions==14.0
 
 # MkDocs plugins
 mkdocs-exclude-search==0.6.7
