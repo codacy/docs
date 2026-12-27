@@ -760,6 +760,7 @@ nav:
                       - chart/configuration/webhooks.md
                       - chart/configuration/proactive-sca.md
                       - chart/configuration/container-scanning.md
+                      - chart/configuration/dast.md
                 - Maintenance and operations:
                       - chart/maintenance/license.md
                       - chart/maintenance/upgrade.md

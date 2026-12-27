@@ -72,6 +72,7 @@ The following is a simplified overview of how to calculate resource allocation f
 | Platform<br/>(1 pod replica per component)                                             | 4                                            | 14 GB                                         |
 | Analysis<br/>(per concurrent analysis: 1 Analysis Worker pod with **up to** 4 linters) | 5<br/>(3 for Python, Go, or Java only)       | 12 GB<br/>(6 GB for Python, Go, or Java only) |
 | Nightly dependency scans<br/>(per concurrent scan: 1 Analysis Worker pod with Trivy)   | 1.2                                          | 1.8 GB                                        |
+| [DAST](configuration/dast.md), if you turn it on<br/>(per concurrent scan, up to 5: 1 ZAP job) | 1                                    | 2 GB                                          |
 
 #### Standard cluster provisioning
 
