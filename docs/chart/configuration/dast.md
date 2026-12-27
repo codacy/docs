@@ -20,8 +20,7 @@ DAST is off by default.
 -   **Who can use it:** the organizations whose Codacy Self-hosted license includes DAST. Without it, the **App scanning** tab shows how to get it, and Codacy refuses to add targets or start scans.
     <!-- TODO: verify: the license checks in the website and active-analysis-manager (Linear SH-22), and the exact behavior for targets added before the license lost DAST. -->
 -   **How:** for each scan, Codacy starts a Kubernetes job in Codacy's namespace that runs ZAP against the target. The job downloads its configuration from your object store, scans the target, and uploads the report there. Codacy then shows the findings on the **Security and risk management** pages.
--   **How many at once:** at most 5 scans run at the same time on your instance. More scans wait for their turn.
-    <!-- TODO: verify: whether active-analysis-manager also limits each organization to one scan at a time (aam.kps.running). -->
+-   **How many at once:** at most 5 scans run at the same time on your instance, from one organization or several. More scans wait for their turn.
 
 ## Turning on DAST {: id="turning-it-on"}
 
@@ -89,6 +88,13 @@ active-analysis-manager:
 ```
 
 With this setting, the scan jobs carry the label `internet-access-only: "true"`, and a network policy keeps them away from private addresses. The chart's own object store works without changes. If you use your own object store on a private address, allow the scan jobs to reach it as described for [container scanning](container-scanning.md#requirements).
+
+## Starting scans from your CI pipeline {: id="starting-scans-from-ci"}
+
+You start scans from the **App scanning** tab, or with the Codacy API, for example after each deployment of your app. [Triggering DAST scans](../../codacy-api/examples/triggering-dast-scans.md) shows the API calls, with two changes on Codacy Self-hosted:
+
+-   **Use your instance's address** instead of `https://app.codacy.com`, for example `https://codacy.example.com/api/v3/organizations/gh/my-organization/dast/targets`. See [using the Codacy API](../using-codacy/using-codacy-tools-with-codacy-self-hosted.md#api).
+-   **Skip the IP address allowlist.** The scans run in your cluster, not from Codacy's addresses.
 
 ## What does your instance need? {: id="requirements"}
 
