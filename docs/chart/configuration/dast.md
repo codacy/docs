@@ -17,9 +17,10 @@ DAST is off by default.
 
 ## How do the scans work? {: id="how-it-works"}
 
--   **Who can use it:** the organizations whose Codacy Self-hosted license includes DAST. Without it, the **App scanning** tab shows how to get it, and Codacy refuses to add targets or start scans.
-    <!-- TODO: verify: the license checks in the website and active-analysis-manager (Linear SH-22), and the exact behavior for targets added before the license lost DAST. -->
+-   **Who can use it:** the organizations whose Codacy Self-hosted license includes DAST. Without it, the **App scanning** tab shows how to get it, and Codacy refuses to add or delete targets and to start scans. Codacy also refuses them while the license is missing, invalid, or expired.
 -   **How:** for each scan, Codacy starts a Kubernetes job in Codacy's namespace that runs ZAP against the target. The job downloads its configuration from your object store, scans the target, and uploads the report there. Codacy then shows the findings on the **Security and risk management** pages.
+-   **How many targets:** each organization can have up to 6 targets, as on Codacy Cloud.
+    <!-- TODO: verify: how a Codacy Self-hosted administrator raises an organization's limit. The admin page hides the DAST controls on Self-hosted; only POST /admin/organization/<id>/_setDastTargetsLimit changes it (Linear SH-22). -->
 -   **How many at once:** at most 5 scans run at the same time on your instance, from one organization or several. More scans wait for their turn.
 
 ## Turning on DAST {: id="turning-it-on"}
@@ -62,9 +63,7 @@ The encryption key comes from your Codacy configuration:
         encryptionKey: "<the generated key>"
     ```
 
-Keep a copy of the key, or of `cryptoSecret` if you use the default, with your other backups. **If the key changes, Codacy can't decrypt the stored credentials,** and the scans of targets that sign in fail until you enter their credentials again.
-
-<!-- TODO: verify: the message a scan shows when it can't decrypt the credentials, once tested on dev (Linear SH-22). -->
+Keep a copy of the key, or of `cryptoSecret` if you use the default, with your other backups. **If the key changes, Codacy can't decrypt the stored credentials:** the scans of targets that sign in fail with the [**Auth failed**](../../security/app-scanning.md#why-did-authentication-fail) label and the reason "Could not decrypt the target's credentials", until you delete those targets and add them again with their credentials.
 
 ## Which apps can the scans reach? {: id="network"}
 
