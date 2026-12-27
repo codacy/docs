@@ -78,7 +78,7 @@ After reconnecting, Codacy resumes creating Jira tickets and retrieving updates 
 To uninstall the Jira integration, open your organization **Integrations**, page **Jira**, then click **Uninstall Jira** and confirm.
 
 !!! important
-    Uninstalling the Jira integration as described above deletes all associated open items. You can alternatively uninstall the Jira integration on the Jira website: this doesn't delete anything, but it prevents Codacy from opening new Jira-related items.
+    Uninstalling the Jira integration as described above deletes all associated open items. You can alternatively uninstall the Jira integration on the Jira website: this doesn't delete anything, but it prevents Codacy from opening new Jira-related items. The next time Codacy retrieves updates from Jira, it shows that it [lost access to your Jira site](#what-to-do-when-codacy-loses-access-to-jira).
 
 ## AI reviewer context
 

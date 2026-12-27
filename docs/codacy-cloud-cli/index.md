@@ -331,6 +331,58 @@ codacy ignore-rule gh my-org my-repo 4521 --delete
 
 Find a rule's ID in the **ID** column of `codacy ignore-rules`.
 
+### Manage coding standards {: id="manage-coding-standards"}
+
+Create and edit the [coding standards](../organizations/using-coding-standards.md) of an organization, which apply the same tools and patterns to several repositories. These commands require an [account API token](../codacy-api/api-tokens.md#account-api-tokens), because they read organization-level data.
+
+!!! note
+    Available from Codacy Cloud CLI 1.19.0.
+
+```bash
+# List the coding standards of an organization, with their IDs
+codacy standards gh my-org
+
+# Show the languages, repositories, and enabled tools of a coding standard
+codacy standard gh my-org "Backend"
+
+# List the patterns that a tool has enabled in the coding standard
+codacy standard gh my-org "Backend" --tool bandit
+```
+
+Create a coding standard with Codacy's default tools and patterns for the languages you name. You can also copy the settings of a repository or of another coding standard:
+
+```bash
+codacy standard gh my-org --create "Python baseline" --languages Python --link-repos api,billing
+codacy standard gh my-org --create "Services" --from-repository api
+codacy standard gh my-org --create "Backend strict" --from-standard "Backend"
+```
+
+`--from-repository` doesn't work with a repository that already follows a coding standard. Use `--from-standard` to copy that coding standard instead.
+
+Change a coding standard, or delete it:
+
+```bash
+# Link and unlink repositories
+codacy standard gh my-org "Backend" --link-repos api --unlink-repos web
+
+# Apply the coding standard to repositories added from now on
+codacy standard gh my-org "Backend" --set-default
+
+# Turn tools and patterns on or off
+codacy standard gh my-org "Backend" --disable-tools pylint --enable-patterns Bandit_B101
+
+# Change the name and replace the list of languages
+codacy standard gh my-org "Backend" --rename "Services" --languages Python,Go
+
+# Delete the coding standard and its drafts permanently
+codacy standard gh my-org "Backend" --delete
+```
+
+Each command that creates, changes, or deletes a coding standard shows the changes and asks you to confirm. Add `--dry-run` to see the changes without applying them. In a script, add `--skip-confirmation` to run the command without the prompt.
+
+!!! important
+    A coding standard gets a new ID when you edit its name, languages, tools, or patterns. The command prints the new ID. Update any script that uses the old one.
+
 ## Example workflows
 
 ### Terminal-first PR review
