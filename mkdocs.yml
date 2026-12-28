@@ -840,6 +840,7 @@ nav:
           - release-notes/index.md
           - Cloud:
                 - 2026:
+                      - release-notes/cloud/cloud-2026-12-28.md
                       - release-notes/cloud/cloud-2026-12-14.md
                       - release-notes/cloud/cloud-2026-11.md
                       - release-notes/cloud/cloud-2026-10.md
