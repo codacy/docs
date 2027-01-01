@@ -220,6 +220,7 @@ Before installing Codacy you must create a set of databases that will be used by
     CREATE DATABASE activeanalysisconfigdb WITH OWNER=codacy;
     CREATE DATABASE aiinventory WITH OWNER=codacy;
     CREATE DATABASE outboundhooks WITH OWNER=codacy;
+    CREATE DATABASE audit WITH OWNER=codacy;
     CREATE DATABASE codacytoolsdb WITH OWNER=codacy;
     ```
 
@@ -227,16 +228,17 @@ Before installing Codacy you must create a set of databases that will be used by
 
     The `codacy` user must own every database: on PostgreSQL 15 and later, the database migrations otherwise fail with `permission denied for schema public`. To fix a database that another user created, run `ALTER DATABASE <database name> OWNER TO codacy;`.
 
-    The last eight databases belong to the services added in this version:
+    The last nine databases belong to the services added in this version:
 
     -   **`seat`:** seat-service, which counts the users that your license covers.
     -   **`metricsaggregation`:** metrics-aggregation-service, which computes the metrics of the organization dashboards.
     -   **`itemsdb`, `dependenciesdb`, and `activeanalysisconfigdb`:** srm-service, which keeps the security findings and dependencies.
     -   **`aiinventory`:** ai-inventory-service, which keeps the AI usage that Codacy detects in your repositories.
     -   **`outboundhooks`:** outbound-hooks-service, which sends your [webhooks](configuration/webhooks.md).
+    -   **`audit`:** audit-service, which keeps your [audit logs](configuration/audit-logs.md).
     -   **`codacytoolsdb`:** codacy-tools, which keeps the catalog of analysis tools and their patterns.
 
-    These services connect to the server and with the credentials of `global.defaultdb` in your `values-production.yaml`. To put one of their databases on another server, set `host`, `service.port`, `postgresqlUsername`, `postgresqlPassword`, or `postgresqlDatabase` under its key in `global`: `seatdb`, `metricsaggregationdb`, `itemsdb`, `dependenciesdb`, `activeanalysisconfigdb`, `aiinventorydb`, `outboundhooksdb`, or `codacytoolsdb`.
+    These services connect to the server and with the credentials of `global.defaultdb` in your `values-production.yaml`. To put one of their databases on another server, set `host`, `service.port`, `postgresqlUsername`, `postgresqlPassword`, or `postgresqlDatabase` under its key in `global`: `seatdb`, `metricsaggregationdb`, `itemsdb`, `dependenciesdb`, `activeanalysisconfigdb`, `aiinventorydb`, `outboundhooksdb`, `auditdb`, or `codacytoolsdb`.
 
 5.  Prepare the server for metrics-aggregation-service, which partitions its tables with the [`pg_partman`](https://github.com/pgpartman/pg_partman) extension and runs their maintenance with [`pg_cron`](https://github.com/citusdata/pg_cron):
 
