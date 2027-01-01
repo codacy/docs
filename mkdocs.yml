@@ -758,6 +758,7 @@ nav:
                       - chart/configuration/monitoring.md
                       - chart/configuration/logging.md
                       - chart/configuration/webhooks.md
+                      - chart/configuration/audit-logs.md
                       - chart/configuration/proactive-sca.md
                       - chart/configuration/container-scanning.md
                 - Maintenance and operations:

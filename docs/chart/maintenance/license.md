@@ -49,5 +49,6 @@ Codacy analyzes commits and pull requests only while your license is valid, and 
 -   Codacy doesn't analyze new commits or pull requests, and doesn't run the nightly dependency and container scans. Analyses wait in the queue and run once you add a valid license.
 -   Coverage reports are still accepted.
 -   Every user sees a message that analysis is paused, and the **License** page on the **Admin** area says why.
+-   Codacy stops logging [audit events](../configuration/audit-logs.md), and the **Audit logs** page shows how to get audit logs. The events already logged stay, and appear again once you add a valid license.
 
 <!-- TODO: verify: the banner wording and the results upload refusal once the website and SPA changes for SH-72 are released. -->
